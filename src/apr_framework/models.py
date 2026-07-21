@@ -170,6 +170,11 @@ class RepairResult:
             oracle-based validation.
         patch: The proposed patch as a unified diff, or ``None`` for "no fix".
         summary: Human-readable summary of what happened.
+        details: Optional free-form, JSON-serialisable extras. Added in
+            Assignment 3 so a repairer that generates *many* candidate patches
+            (the template repairer) can carry its full candidate report through
+            the unchanged ``RepairAlgorithm.repair`` contract. Empty for the
+            dummy repairer, so existing behaviour is unaffected.
     """
 
     strategy: str
@@ -177,6 +182,7 @@ class RepairResult:
     is_correct_fix: bool
     patch: Optional[str] = None
     summary: str = ""
+    details: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)

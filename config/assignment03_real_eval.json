@@ -1,0 +1,24 @@
+{
+  "_comment": "Real Ubuntu 24.04 repair matrix: live FauxPy automated FL and developer-diff perfect FL for all three selected BugsInPy bugs.",
+  "simulated": false,
+  "seed": 42,
+  "budget": 100,
+  "max_lines": 15,
+  "metric": "ochiai",
+  "ranker": "simplicity",
+  "templates": [
+    "regex_anchor",
+    "identifier_substitution",
+    "add_keyword_argument"
+  ],
+  "fl_modes": ["auto", "perfect"],
+  "workdir": "/tmp/apr-assignment03-real",
+  "bugsinpy_home": "/app/workspace/BugsInPy",
+  "timeout_seconds": 600,
+  "output_dir": "results/assignment03-real",
+  "bugs": [
+    {"project": "cookiecutter", "bug_id": 3},
+    {"project": "PySnooper", "bug_id": 3},
+    {"project": "thefuck", "bug_id": 25}
+  ]
+}

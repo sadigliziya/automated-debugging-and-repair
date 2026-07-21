@@ -1,0 +1,10 @@
+2026-07-18T18:21:04+0200 | INFO    | Template-repair evaluation run_001
+2026-07-18T18:21:04+0200 | INFO    | Framework version: 0.1.0
+2026-07-18T18:21:04+0200 | INFO    | Bugs=3 fl_modes=['auto', 'perfect'] ranker=simplicity budget=50
+2026-07-18T18:21:04+0200 | INFO    |   cookiecutter#3 auto    cand=50 plausible=1 correct=1 ttfp=0.004156 first_correct gen=1 ranked=1
+2026-07-18T18:21:04+0200 | INFO    |   cookiecutter#3 perfect cand=14 plausible=1 correct=1 ttfp=0.003285 first_correct gen=1 ranked=1
+2026-07-18T18:21:04+0200 | INFO    |   PySnooper#3    auto    cand=20 plausible=1 correct=1 ttfp=0.013973 first_correct gen=1 ranked=1
+2026-07-18T18:21:04+0200 | INFO    |   PySnooper#3    perfect cand=8 plausible=1 correct=1 ttfp=0.012454 first_correct gen=1 ranked=1
+2026-07-18T18:21:04+0200 | INFO    |   thefuck#25     auto    cand=13 plausible=1 correct=1 ttfp=0.003022 first_correct gen=1 ranked=1
+2026-07-18T18:21:04+0200 | INFO    |   thefuck#25     perfect cand=13 plausible=1 correct=1 ttfp=0.006983 first_correct gen=1 ranked=1
+2026-07-18T18:21:04+0200 | INFO    | Artifacts written to results\assignment03\run_001

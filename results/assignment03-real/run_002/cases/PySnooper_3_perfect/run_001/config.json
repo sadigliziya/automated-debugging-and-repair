@@ -1,0 +1,19 @@
+{
+  "execution_mode": "real",
+  "project": "PySnooper",
+  "bug_id": 3,
+  "fl_mode": "perfect",
+  "metric": "ochiai",
+  "seed": 42,
+  "templates": [
+    "regex_anchor",
+    "identifier_substitution",
+    "add_keyword_argument"
+  ],
+  "budget": 100,
+  "max_lines": 15,
+  "ranker": "simplicity",
+  "timeout_seconds": 600.0,
+  "workdir": "/tmp/apr-assignment03-real",
+  "bugsinpy_home": "/app/workspace/BugsInPy"
+}

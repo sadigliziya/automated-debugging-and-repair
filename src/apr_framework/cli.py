@@ -43,6 +43,7 @@ from .evaluation.runner import DefaultEvaluationRunner
 _DEFAULT_CONFIG = Path("config/evaluation.json")
 _DEFAULT_WORKDIR = Path("workspace")
 _DEFAULT_LOCALIZE_CONFIG = Path("config/assignment02_eval.json")
+_DEFAULT_REPAIR_CONFIG = Path("config/assignment03_eval.json")
 
 
 # --------------------------------------------------------------------------
@@ -122,6 +123,30 @@ def build_parser() -> argparse.ArgumentParser:
     # `localize` command (Assignment 2) ---------------------------------------
     _add_localize_parser(sub)
 
+    # `repair` / `evaluate-repair` commands (Assignment 3) --------------------
+    _add_repair_parser(sub)
+
+    p_evrep = sub.add_parser(
+        "evaluate-repair",
+        help="Run template repair over bugs x FL modes and write Task 5 artifacts.",
+    )
+    p_evrep.add_argument(
+        "--config", type=Path, default=_DEFAULT_REPAIR_CONFIG,
+        help=f"Repair evaluation config (default: {_DEFAULT_REPAIR_CONFIG}).",
+    )
+    p_evrep.add_argument(
+        "--output-dir", type=Path, default=None,
+        help="Override the output directory from the config.",
+    )
+    p_evrep.add_argument(
+        "--fl-mode", choices=["auto", "perfect", "both"], default=None,
+        help="Override the FL modes from the config.",
+    )
+    p_evrep.add_argument(
+        "--ranker", choices=["simplicity", "fl_score", "generation"], default=None,
+        help="Override the plausible-patch ranker from the config.",
+    )
+
     # `evaluate-localization` command (Assignment 2) --------------------------
     p_evloc = sub.add_parser(
         "evaluate-localization",
@@ -190,6 +215,50 @@ def _add_localize_parser(sub) -> None:
                         "(default: runs/localization).")
     p.add_argument("--show", type=int, default=10,
                    help="How many top locations to print (default: 10).")
+
+
+def _add_repair_parser(sub) -> None:
+    """Register the `repair` subcommand (single-bug template repair)."""
+    p = sub.add_parser(
+        "repair",
+        help="Run template-based repair for a single bug (Assignment 3).",
+    )
+    p.add_argument("--project", required=True, help="BugsInPy project name.")
+    p.add_argument("--bug", type=int, required=True, help="Bug id.")
+    p.add_argument("--fl-mode", choices=["auto", "perfect"], default="auto",
+                   help="Suspicious locations from our FL (auto) or ground "
+                        "truth (perfect). Default: auto.")
+    p.add_argument("--budget", type=int, default=50,
+                   help="Max candidate patches to generate (default: 50).")
+    p.add_argument("--max-lines", type=int, default=10,
+                   help="Max FL-suspected lines to target (default: 10).")
+    p.add_argument("--templates", default=None,
+                   help="Comma-separated templates to enable "
+                        "(default: all). Names: " + ",".join(_available_templates()))
+    p.add_argument("--ranker", choices=["simplicity", "fl_score", "generation"],
+                   default="simplicity",
+                   help="Plausible-patch ranker (default: simplicity).")
+    p.add_argument("--metric", default="ochiai",
+                   help="SBFL metric for auto FL (default: ochiai).")
+    p.add_argument("--seed", type=int, default=42,
+                   help="RNG seed for reproducible localization/search.")
+    p.add_argument("--show", type=int, default=5,
+                   help="How many ranked patches to print (default: 5).")
+    p.add_argument("--simulated", action="store_true",
+                   help="Run the catalog demonstration instead of real repair.")
+    p.add_argument("--home", type=Path, default=None,
+                   help="Path to the BugsInPy framework checkout.")
+    p.add_argument("--workdir", type=Path, default=Path("workspace/repair"),
+                   help="Parent directory for real checked-out bugs.")
+    p.add_argument("--output-dir", type=Path, default=Path("results/assignment03/real"),
+                   help="Directory for structured repair run artifacts.")
+    p.add_argument("--timeout", type=float, default=600.0,
+                   help="Per-command timeout in seconds (default: 600).")
+
+
+def _available_templates() -> List[str]:
+    from .repair.templates import available_templates
+    return available_templates()
 
 
 # --------------------------------------------------------------------------
@@ -396,6 +465,131 @@ def _print_localization_result(result, show: int) -> None:
         print(f"  {i:2}. {loc.score:.4f}  {loc.file}:{loc.line}{fn}")
 
 
+def _cmd_repair(args: argparse.Namespace) -> int:
+    """Build FL locations, run the template repairer, print the report."""
+    if not args.simulated:
+        from .repair.pipeline import RealRepairPipeline
+
+        templates = args.templates.split(",") if args.templates else None
+        try:
+            result, run_dir = RealRepairPipeline(
+                bugsinpy_home=args.home, workdir=args.workdir,
+                output_dir=args.output_dir, timeout_seconds=args.timeout,
+            ).run(
+                args.project, args.bug, fl_mode=args.fl_mode,
+                metric=args.metric, seed=args.seed, templates=templates,
+                budget=args.budget, max_lines=args.max_lines,
+                ranker=args.ranker,
+            )
+        except (RuntimeError, ValueError, KeyError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        _print_repair_result(result, args.show)
+        print(f"Artifacts: {run_dir}")
+        return 0 if result.applied else 1
+
+    from .benchmarks.bugsinpy import catalog
+    from .interfaces.repair import RepairContext
+    from .models import BugInfo
+    from .repair import fl, validator
+    from .repair.template_repair import TemplateRepair
+
+    scenario = catalog.repair_scenario(args.project, args.bug)
+    if not scenario:
+        print(f"error: no repair scenario catalogued for "
+              f"{args.project}#{args.bug}", file=sys.stderr)
+        return 2
+
+    locs = catalog.faulty_locations(args.project, args.bug) or [
+        {"file": f"{args.project}.py"}]
+    path = locs[0]["file"]
+    passed, total = validator.run_tests(scenario["buggy_code"] + "\n", scenario)
+    total_failing = max(1, total - passed)
+
+    if args.fl_mode == "perfect":
+        fault_locations = fl.perfect_locations(scenario, path)
+    else:
+        fault_locations = fl.auto_locations(
+            scenario, path, total_failing=total_failing, total_passing=passed,
+            seed=args.seed, metric=args.metric)
+
+    templates = args.templates.split(",") if args.templates else None
+    repairer = TemplateRepair(
+        templates=templates, budget=args.budget, max_lines=args.max_lines,
+        ranker=args.ranker)
+    context = RepairContext(
+        bug=BugInfo(project=args.project, bug_id=args.bug),
+        workdir=Path("."), fault_locations=fault_locations)
+    result = repairer.repair(context)
+    _print_repair_result(result, args.show)
+    return 0 if result.applied else 1
+
+
+def _print_repair_result(result, show: int) -> None:
+    report = result.details
+    print(f"Project:   {report['project']}")
+    print(f"Bug ID:    {report['bug_id']}")
+    print(f"FL mode:   {report['fl_mode']} ({report['fl_technique']})")
+    print(f"Ranker:    {report['ranker']}")
+    print(f"Suspicious lines: "
+          f"{[s['line'] for s in report['suspicious_lines']]}")
+    print(f"Candidates: {report['candidates_total']}  "
+          f"plausible: {report['plausible_count']}  "
+          f"correct: {report['correct_count']}")
+    ttfp = report["time_to_first_plausible"]
+    ttfp_text = f"{ttfp}s" if ttfp is not None else "n/a"
+    print(f"Time to first plausible: {ttfp_text}  "
+          f"total: {report['total_time_seconds']}s")
+    gt = report.get("ground_truth_location")
+    if gt:
+        print(f"Ground truth: {gt['file']}:{gt['line']} (real BugsInPy location; "
+              f"candidate lines below are relative to the reproduction)")
+    print(f"First correct rank (plausible only): generation="
+          f"{report['first_correct_rank_generation']} "
+          f"ranked={report['first_correct_rank_ranked']}")
+    ranked = [p for p in report["patches"] if p["plausible"]]
+    ranked.sort(key=lambda p: (p["ranked_rank"] is None, p["ranked_rank"]))
+    print(f"Top {min(show, len(ranked))} plausible patches (ranked):")
+    for p in ranked[:show]:
+        tag = "CORRECT" if p["correct"] else "plausible"
+        c = p["candidate"]
+        print(f"  #{p['ranked_rank']} [{tag}] {c['template']} "
+              f"@ {c['file']}:{c['line']} ({c['changed_lines']} changed lines)")
+
+
+def _cmd_evaluate_repair(
+    config_path: Path, output_dir: Optional[Path],
+    fl_mode: Optional[str], ranker: Optional[str],
+) -> int:
+    """Run the bugs x FL-modes repair matrix and print a short summary."""
+    from .evaluation.repair_runner import RepairEvalConfig, RepairEvaluationRunner
+
+    try:
+        config = RepairEvalConfig.load(config_path)
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if output_dir is not None:
+        config.output_dir = output_dir
+    if fl_mode is not None:
+        config.fl_modes = ["auto", "perfect"] if fl_mode == "both" else [fl_mode]
+    if ranker is not None:
+        config.ranker = ranker
+
+    aggregate = RepairEvaluationRunner().run(config)
+    print()
+    print("Template-repair evaluation complete")
+    print(f"Bugs:      {', '.join(aggregate['bugs'])}")
+    print(f"Ranker:    {aggregate['ranker']}")
+    print(f"Artifacts: {aggregate['run_dir']}")
+    for mode, m in aggregate["by_fl_mode"].items():
+        print(f"  - {mode:7} "
+              f"repaired(correct)={m['bugs_with_correct']}/{m['bugs']} "
+              f"plausible={m['plausible_total']} correct={m['correct_total']} "
+              f"candidates={m['candidates_total']}")
+    return 0
+
+
 def _cmd_evaluate_localization(
     config_path: Path, output_dir: Optional[Path], real: bool
 ) -> int:
@@ -470,6 +664,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "evaluate-localization":
         return _cmd_evaluate_localization(
             args.config, args.output_dir, args.real
+        )
+
+    if args.command == "repair":
+        return _cmd_repair(args)
+
+    if args.command == "evaluate-repair":
+        return _cmd_evaluate_repair(
+            args.config, args.output_dir, args.fl_mode, args.ranker
         )
 
     # No command given: show help.

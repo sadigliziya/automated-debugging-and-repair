@@ -1,0 +1,11 @@
+--- a/pysnooper/pysnooper.py
++++ b/pysnooper/pysnooper.py
+@@ -66,7 +66,7 @@
+     @decorator.decorator
+     def decorate(function, *args, **kwargs):
+         target_code_object = function.__code__
+-        with Tracer(target_code_object=target_code_object,
++        with function(target_code_object=target_code_object,
+                     write=write, variables=variables,
+                     depth=depth, prefix=prefix):
+             return function(*args, **kwargs)

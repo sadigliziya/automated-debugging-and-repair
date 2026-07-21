@@ -62,3 +62,20 @@ def oracle_patch(project: str, bug_id: int) -> Optional[str]:
     """Return the illustrative correct patch for a bug, if available."""
     details = bug_details(project, bug_id)
     return details.get("correct_patch") if details else None
+
+
+def repair_scenario(project: str, bug_id: int) -> Optional[Dict[str, Any]]:
+    """Return the self-contained repair reproduction for a bug (Assignment 3).
+
+    The scenario carries a small buggy/fixed code snippet, the 1-based fault
+    line within the snippet, the entry function name, and a few input->output
+    tests. It lets the template repairer patch and run code in simulated mode.
+    """
+    details = bug_details(project, bug_id)
+    return details.get("repair_scenario") if details else None
+
+
+def faulty_locations(project: str, bug_id: int) -> Optional[List[Dict[str, Any]]]:
+    """Return the ground-truth faulty locations for a bug, if catalogued."""
+    details = bug_details(project, bug_id)
+    return details.get("faulty_locations") if details else None

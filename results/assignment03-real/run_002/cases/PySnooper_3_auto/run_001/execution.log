@@ -1,0 +1,6 @@
+2026-07-21T17:37:17+0000 | INFO    | Real repair run run_001 for PySnooper#3
+2026-07-21T17:37:17+0000 | INFO    | FL mode=auto metric=ochiai budget=100
+2026-07-21T17:37:17+0000 | INFO    | Localizing PySnooper#3 in REAL mode via FauxPy (family=sbfl)
+2026-07-21T17:37:32+0000 | INFO    | Running FauxPy: /opt/venv/bin/python -m pytest --src pysnooper --family sbfl --granularity statement -q -s tests/test_pysnooper.py::test_file_output
+2026-07-21T17:38:31+0000 | INFO    | Repair result: 44 real candidates, 0 plausible, 0 correct
+2026-07-21T17:38:31+0000 | INFO    | Artifacts: /app/results/assignment03-real/run_002/cases/PySnooper_3_auto/run_001

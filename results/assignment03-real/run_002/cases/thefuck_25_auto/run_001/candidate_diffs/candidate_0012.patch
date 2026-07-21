@@ -1,0 +1,11 @@
+--- a/thefuck/utils.py
++++ b/thefuck/utils.py
+@@ -59,7 +59,7 @@
+     """Removes sudo before calling fn and adds it after."""
+     @wraps(fn)
+     def wrapper(command, settings):
+-        if not command.script.startswith('sudo '):
++        if not command.script.startswith('sudo ', strict=False):
+             return fn(command, settings)
+ 
+         result = fn(Command(command.script[5:],

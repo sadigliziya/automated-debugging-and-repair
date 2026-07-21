@@ -1,0 +1,11 @@
+--- a/cookiecutter/prompt.py
++++ b/cookiecutter/prompt.py
+@@ -68,7 +68,7 @@
+     :return: Exactly one item of ``options`` that has been chosen by the user
+     """
+     # Please see http://click.pocoo.org/4/api/#click.prompt
+-    if not isinstance(options, list):
++    if not isinstance(options, list, default=None):
+         raise TypeError
+ 
+     if not options:

@@ -1,0 +1,44 @@
+{
+  "run_id": "run_002",
+  "framework_version": "0.1.0",
+  "created_at": "2026-07-21T17:34:35.324243+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "config": {
+    "simulated": false,
+    "seed": 42,
+    "budget": 100,
+    "max_lines": 15,
+    "metric": "ochiai",
+    "ranker": "simplicity",
+    "templates": [
+      "regex_anchor",
+      "identifier_substitution",
+      "add_keyword_argument"
+    ],
+    "fl_modes": [
+      "auto",
+      "perfect"
+    ],
+    "output_dir": "results/assignment03-real",
+    "workdir": "/tmp/apr-assignment03-real",
+    "bugsinpy_home": "/app/workspace/BugsInPy",
+    "timeout_seconds": 600.0,
+    "bugs": [
+      {
+        "project": "cookiecutter",
+        "bug_id": 3
+      },
+      {
+        "project": "PySnooper",
+        "bug_id": 3
+      },
+      {
+        "project": "thefuck",
+        "bug_id": 25
+      }
+    ]
+  }
+}

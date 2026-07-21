@@ -1,0 +1,15 @@
+diff --git a/cookiecutter/prompt.py b/cookiecutter/prompt.py
+index 45a065b..da4ada2 100644
+--- a/cookiecutter/prompt.py
++++ b/cookiecutter/prompt.py
+@@ -91 +91 @@ def read_user_choice(var_name, options):
+-        prompt, type=click.Choice(choices), default=default
++        prompt, type=click.Choice(choices), default=default, show_choices=False
+diff --git a/tests/test_read_user_choice.py b/tests/test_read_user_choice.py
+index 0f9e003..0e81c2d 100644
+--- a/tests/test_read_user_choice.py
++++ b/tests/test_read_user_choice.py
+@@ -32 +32,2 @@ def test_click_invocation(mocker, user_choice, expected_value):
+-        default='1'
++        default='1',
++        show_choices=False

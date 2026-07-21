@@ -1,0 +1,11 @@
+--- a/pysnooper/pysnooper.py
++++ b/pysnooper/pysnooper.py
+@@ -68,7 +68,7 @@
+         target_code_object = function.__code__
+         with Tracer(target_code_object=target_code_object,
+                     write=write, variables=variables,
+-                    depth=depth, prefix=prefix):
++                    depth=depth, output=prefix):
+             return function(*args, **kwargs)
+ 
+     return decorate

@@ -1,108 +1,323 @@
-# APR Framework — Assignments 1–2
+# Automated Program Repair Framework — Assignments 1–3
 
-This snapshot extends the Assignment 1 BugsInPy framework with automated fault
-localization. It integrates FauxPy, implements spectrum- and mutation-based
-ranking, combines them in a hybrid technique, and records reproducible
-localization evaluations. It deliberately contains no repair implementation.
+This repository contains a real, end-to-end implementation of the first three
+assignments:
 
-## Included functionality
+- Assignment 1: BugsInPy checkout, preparation, testing, evaluation, and run
+  artifacts.
+- Assignment 2: real FauxPy SBFL/MBFL, two spectrum-metric extensions,
+  pre-validation mutant selection, and hybrid localization.
+- Assignment 3: real-source template repair, isolated validation, developer
+  patch comparison, automated/perfect localization, and plausible-patch
+  ranking.
 
-Assignment 1 provides the packaged framework, component interfaces, BugsInPy
-adapter, CLI foundation, dummy repair, evaluation runner, structured artifacts,
-and failure-aware subprocess handling.
+Only Assignments 1–3 are implemented in this snapshot. Catalog simulations
+remain available only as explicitly labelled demonstrations; the evidence
+described below comes from real BugsInPy checkouts and real commands.
 
-Assignment 2 adds:
+## Reproducible environment
 
-- FauxPy-backed real execution for SBFL, MBFL, predicate switching, and stack
-  trace localization;
-- Tarantula, Ochiai, DStar, Jaccard, Kulczynski2, and a documented custom SBFL
-  metric;
-- Metallaxis and MUSE MBFL scoring with explicit mutant-selection strategies
-  and budgets;
-- normalized hybrid SBFL/MBFL rankings with configurable `alpha`;
-- per-run JSON/log artifacts plus comparison summaries and Top-k metrics;
-- developer-diff ground truth for real BugsInPy evaluations.
+The supported grading environment is exactly `ubuntu:24.04`. The Dockerfile
+installs these system prerequisites:
 
-## Installation and Ubuntu 24.04
+- Python 3, `venv`, and Python development headers
+- Git
+- `build-essential` for native dependencies in historical projects
+- `dos2unix`
+
+It creates `/opt/venv`, installs `.[dev,fauxpy]`, and runs as an unprivileged
+user so permission-sensitive project tests behave normally.
 
 ```bash
+docker build --no-cache -t apr-framework .
+docker run --rm apr-framework python -c "import apr_framework; print(apr_framework.__version__)"
+docker run --rm apr-framework pytest -q
+docker run --rm apr-framework python -m apr_framework --help
+```
+
+The final all-in-one verification (tests, help, real A1/A2/A3, and artifact
+schema/log/diff checks) is:
+
+```bash
+docker run --rm \
+  -v "$PWD/workspace/BugsInPy:/opt/BugsInPy:ro" \
+  apr-framework bash scripts/verify_ubuntu.sh
+```
+
+For real runs, clone the official BugsInPy repository into the ignored
+`workspace/` directory, then mount this repository at `/app`:
+
+```bash
+git clone https://github.com/soarsmu/bugsinpy.git workspace/BugsInPy
+docker run --rm -v "$PWD:/app" apr-framework \
+  python -m apr_framework bugsinpy --home /app/workspace/BugsInPy \
+  --timeout 300 test PySnooper 3 --workdir /tmp/apr-a1
+```
+
+On a non-Docker installation, `BUGSINPY_HOME` may replace `--home`:
+
+```bash
+export BUGSINPY_HOME="$PWD/workspace/BugsInPy"
 python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e ".[dev,fauxpy]"
-python -m pytest -q
+. .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e '.[dev,fauxpy]'
 ```
 
-```bash
-docker build -t apr-assignment2 .
-docker run --rm apr-assignment2 python -m pytest -q
-```
+Every real command also accepts explicit `--workdir` and `--timeout` options.
+Evaluation output roots are configured with `output_dir` or overridden with
+`--output-dir`.
 
-## CLI examples
+## Assignment 1 — reliable BugsInPy lifecycle
 
-Assignment 1 commands remain available:
-
-```bash
-python -m apr_framework bugsinpy --simulated test PySnooper 3
-python -m apr_framework evaluate --config config/evaluation.json
-```
-
-Localization examples:
-
-```bash
-python -m apr_framework localize --simulated \
-  --project cookiecutter --bug 3 --mode sbfl --metric kulczynski2
-
-python -m apr_framework localize --simulated \
-  --project cookiecutter --bug 3 --mbfl \
-  --mbfl-technique metallaxis --mutation-strategy random --budget 100
-
-python -m apr_framework localize --simulated \
-  --project cookiecutter --bug 3 --hybrid --metric ochiai --alpha 0.6
-
-python -m apr_framework evaluate-localization \
-  --config config/assignment02_eval.json
-```
-
-For real execution, omit `--simulated` and supply the BugsInPy installation,
-writable checkout parent, and timeout:
-
-```bash
-python -m apr_framework localize \
-  --project thefuck --bug 25 --mode sbfl --metric ochiai \
-  --home /opt/BugsInPy --workdir /tmp/apr-localization --timeout 600
-```
-
-Real mode fails closed: missing FauxPy, checkout/preparation failures, malformed
-tool output, timeouts, and zero-test executions produce nonzero outcomes rather
-than fabricated rankings.
-
-## Evidence
-
-`runs/assignment02-real/run_001` is a genuine three-bug real evaluation. Its
-configuration, execution log, results, and comparison summary identify the
-execution mode and ground-truth source. `config/assignment02_real_eval.json`
-reproduces that workflow when BugsInPy and the historical project environments
-are available.
-
-`config/assignment02_eval.json` is an explicitly simulated, deterministic
-demonstration suitable for exercising every technique without external
-toolchains. Simulation outputs are not presented as real rubric evidence.
-
-## Layout
+All BugsInPy shell knowledge is contained in
+`benchmarks/bugsinpy/shell.py`; callers use the typed
+`BugsInPyBenchmark` adapter. The real lifecycle is:
 
 ```text
-src/apr_framework/localization/              FL algorithms and FauxPy adapter
-src/apr_framework/evaluation/
-  fault_localization_runner.py               single and matrix evaluation
-src/apr_framework/repair/validator.py         A2 developer-diff location helper
-config/assignment02*.json                    simulated and real configurations
-runs/assignment02-real/run_001/               genuine evaluation evidence
-tests/test_localization.py                    A2 unit/integration tests
+absolute work directory
+  -> checked subprocess checkout
+  -> isolated bug-specific virtualenv preparation
+  -> checked setup commands
+  -> declared benchmark test command
+  -> structured TestResult
 ```
 
-## Limitations
+Checkout, dependency preparation, setup, pytest/tox-compatible execution, and
+timeouts preserve command, exit code, stdout, stderr, duration, and timeout
+state. Pytest exit 1 is accepted only when reported failing tests prove a valid
+red suite. Collection errors, tracebacks, zero tests, other nonzero exits, and
+timeouts are errors and make the CLI nonzero.
 
-Real results depend on FauxPy and the language/tool versions needed by each
-historical BugsInPy project. The MBFL budget limits evaluated mutants and may
-therefore change rank quality. This snapshot does not generate, apply, rank, or
-validate repair patches.
+Historical environments receive narrowly scoped compatibility during
+preparation: self-referential frozen VCS requirements and Ubuntu's invalid
+`pkg-resources==0.0.0` entry are removed; a current Python-3.12-compatible test
+runner is installed; Click 7.0 is retained for the selected cookiecutter
+revision; and the removed `imp.load_source` API is supplied from `importlib`
+without editing benchmark source.
+
+Tested real command:
+
+```bash
+python -m apr_framework bugsinpy \
+  --home workspace/BugsInPy --timeout 300 \
+  test PySnooper 3 --workdir /tmp/apr-a1
+```
+
+The buggy `PySnooper#3` result is a valid real red run: one test executed and
+failed (`tests/test_pysnooper.py::test_file_output`).
+
+## Assignment 2 — real FauxPy localization
+
+`localize` defaults to real execution. It checks out and prepares a unique
+bug-specific workspace before invoking FauxPy with the prepared dependencies.
+Every run accepts explicit input/work/output directories and only parses the
+single newly created report. Missing databases, malformed rows, absent exact
+technique files, subprocess errors, and timeouts fail explicitly. There is no
+silent fallback from a requested real localization run.
+
+Examples:
+
+```bash
+# SBFL baseline or extensions
+python -m apr_framework localize --project cookiecutter --bug 3 \
+  --metric ochiai --home workspace/BugsInPy --workdir /tmp/apr-fl
+python -m apr_framework localize --project cookiecutter --bug 3 \
+  --metric kulczynski2 --home workspace/BugsInPy --workdir /tmp/apr-fl
+python -m apr_framework localize --project cookiecutter --bug 3 \
+  --metric custom --home workspace/BugsInPy --workdir /tmp/apr-fl
+
+# MBFL all-mutant baseline and seeded budget selection
+python -m apr_framework localize --project PySnooper --bug 3 --mbfl \
+  --mbfl-technique metallaxis --mutation-strategy all --budget 100 \
+  --home workspace/BugsInPy --workdir /tmp/apr-fl
+python -m apr_framework localize --project PySnooper --bug 3 --mbfl \
+  --mbfl-technique metallaxis --mutation-strategy random --budget 3 --seed 42 \
+  --home workspace/BugsInPy --workdir /tmp/apr-fl
+
+# Hybrid over real SBFL and MBFL from the same prepared checkout
+python -m apr_framework localize --project thefuck --bug 25 --hybrid \
+  --metric kulczynski2 --mbfl-technique metallaxis \
+  --mutation-strategy random --budget 3 --alpha 0.6 \
+  --home workspace/BugsInPy --workdir /tmp/apr-fl
+```
+
+The Kulczynski2 and custom formulas consume the `Ef`, `Ep`, `Nf`, and `Np`
+values loaded from FauxPy's real SQLite spectrum. Provenance records the
+database, formula module, metric, and failing/passing totals. No known faulty
+line is used to seed scores.
+
+The MBFL pytest plugin measures FauxPy's generated mutant list, selects the
+seeded subset before validation, resets stable IDs, and records generated,
+selected, evaluated, generation time, validation time, and total subprocess
+time. Hybrid runs real SBFL and budgeted MBFL in the same checkout, normalizes
+their real scores deterministically, and records both inputs and `alpha`.
+
+### Real three-bug comparison
+
+Run:
+
+```bash
+python -m apr_framework evaluate-localization \
+  --config config/assignment02_real_eval.json
+```
+
+Evidence: `runs/assignment02-real/run_001/`. All 18 cells are real.
+Ground truth is derived after localization from each checkout's buggy-to-fixed
+Git diff and is marked `used_for_localization: false`.
+
+| Technique | cookiecutter#3 | PySnooper#3 | thefuck#25 | Top-1 |
+| --- | ---: | ---: | ---: | ---: |
+| SBFL Ochiai | 13 | not localized | 1 | 0.333 |
+| SBFL Kulczynski2 | 13 | not localized | 1 | 0.333 |
+| SBFL custom | 13 | not localized | 1 | 0.333 |
+| MBFL Metallaxis, all | not localized | not localized | not localized | 0.000 |
+| MBFL Metallaxis, random budget 3 | not localized | not localized | not localized | 0.000 |
+| Hybrid, alpha 0.6 | 13 | not localized | 2 | 0.000 |
+
+Measured mutant reduction was 5 to 3 for cookiecutter and 10 to 3 for
+PySnooper. thefuck generated only 2 mutants, so a budget of 3 correctly kept
+both. The extensions do not improve rank on this small sample; this negative
+result is reported rather than rewritten.
+
+## Assignment 3 — real template repair
+
+The default `repair` path is real:
+
+```text
+CLI
+  -> BugsInPy checkout and preparation
+  -> live FauxPy SBFL or developer-diff perfect locations
+  -> actual checked-out source files
+  -> template candidates and unified diffs
+  -> disposable Git worktree per candidate
+  -> py_compile
+  -> initially failing tests
+  -> full project regression suite
+  -> plausible/correct classification
+  -> ranking of plausible patches
+  -> JSON, log, developer patch, and candidate-diff artifacts
+```
+
+Implemented textbook templates include comparison, arithmetic, off-by-one,
+boolean, and None-guard changes. Three mined templates cover the selected real
+fix shapes: missing keyword arguments, wrong identifiers, and regex anchors.
+Search respects the global budget, template list, suspicious-line limit, and a
+breadth allocation that prevents the first ranked line from consuming the
+entire budget.
+
+Each candidate starts from buggy `HEAD` in a disposable Git worktree. The
+prepared environment and BugsInPy runtime inputs are linked/copied in, the
+candidate is written to the real file and compiled, and targeted tests run
+before the full suite. All command output and cleanup status are retained.
+Crashes, empty suites, collection errors, and timeouts are never plausible.
+
+Correctness compares normalized production edits against `git diff HEAD
+<fixed_commit>` using file paths, hunk locations, removals, and additions.
+Regression-test hunks are excluded because BugsInPy injects fixed tests into the
+buggy checkout. Perfect FL locations are derived from that same developer diff.
+Automated FL consumes only the live FauxPy result and never falls back to the
+known line.
+
+Examples:
+
+```bash
+python -m apr_framework repair --project cookiecutter --bug 3 \
+  --fl-mode auto --metric ochiai --budget 100 --max-lines 15 \
+  --templates regex_anchor,identifier_substitution,add_keyword_argument \
+  --home workspace/BugsInPy --workdir /tmp/apr-repair \
+  --output-dir results/repair
+
+python -m apr_framework repair --project PySnooper --bug 3 \
+  --fl-mode perfect --home workspace/BugsInPy \
+  --workdir /tmp/apr-repair --output-dir results/repair
+
+python -m apr_framework evaluate-repair \
+  --config config/assignment03_real_eval.json
+```
+
+### Real three-bug repair matrix
+
+Final evidence: `results/assignment03-real/run_002/`.
+
+| Bug | FL | Candidates | Plausible | Correct | Correct rank: generated -> ranked |
+| --- | --- | ---: | ---: | ---: | --- |
+| cookiecutter#3 | automated | 57 | 1 | 1 | 1 -> 1 |
+| cookiecutter#3 | perfect | 5 | 1 | 1 | 1 -> 1 |
+| PySnooper#3 | automated | 44 | 0 | 0 | n/a |
+| PySnooper#3 | perfect | 18 | 1 | 1 | 1 -> 1 |
+| thefuck#25 | automated | 19 | 1 | 1 | 1 -> 1 |
+| thefuck#25 | perfect | 7 | 1 | 1 | 1 -> 1 |
+
+Automated FL repairs 2/3 bugs; perfect FL repairs 3/3. PySnooper's developer
+line 26 is absent from the real FauxPy spectrum, so automated repair honestly
+cannot target it. In every successful real run there is one plausible patch,
+so the simplicity ranker has no opportunity to improve its plausible-only
+position; `ranking_improved` is `false`. The implementation and unit tests also
+cover selectable generation/FL-score/simplicity ordering, but no improvement is
+claimed from ranking implausible candidates.
+
+The full project suites required small harness compatibility for historical
+pytest idioms and Python 3.12. This is loaded only for full regression runs and
+does not change benchmark production source. Representative successful full
+suites include cookiecutter (262 passed) and thefuck (610 passed, 51 skipped).
+
+## Artifacts and execution modes
+
+Real evaluation directories contain:
+
+- `config.json`: exact configuration, versions, environment, and real mode.
+- `results.json`: per-run structured results and aggregate metrics.
+- `comparison_summary.json`: Assignment 2 aggregate ranks/accuracy.
+- `execution.log`: timestamped commands and outcomes.
+- `localization.json`: live automated-FL result and provenance (Assignment 3).
+- `developer.patch`: the actual buggy-to-fixed Git diff.
+- `candidate_diffs/*.patch`: every generated unified diff.
+
+`workspace/` is ignored because checkouts and virtualenvs are reproducible and
+large. Run/result evidence is not ignored; `.gitignore` explicitly permits
+their `execution.log` files.
+
+Optional demonstrations are explicit:
+
+```bash
+python -m apr_framework localize --project cookiecutter --bug 3 --simulated
+python -m apr_framework repair --project cookiecutter --bug 3 --simulated
+python -m apr_framework evaluate-localization --config config/assignment02_eval.json
+python -m apr_framework evaluate-repair --config config/assignment03_eval.json
+```
+
+Their artifacts state `execution_mode: simulated` and are not rubric evidence
+for the real evaluations above.
+
+## Architecture
+
+- `benchmarks/bugsinpy/`: typed adapter, lifecycle shell wrapper, and optional
+  offline catalog.
+- `localization/`: requests/results, real FauxPy adapter, spectrum formulas,
+  mutant strategy/plugin, normalization, and hybrid combination.
+- `repair/`: templates, ranking, developer-diff utilities, real pipeline,
+  real-source generator, and isolated validator.
+- `evaluation/`: reusable run allocation/logging plus Assignment 1–3 runners.
+- `tests/`: unit/failure tests and integration primitives for real files,
+  diffs, isolation, provenance, timeout, and structured schemas.
+
+The main interface decision is to keep external tools behind adapters. BugsInPy
+commands never leak beyond `BugsInPyShell`; FauxPy invocation/report parsing is
+owned by `FauxPyAdapter`; repair code consumes typed fault locations and a
+benchmark interface. This keeps simulation explicit and lets tests replace
+individual boundaries without replacing the real pipeline.
+
+## Known limitations
+
+- Results cover three bugs and should not be generalized to all BugsInPy.
+- FauxPy 0.7.0 does not cover PySnooper#3's changed line in this environment.
+- Historical projects require compatibility packages/harness behavior on
+  Python 3.12; these decisions are recorded and benchmark source remains clean.
+- Real runs download project dependencies and therefore require network access
+  unless package caches are pre-populated.
+- Ranking cannot demonstrate improvement when only one patch is plausible; the
+  final evidence reports no improvement instead of ranking invalid patches.
+
+The committed evidence records both the exact configuration and execution mode;
+simulated demonstrations are never presented as real benchmark results.

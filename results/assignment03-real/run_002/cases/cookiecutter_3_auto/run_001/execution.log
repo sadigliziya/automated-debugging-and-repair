@@ -1,0 +1,6 @@
+2026-07-21T17:34:35+0000 | INFO    | Real repair run run_001 for cookiecutter#3
+2026-07-21T17:34:35+0000 | INFO    | FL mode=auto metric=ochiai budget=100
+2026-07-21T17:34:35+0000 | INFO    | Localizing cookiecutter#3 in REAL mode via FauxPy (family=sbfl)
+2026-07-21T17:35:16+0000 | INFO    | Running FauxPy: /opt/venv/bin/python -m pytest --src cookiecutter --family sbfl --granularity statement tests/test_read_user_choice.py::test_click_invocation
+2026-07-21T17:36:38+0000 | INFO    | Repair result: 57 real candidates, 1 plausible, 1 correct
+2026-07-21T17:36:38+0000 | INFO    | Artifacts: /app/results/assignment03-real/run_002/cases/cookiecutter_3_auto/run_001

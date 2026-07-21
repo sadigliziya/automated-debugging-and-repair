@@ -1,0 +1,227 @@
+{
+  "project": "cookiecutter",
+  "bug_id": 3,
+  "backend": "fauxpy",
+  "mode": "sbfl",
+  "metric": "ochiai",
+  "execution_mode": "real",
+  "status": "success",
+  "execution_time_seconds": 43.46541,
+  "num_locations": 14,
+  "ranked_locations": [
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 71,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 74,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 77,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 78,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 80,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 81,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 83,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 84,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 85,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 86,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 87,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 90,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 91,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "cookiecutter/prompt.py",
+      "line": 93,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 4,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    }
+  ],
+  "mutation_stats": null,
+  "metadata": {
+    "report_dir": "/tmp/apr-assignment03-real/cookiecutter_3_439565fe2bb0/FauxPyReport_cookiecutter_sbfl_statement_traditional_2026_07_21_17_35_17_711279",
+    "command": [
+      "/opt/venv/bin/python",
+      "-m",
+      "pytest",
+      "--src",
+      "cookiecutter",
+      "--family",
+      "sbfl",
+      "--granularity",
+      "statement",
+      "tests/test_read_user_choice.py::test_click_invocation"
+    ],
+    "returncode": 1,
+    "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nrootdir: /tmp/apr-assignment03-real/cookiecutter_3_439565fe2bb0/cookiecutter\nconfigfile: setup.cfg\nplugins: mock-3.15.1, catchlog-1.2.2, cov-7.1.0, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 4 items\n\ntests/test_read_user_choice.py FFFF                                      [100%]\n\n=================================== FAILURES ===================================\n________________________ test_click_invocation[1-hello] ________________________\n\nself = <MagicMock name='prompt' id='139841487259984'>\nargs = ('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4',)\nkwargs = {'type': <MagicMock name='Choice()' id='139841488764512'>, 'default': '1', 'show_choices': False}\n\n    def assert_called_with(self, /, *args, **kwargs):\n        \"\"\"assert that the last call was made with the specified arguments.\n    \n        Raises an AssertionError if the args and keyword args passed in are\n        different to the last call to the mock.\"\"\"\n        if self.call_args is None:\n            expected = self._format_mock_call_signature(args, kwargs)\n            actual = 'not called.'\n            error_message = ('expected call not found.\\nExpected: %s\\n  Actual: %s'\n                    % (expected, actual))\n            raise AssertionError(error_message)\n    \n        def _error_message():\n            msg = self._format_mock_failure_message(args, kwargs)\n            return msg\n        expected = self._call_matcher(_Call((args, kwargs), two=True))\n        actual = self._call_matcher(self.call_args)\n        if actual != expected:\n            cause = expected if isinstance(expected, Exception) else None\n>           raise AssertionError(_error_message()) from cause\nE           AssertionError: expected call not found.\nE           Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488764512'>, default='1', show_choices=False)\nE             Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488764512'>, default='1')\n\n/usr/lib/python3.12/unittest/mock.py:944: AssertionError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <MagicMock name='prompt' id='139841487259984'>\nargs = ('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4',)\nkwargs = {'type': <MagicMock name='Choice()' id='139841488764512'>, 'default': '1', 'show_choices': False}\n\n    def assert_called_once_with(self, /, *args, **kwargs):\n        \"\"\"assert that the mock was called exactly once and that that call was\n        with the specified arguments.\"\"\"\n        if not self.call_count == 1:\n            msg = (\"Expected '%s' to be called once. Called %s times.%s\"\n                   % (self._mock_name or 'mock',\n                      self.call_count,\n                      self._calls_repr()))\n            raise AssertionError(msg)\n>       return self.assert_called_with(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: expected call not found.\nE       Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488764512'>, default='1', show_choices=False)\nE         Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488764512'>, default='1')\nE       \nE       pytest introspection follows:\nE       \nE       Kwargs:\nE       assert {'type': <Mag...default': '1'} == {'type': <Mag...oices': False}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Right contains 1 more item:\nE         {'show_choices': False}\nE         Use -v to get more diff\n\n/usr/lib/python3.12/unittest/mock.py:956: AssertionError\n\nDuring handling of the above exception, another exception occurred:\n\nmocker = <pytest_mock.plugin.MockerFixture object at 0x7f2f62431190>\nuser_choice = 1, expected_value = 'hello'\n\n    @pytest.mark.parametrize('user_choice, expected_value', enumerate(OPTIONS, 1))\n    def test_click_invocation(mocker, user_choice, expected_value):\n        choice = mocker.patch('click.Choice')\n        choice.return_value = click.Choice(OPTIONS)\n    \n        prompt = mocker.patch('click.prompt')\n        prompt.return_value = '{}'.format(user_choice)\n    \n        assert read_user_choice('varname', OPTIONS) == expected_value\n    \n>       prompt.assert_called_once_with(\n            EXPECTED_PROMPT,\n            type=click.Choice(OPTIONS),\n            default='1',\n            show_choices=False\n        )\nE       AssertionError: expected call not found.\nE       Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488764512'>, default='1', show_choices=False)\nE         Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488764512'>, default='1')\nE       \nE       pytest introspection follows:\nE       \nE       Kwargs:\nE       assert {'type': <Mag...default': '1'} == {'type': <Mag...oices': False}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Right contains 1 more item:\nE         {'show_choices': False}\nE         Use -v to get more diff\n\ntests/test_read_user_choice.py:29: AssertionError\n________________________ test_click_invocation[2-world] ________________________\n\nself = <MagicMock name='prompt' id='139841487899488'>\nargs = ('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4',)\nkwargs = {'type': <MagicMock name='Choice()' id='139841487318496'>, 'default': '1', 'show_choices': False}\n\n    def assert_called_with(self, /, *args, **kwargs):\n        \"\"\"assert that the last call was made with the specified arguments.\n    \n        Raises an AssertionError if the args and keyword args passed in are\n        different to the last call to the mock.\"\"\"\n        if self.call_args is None:\n            expected = self._format_mock_call_signature(args, kwargs)\n            actual = 'not called.'\n            error_message = ('expected call not found.\\nExpected: %s\\n  Actual: %s'\n                    % (expected, actual))\n            raise AssertionError(error_message)\n    \n        def _error_message():\n            msg = self._format_mock_failure_message(args, kwargs)\n            return msg\n        expected = self._call_matcher(_Call((args, kwargs), two=True))\n        actual = self._call_matcher(self.call_args)\n        if actual != expected:\n            cause = expected if isinstance(expected, Exception) else None\n>           raise AssertionError(_error_message()) from cause\nE           AssertionError: expected call not found.\nE           Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487318496'>, default='1', show_choices=False)\nE             Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487318496'>, default='1')\n\n/usr/lib/python3.12/unittest/mock.py:944: AssertionError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <MagicMock name='prompt' id='139841487899488'>\nargs = ('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4',)\nkwargs = {'type': <MagicMock name='Choice()' id='139841487318496'>, 'default': '1', 'show_choices': False}\n\n    def assert_called_once_with(self, /, *args, **kwargs):\n        \"\"\"assert that the mock was called exactly once and that that call was\n        with the specified arguments.\"\"\"\n        if not self.call_count == 1:\n            msg = (\"Expected '%s' to be called once. Called %s times.%s\"\n                   % (self._mock_name or 'mock',\n                      self.call_count,\n                      self._calls_repr()))\n            raise AssertionError(msg)\n>       return self.assert_called_with(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: expected call not found.\nE       Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487318496'>, default='1', show_choices=False)\nE         Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487318496'>, default='1')\nE       \nE       pytest introspection follows:\nE       \nE       Kwargs:\nE       assert {'type': <Mag...default': '1'} == {'type': <Mag...oices': False}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Right contains 1 more item:\nE         {'show_choices': False}\nE         Use -v to get more diff\n\n/usr/lib/python3.12/unittest/mock.py:956: AssertionError\n\nDuring handling of the above exception, another exception occurred:\n\nmocker = <pytest_mock.plugin.MockerFixture object at 0x7f2f622d1bb0>\nuser_choice = 2, expected_value = 'world'\n\n    @pytest.mark.parametrize('user_choice, expected_value', enumerate(OPTIONS, 1))\n    def test_click_invocation(mocker, user_choice, expected_value):\n        choice = mocker.patch('click.Choice')\n        choice.return_value = click.Choice(OPTIONS)\n    \n        prompt = mocker.patch('click.prompt')\n        prompt.return_value = '{}'.format(user_choice)\n    \n        assert read_user_choice('varname', OPTIONS) == expected_value\n    \n>       prompt.assert_called_once_with(\n            EXPECTED_PROMPT,\n            type=click.Choice(OPTIONS),\n            default='1',\n            show_choices=False\n        )\nE       AssertionError: expected call not found.\nE       Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487318496'>, default='1', show_choices=False)\nE         Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487318496'>, default='1')\nE       \nE       pytest introspection follows:\nE       \nE       Kwargs:\nE       assert {'type': <Mag...default': '1'} == {'type': <Mag...oices': False}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Right contains 1 more item:\nE         {'show_choices': False}\nE         Use -v to get more diff\n\ntests/test_read_user_choice.py:29: AssertionError\n_________________________ test_click_invocation[3-foo] _________________________\n\nself = <MagicMock name='prompt' id='139841487799216'>\nargs = ('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4',)\nkwargs = {'type': <MagicMock name='Choice()' id='139841488122800'>, 'default': '1', 'show_choices': False}\n\n    def assert_called_with(self, /, *args, **kwargs):\n        \"\"\"assert that the last call was made with the specified arguments.\n    \n        Raises an AssertionError if the args and keyword args passed in are\n        different to the last call to the mock.\"\"\"\n        if self.call_args is None:\n            expected = self._format_mock_call_signature(args, kwargs)\n            actual = 'not called.'\n            error_message = ('expected call not found.\\nExpected: %s\\n  Actual: %s'\n                    % (expected, actual))\n            raise AssertionError(error_message)\n    \n        def _error_message():\n            msg = self._format_mock_failure_message(args, kwargs)\n            return msg\n        expected = self._call_matcher(_Call((args, kwargs), two=True))\n        actual = self._call_matcher(self.call_args)\n        if actual != expected:\n            cause = expected if isinstance(expected, Exception) else None\n>           raise AssertionError(_error_message()) from cause\nE           AssertionError: expected call not found.\nE           Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488122800'>, default='1', show_choices=False)\nE             Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488122800'>, default='1')\n\n/usr/lib/python3.12/unittest/mock.py:944: AssertionError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <MagicMock name='prompt' id='139841487799216'>\nargs = ('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4',)\nkwargs = {'type': <MagicMock name='Choice()' id='139841488122800'>, 'default': '1', 'show_choices': False}\n\n    def assert_called_once_with(self, /, *args, **kwargs):\n        \"\"\"assert that the mock was called exactly once and that that call was\n        with the specified arguments.\"\"\"\n        if not self.call_count == 1:\n            msg = (\"Expected '%s' to be called once. Called %s times.%s\"\n                   % (self._mock_name or 'mock',\n                      self.call_count,\n                      self._calls_repr()))\n            raise AssertionError(msg)\n>       return self.assert_called_with(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: expected call not found.\nE       Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488122800'>, default='1', show_choices=False)\nE         Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488122800'>, default='1')\nE       \nE       pytest introspection follows:\nE       \nE       Kwargs:\nE       assert {'type': <Mag...default': '1'} == {'type': <Mag...oices': False}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Right contains 1 more item:\nE         {'show_choices': False}\nE         Use -v to get more diff\n\n/usr/lib/python3.12/unittest/mock.py:956: AssertionError\n\nDuring handling of the above exception, another exception occurred:\n\nmocker = <pytest_mock.plugin.MockerFixture object at 0x7f2f62395cd0>\nuser_choice = 3, expected_value = 'foo'\n\n    @pytest.mark.parametrize('user_choice, expected_value', enumerate(OPTIONS, 1))\n    def test_click_invocation(mocker, user_choice, expected_value):\n        choice = mocker.patch('click.Choice')\n        choice.return_value = click.Choice(OPTIONS)\n    \n        prompt = mocker.patch('click.prompt')\n        prompt.return_value = '{}'.format(user_choice)\n    \n        assert read_user_choice('varname', OPTIONS) == expected_value\n    \n>       prompt.assert_called_once_with(\n            EXPECTED_PROMPT,\n            type=click.Choice(OPTIONS),\n            default='1',\n            show_choices=False\n        )\nE       AssertionError: expected call not found.\nE       Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488122800'>, default='1', show_choices=False)\nE         Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841488122800'>, default='1')\nE       \nE       pytest introspection follows:\nE       \nE       Kwargs:\nE       assert {'type': <Mag...default': '1'} == {'type': <Mag...oices': False}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Right contains 1 more item:\nE         {'show_choices': False}\nE         Use -v to get more diff\n\ntests/test_read_user_choice.py:29: AssertionError\n_________________________ test_click_invocation[4-bar] _________________________\n\nself = <MagicMock name='prompt' id='139841487910672'>\nargs = ('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4',)\nkwargs = {'type': <MagicMock name='Choice()' id='139841487907024'>, 'default': '1', 'show_choices': False}\n\n    def assert_called_with(self, /, *args, **kwargs):\n        \"\"\"assert that the last call was made with the specified arguments.\n    \n        Raises an AssertionError if the args and keyword args passed in are\n        different to the last call to the mock.\"\"\"\n        if self.call_args is None:\n            expected = self._format_mock_call_signature(args, kwargs)\n            actual = 'not called.'\n            error_message = ('expected call not found.\\nExpected: %s\\n  Actual: %s'\n                    % (expected, actual))\n            raise AssertionError(error_message)\n    \n        def _error_message():\n            msg = self._format_mock_failure_message(args, kwargs)\n            return msg\n        expected = self._call_matcher(_Call((args, kwargs), two=True))\n        actual = self._call_matcher(self.call_args)\n        if actual != expected:\n            cause = expected if isinstance(expected, Exception) else None\n>           raise AssertionError(_error_message()) from cause\nE           AssertionError: expected call not found.\nE           Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487907024'>, default='1', show_choices=False)\nE             Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487907024'>, default='1')\n\n/usr/lib/python3.12/unittest/mock.py:944: AssertionError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <MagicMock name='prompt' id='139841487910672'>\nargs = ('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4',)\nkwargs = {'type': <MagicMock name='Choice()' id='139841487907024'>, 'default': '1', 'show_choices': False}\n\n    def assert_called_once_with(self, /, *args, **kwargs):\n        \"\"\"assert that the mock was called exactly once and that that call was\n        with the specified arguments.\"\"\"\n        if not self.call_count == 1:\n            msg = (\"Expected '%s' to be called once. Called %s times.%s\"\n                   % (self._mock_name or 'mock',\n                      self.call_count,\n                      self._calls_repr()))\n            raise AssertionError(msg)\n>       return self.assert_called_with(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: expected call not found.\nE       Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487907024'>, default='1', show_choices=False)\nE         Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487907024'>, default='1')\nE       \nE       pytest introspection follows:\nE       \nE       Kwargs:\nE       assert {'type': <Mag...default': '1'} == {'type': <Mag...oices': False}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Right contains 1 more item:\nE         {'show_choices': False}\nE         Use -v to get more diff\n\n/usr/lib/python3.12/unittest/mock.py:956: AssertionError\n\nDuring handling of the above exception, another exception occurred:\n\nmocker = <pytest_mock.plugin.MockerFixture object at 0x7f2f62394200>\nuser_choice = 4, expected_value = 'bar'\n\n    @pytest.mark.parametrize('user_choice, expected_value', enumerate(OPTIONS, 1))\n    def test_click_invocation(mocker, user_choice, expected_value):\n        choice = mocker.patch('click.Choice')\n        choice.return_value = click.Choice(OPTIONS)\n    \n        prompt = mocker.patch('click.prompt')\n        prompt.return_value = '{}'.format(user_choice)\n    \n        assert read_user_choice('varname', OPTIONS) == expected_value\n    \n>       prompt.assert_called_once_with(\n            EXPECTED_PROMPT,\n            type=click.Choice(OPTIONS),\n            default='1',\n            show_choices=False\n        )\nE       AssertionError: expected call not found.\nE       Expected: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487907024'>, default='1', show_choices=False)\nE         Actual: prompt('Select varname:\\n1 - hello\\n2 - world\\n3 - foo\\n4 - bar\\nChoose from 1, 2, 3, 4', type=<MagicMock name='Choice()' id='139841487907024'>, default='1')\nE       \nE       pytest introspection follows:\nE       \nE       Kwargs:\nE       assert {'type': <Mag...default': '1'} == {'type': <Mag...oices': False}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Right contains 1 more item:\nE         {'show_choices': False}\nE         Use -v to get more diff\n\ntests/test_read_user_choice.py:29: AssertionError\n=============================== warnings summary ===============================\nenv/lib/python3.12/site-packages/_pytest/python.py:124\n  /tmp/apr-assignment03-real/cookiecutter_3_439565fe2bb0/cookiecutter/env/lib/python3.12/site-packages/_pytest/python.py:124: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.\n  Test: tests/test_read_user_choice.py::test_click_invocation, argvalues type: enumerate\n  Please convert to a list or tuple.\n  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators\n    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.3-final-0 ________________\n\nName                          Stmts   Miss  Cover\n-------------------------------------------------\ncookiecutter/__init__.py          1      0   100%\ncookiecutter/__main__.py          2      2     0%\ncookiecutter/cli.py              50     50     0%\ncookiecutter/config.py           51     51     0%\ncookiecutter/environment.py      20     13    35%\ncookiecutter/exceptions.py       23      4    83%\ncookiecutter/extensions.py        8      8     0%\ncookiecutter/find.py             17     17     0%\ncookiecutter/generate.py        165    165     0%\ncookiecutter/hooks.py            60     60     0%\ncookiecutter/log.py              21     21     0%\ncookiecutter/main.py             30     30     0%\ncookiecutter/prompt.py           89     72    19%\ncookiecutter/replay.py           29     29     0%\ncookiecutter/repository.py       38     38     0%\ncookiecutter/utils.py            49     32    35%\ncookiecutter/vcs.py              53     53     0%\ncookiecutter/zipfile.py          61     61     0%\n-------------------------------------------------\nTOTAL                           767    706     8%\n\n\n***************************************************\n                FauxPy Started!                    \n***************************************************\n\nFauxPy: ---> Running SBFL session\n\n\n==============================\n Dynamic Analysis in Progress \n==============================\n\n\n\n--- Dynamic Analysis Complete ---\n\n============================\n Fault Localization Results \n============================\n\n=== Performance ===\nExecution Time: 0.8858\n\n----------------------------\n|   Scores for Tarantula   |\n----------------------------\nFile                   | Line | Score \n--------------------------------------\ncookiecutter/prompt.py |   93 | 1.1000\ncookiecutter/prompt.py |   91 | 1.1000\ncookiecutter/prompt.py |   90 | 1.1000\ncookiecutter/prompt.py |   87 | 1.1000\ncookiecutter/prompt.py |   86 | 1.1000\ncookiecutter/prompt.py |   85 | 1.1000\ncookiecutter/prompt.py |   84 | 1.1000\ncookiecutter/prompt.py |   83 | 1.1000\ncookiecutter/prompt.py |   81 | 1.1000\ncookiecutter/prompt.py |   80 | 1.1000\ncookiecutter/prompt.py |   78 | 1.1000\ncookiecutter/prompt.py |   77 | 1.1000\ncookiecutter/prompt.py |   74 | 1.1000\ncookiecutter/prompt.py |   71 | 1.1000\n--------------------------------------\n\n-------------------------\n|   Scores for Ochiai   |\n-------------------------\nFile                   | Line | Score \n--------------------------------------\ncookiecutter/prompt.py |   93 | 0.9756\ncookiecutter/prompt.py |   91 | 0.9756\ncookiecutter/prompt.py |   90 | 0.9756\ncookiecutter/prompt.py |   87 | 0.9756\ncookiecutter/prompt.py |   86 | 0.9756\ncookiecutter/prompt.py |   85 | 0.9756\ncookiecutter/prompt.py |   84 | 0.9756\ncookiecutter/prompt.py |   83 | 0.9756\ncookiecutter/prompt.py |   81 | 0.9756\ncookiecutter/prompt.py |   80 | 0.9756\ncookiecutter/prompt.py |   78 | 0.9756\ncookiecutter/prompt.py |   77 | 0.9756\ncookiecutter/prompt.py |   74 | 0.9756\ncookiecutter/prompt.py |   71 | 0.9756\n--------------------------------------\n\n------------------------\n|   Scores for Dstar   |\n------------------------\nFile                   | Line | Score   \n----------------------------------------\ncookiecutter/prompt.py |   93 | 160.0000\ncookiecutter/prompt.py |   91 | 160.0000\ncookiecutter/prompt.py |   90 | 160.0000\ncookiecutter/prompt.py |   87 | 160.0000\ncookiecutter/prompt.py |   86 | 160.0000\ncookiecutter/prompt.py |   85 | 160.0000\ncookiecutter/prompt.py |   84 | 160.0000\ncookiecutter/prompt.py |   83 | 160.0000\ncookiecutter/prompt.py |   81 | 160.0000\ncookiecutter/prompt.py |   80 | 160.0000\ncookiecutter/prompt.py |   78 | 160.0000\ncookiecutter/prompt.py |   77 | 160.0000\ncookiecutter/prompt.py |   74 | 160.0000\ncookiecutter/prompt.py |   71 | 160.0000\n----------------------------------------\n\n**************************************************\n                FauxPy Ended!                     \n**************************************************\n\n=========================== short test summary info ============================\nFAILED tests/test_read_user_choice.py::test_click_invocation[1-hello] - Asser...\nFAILED tests/test_read_user_choice.py::test_click_invocation[2-world] - Asser...\nFAILED tests/test_read_user_choice.py::test_click_invocation[3-foo] - Asserti...\nFAILED tests/test_read_user_choice.py::test_click_invocation[4-bar] - Asserti...\n========================= 4 failed, 1 warning in 0.84s =========================\n",
+    "stderr": "/tmp/apr-assignment03-real/cookiecutter_3_439565fe2bb0/cookiecutter/env/lib/python3.12/site-packages/_pytest/config/__init__.py:562: PytestConfigWarning: pytest-catchlog plugin has been merged into the core, please remove it from your requirements.\n  warnings.warn(\n",
+    "subprocess_seconds": 2.4943995820012788,
+    "provenance": {
+      "kind": "real-fauxpy-spectrum",
+      "database": "/tmp/apr-assignment03-real/cookiecutter_3_439565fe2bb0/FauxPyReport_cookiecutter_sbfl_statement_traditional_2026_07_21_17_35_17_711279/fauxpy.db",
+      "metric": "ochiai",
+      "formula_module": "apr_framework.localization.metrics",
+      "tests": {
+        "failing": 4,
+        "passing": 0
+      }
+    },
+    "workspace": "/tmp/apr-assignment03-real/cookiecutter_3_439565fe2bb0"
+  },
+  "message": ""
+}

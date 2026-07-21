@@ -1,0 +1,4 @@
+2026-07-21T17:40:18+0000 | INFO    | Real repair run run_001 for thefuck#25
+2026-07-21T17:40:18+0000 | INFO    | FL mode=perfect metric=ochiai budget=100
+2026-07-21T17:40:53+0000 | INFO    | Repair result: 7 real candidates, 1 plausible, 1 correct
+2026-07-21T17:40:53+0000 | INFO    | Artifacts: /app/results/assignment03-real/run_002/cases/thefuck_25_perfect/run_001

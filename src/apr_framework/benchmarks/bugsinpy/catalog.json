@@ -1,5 +1,5 @@
 {
-  "_comment": "Offline BugsInPy catalog. Project counts mirror the real dataset. The three evaluated bugs contain real commits, failing tests, locations, and developer patches; num_tests and num_failing are explicitly simulation-only values for the Assignment 1 dummy evaluator.",
+  "_comment": "Offline BugsInPy catalog. Project list and bug counts mirror the real BugsInPy dataset. For the evaluated bugs, python_version, buggy_commit, fixed_commit, test_file, faulty_locations and correct_patch are the real BugsInPy ground truth. repair_scenario is a faithful, dependency-free reproduction: its fault line and developer fix are verbatim from the project source, with external collaborators replaced by minimal stubs. num_tests/num_failing and fl_failing_tests/fl_passing_tests are simulation parameters, not measured counts.",
   "projects": {
     "ansible": {
       "bug_count": 18
@@ -73,7 +73,18 @@
       "fl_failing_tests": 6,
       "fl_passing_tests": 22,
       "description": "read_user_choice renders the full choice list twice because click.prompt is called without show_choices=False.",
-      "correct_patch": "diff --git a/cookiecutter/prompt.py b/cookiecutter/prompt.py\nindex 45a065b..da4ada2 100644\n--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -88,7 +88,7 @@ def read_user_choice(var_name, options):\n     ))\n \n     user_choice = click.prompt(\n-        prompt, type=click.Choice(choices), default=default\n+        prompt, type=click.Choice(choices), default=default, show_choices=False\n     )\n     return choice_map[user_choice]\n \n"
+      "correct_patch": "diff --git a/cookiecutter/prompt.py b/cookiecutter/prompt.py\nindex 45a065b..da4ada2 100644\n--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -88,7 +88,7 @@ def read_user_choice(var_name, options):\n     ))\n \n     user_choice = click.prompt(\n-        prompt, type=click.Choice(choices), default=default\n+        prompt, type=click.Choice(choices), default=default, show_choices=False\n     )\n     return choice_map[user_choice]\n \n",
+      "repair_scenario": {
+        "setup": "class _Choice:\n    def __init__(self, choices):\n        self.choices = choices\n\nclass _Click:\n    def __init__(self):\n        self.kwargs = {}\n    def Choice(self, choices):\n        return _Choice(choices)\n    def prompt(self, text, **kwargs):\n        self.kwargs = dict(kwargs)\n        return kwargs.get('default')\n\nclick = _Click()\n",
+        "buggy_code": "def read_user_choice(var_name, options):\n    choices = [str(i) for i in range(1, len(options) + 1)]\n    choice_map = dict(zip(choices, options))\n    default = '1'\n    prompt = 'Select ' + var_name\n    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n    return choice_map[user_choice]\n",
+        "fixed_code": "def read_user_choice(var_name, options):\n    choices = [str(i) for i in range(1, len(options) + 1)]\n    choice_map = dict(zip(choices, options))\n    default = '1'\n    prompt = 'Select ' + var_name\n    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, show_choices=False)\n    return choice_map[user_choice]\n",
+        "fault_line": 6,
+        "entry": "read_user_choice",
+        "checks": [
+          "assert read_user_choice('flavour', ['a', 'b', 'c']) == 'a'",
+          "read_user_choice('flavour', ['a', 'b', 'c'])\nassert click.kwargs.get('show_choices') is False"
+        ]
+      }
     },
     "PySnooper/3": {
       "python_version": "3.8.1",
@@ -94,7 +105,18 @@
       "fl_failing_tests": 4,
       "fl_passing_tests": 18,
       "description": "get_write_function references an undefined name output_path instead of the output parameter, raising NameError when writing to a file path.",
-      "correct_patch": "diff --git a/pysnooper/pysnooper.py b/pysnooper/pysnooper.py\nindex 8d0c6a7..19139d3 100644\n--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -23,7 +23,7 @@ def get_write_function(output):\n             stderr.write(s)\n     elif isinstance(output, (pycompat.PathLike, str)):\n         def write(s):\n-            with open(output_path, 'a') as output_file:\n+            with open(output, 'a') as output_file:\n                 output_file.write(s)\n     else:\n         assert isinstance(output, utils.WritableStream)\n"
+      "correct_patch": "diff --git a/pysnooper/pysnooper.py b/pysnooper/pysnooper.py\nindex 8d0c6a7..19139d3 100644\n--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -23,7 +23,7 @@ def get_write_function(output):\n             stderr.write(s)\n     elif isinstance(output, (pycompat.PathLike, str)):\n         def write(s):\n-            with open(output_path, 'a') as output_file:\n+            with open(output, 'a') as output_file:\n                 output_file.write(s)\n     else:\n         assert isinstance(output, utils.WritableStream)\n",
+      "repair_scenario": {
+        "setup": "import os\nimport tempfile\n",
+        "buggy_code": "def get_write_function(output):\n    def write(s):\n        with open(output_path, 'a') as output_file:\n            output_file.write(s)\n    return write\n",
+        "fixed_code": "def get_write_function(output):\n    def write(s):\n        with open(output, 'a') as output_file:\n            output_file.write(s)\n    return write\n",
+        "fault_line": 3,
+        "entry": "get_write_function",
+        "checks": [
+          "p = os.path.join(tempfile.mkdtemp(), 'out.log')\nget_write_function(p)('hello')\nassert open(p).read() == 'hello'",
+          "p2 = os.path.join(tempfile.mkdtemp(), 'two.log')\nw = get_write_function(p2)\nw('a')\nw('b')\nassert open(p2).read() == 'ab'"
+        ]
+      }
     },
     "thefuck/25": {
       "python_version": "3.7.0",
@@ -115,7 +137,18 @@
       "fl_failing_tests": 3,
       "fl_passing_tests": 12,
       "description": "The mkdir_p rule anchors its regex with ^, so it fails to rewrite the command when mkdir is prefixed (e.g. by sudo).",
-      "correct_patch": "diff --git a/thefuck/rules/mkdir_p.py b/thefuck/rules/mkdir_p.py\nindex 03b40ce..a62b447 100644\n--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@ def match(command, settings):\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)\n"
+      "correct_patch": "diff --git a/thefuck/rules/mkdir_p.py b/thefuck/rules/mkdir_p.py\nindex 03b40ce..a62b447 100644\n--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@ def match(command, settings):\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+      "repair_scenario": {
+        "setup": "import re\n\nclass Command:\n    def __init__(self, script):\n        self.script = script\n",
+        "buggy_code": "def get_new_command(command):\n    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+        "fixed_code": "def get_new_command(command):\n    return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+        "fault_line": 2,
+        "entry": "get_new_command",
+        "checks": [
+          "assert get_new_command(Command('mkdir foo')) == 'mkdir -p foo'",
+          "assert get_new_command(Command('sudo mkdir foo')) == 'sudo mkdir -p foo'"
+        ]
+      }
     }
   }
 }

@@ -1,0 +1,11 @@
+--- a/cookiecutter/prompt.py
++++ b/cookiecutter/prompt.py
+@@ -84,7 +84,7 @@
+     prompt = u'\n'.join((
+         u'Select {}:'.format(var_name),
+         u'\n'.join(choice_lines),
+-        u'Choose from {}'.format(u', '.join(choices))
++        u'Choose from {}'.format(var_name', '.join(choices))
+     ))
+ 
+     user_choice = click.prompt(

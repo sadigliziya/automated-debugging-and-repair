@@ -1,0 +1,11 @@
+--- a/pysnooper/pysnooper.py
++++ b/pysnooper/pysnooper.py
+@@ -24,7 +24,7 @@
+     elif isinstance(output, (pycompat.PathLike, str)):
+         def write(s):
+             with open(output_path, 'a') as output_file:
+-                output_file.write(s)
++                s.write(s)
+     else:
+         assert isinstance(output, utils.WritableStream)
+         def write(s):

@@ -218,3 +218,5 @@ workspace/
 # committed as evidence, so committed sample runs live under runs/.
 !runs/run_001/execution.log
 !runs/assignment02-real/run_001/execution.log
+!results/assignment03/run_001/execution.log
+!results/assignment03-real/run_002/**/execution.log

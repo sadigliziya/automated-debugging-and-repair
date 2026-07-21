@@ -1,0 +1,11 @@
+--- a/thefuck/utils.py
++++ b/thefuck/utils.py
+@@ -60,7 +60,7 @@
+     @wraps(fn)
+     def wrapper(command, settings):
+         if not command.script.startswith('sudo '):
+-            return fn(command, settings)
++            return fn(command, settings, recursive=True)
+ 
+         result = fn(Command(command.script[5:],
+                             command.stdout,

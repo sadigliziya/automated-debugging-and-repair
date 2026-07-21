@@ -173,6 +173,20 @@ class BugsInPyBenchmark(Benchmark):
             return self._test_result(project, bug_id, outcome)
         return self._simulated_tests(project, bug_id)
 
+    def run_tests_in_project(
+        self, project: str, bug_id: int, project_dir: Union[str, Path],
+        *, all_tests: bool = False,
+    ) -> TestResult:
+        """Run relevant or full tests in an already prepared isolated checkout."""
+        if not self._use_real():
+            return self._simulated_tests(project, bug_id)
+        outcome = self._shell.test(
+            Path(project_dir).expanduser().resolve(),
+            timeout_seconds=self.timeout_seconds,
+            all_tests=all_tests,
+        )
+        return self._test_result(project, bug_id, outcome)
+
     def _test_result(
         self, project: str, bug_id: int, outcome: ShellOutcome
     ) -> TestResult:

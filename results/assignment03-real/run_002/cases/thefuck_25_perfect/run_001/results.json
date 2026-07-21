@@ -1,0 +1,894 @@
+{
+  "status": "success",
+  "execution_mode": "real",
+  "project": "thefuck",
+  "bug_id": 25,
+  "result": {
+    "strategy": "template",
+    "applied": true,
+    "is_correct_fix": true,
+    "patch": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+    "summary": "7 real candidates, 1 plausible, 1 correct",
+    "details": {
+      "project": "thefuck",
+      "bug_id": 25,
+      "fl_mode": "perfect",
+      "fl_technique": "perfect:developer-patch",
+      "templates_enabled": [
+        "regex_anchor",
+        "identifier_substitution",
+        "add_keyword_argument"
+      ],
+      "ranker": "simplicity",
+      "budget": 100,
+      "candidates_total": 7,
+      "plausible_count": 1,
+      "correct_count": 1,
+      "time_to_first_plausible": 6.09969,
+      "total_time_seconds": 15.467256,
+      "first_correct_rank_generation": 1,
+      "first_correct_rank_ranked": 1,
+      "first_correct_candidate_rank_generation": null,
+      "first_correct_candidate_rank_ranked": null,
+      "ground_truth_location": {
+        "file": "thefuck/rules/mkdir_p.py",
+        "line": 13,
+        "kind": "remove",
+        "developer_new_line": 13,
+        "source": "git-diff:buggy-HEAD-to-fixed-commit"
+      },
+      "suspicious_lines": [
+        {
+          "file": "thefuck/rules/mkdir_p.py",
+          "line": 13,
+          "score": 1.0
+        }
+      ],
+      "patches": [
+        {
+          "candidate": {
+            "candidate_id": 1,
+            "template": "regex_anchor",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 13,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 4
+          },
+          "plausible": true,
+          "correct": true,
+          "tests_passed": 614,
+          "tests_total": 614,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 1,
+          "ranked_rank": 1,
+          "validation": {
+            "execution_mode": "real",
+            "isolation": "git-worktree",
+            "candidate_worktree": "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001",
+            "isolation_setup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "add",
+                "--detach",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001",
+                "HEAD"
+              ],
+              "returncode": 0,
+              "stdout": "HEAD is now at 42a8b4f Support for hdfs dfs -rm /directory\n",
+              "stderr": "Preparing worktree (detached HEAD 42a8b4f)\n",
+              "duration_seconds": 0.019539154000085546,
+              "timed_out": false
+            },
+            "runtime_inputs": {
+              "source_readmes": [
+                "README.md"
+              ],
+              "candidate_readme": true,
+              "readme_backup": true
+            },
+            "compile": {
+              "command": [
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/env/bin/python",
+                "-m",
+                "py_compile",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/thefuck/rules/mkdir_p.py"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.04476449899993895,
+              "timed_out": false
+            },
+            "failing_tests": {
+              "project": "thefuck",
+              "bug_id": 25,
+              "total": 3,
+              "passed": 3,
+              "failed": 0,
+              "failing_tests": [],
+              "mode": "real",
+              "raw_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py ...                                          [100%]\n\n============================== 3 passed in 0.06s ===============================\n\n",
+              "errors": 0,
+              "returncode": 0,
+              "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py ...                                          [100%]\n\n============================== 3 passed in 0.06s ===============================\n",
+              "stderr": "",
+              "duration_seconds": 1.293731638999816,
+              "timed_out": false,
+              "execution_error": null,
+              "command": [
+                "\"/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/env/bin/python\" -m pytest tests/rules/test_mkdir_p.py::test_get_new_command"
+              ],
+              "success": true,
+              "valid": true
+            },
+            "regression_tests": {
+              "project": "thefuck",
+              "bug_id": 25,
+              "total": 611,
+              "passed": 611,
+              "failed": 0,
+              "failing_tests": [],
+              "mode": "real",
+              "raw_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 662 items\n\ntests/functional/test_bash.py ssssssss                                   [  1%]\ntests/functional/test_fish.py ssssssss                                   [  2%]\ntests/functional/test_tcsh.py ssssssss                                   [  3%]\ntests/functional/test_zsh.py ssssssss                                    [  4%]\ntests/rules/test_apt_get.py s....ssss....                                [  6%]\ntests/rules/test_brew_install.py ss                                      [  7%]\ntests/rules/test_brew_unknown_command.py ..                              [  7%]\ntests/rules/test_brew_upgrade.py ..                                      [  7%]\ntests/rules/test_cargo_no_command.py ..                                  [  8%]\ntests/rules/test_cd_mkdir.py .......                                     [  9%]\ntests/rules/test_cd_parent.py ..                                         [  9%]\ntests/rules/test_composer_not_command.py ..                              [  9%]\ntests/rules/test_cp_omitting_directory.py ......                         [ 10%]\ntests/rules/test_dirty_untar.py ...........................              [ 14%]\ntests/rules/test_dirty_unzip.py ......                                   [ 15%]\ntests/rules/test_django_south_ghost.py ..                                [ 15%]\ntests/rules/test_django_south_merge.py ..                                [ 16%]\ntests/rules/test_docker_not_command.py .....                             [ 16%]\ntests/rules/test_dry.py ....                                             [ 17%]\ntests/rules/test_fix_alt_space.py ..                                     [ 17%]\ntests/rules/test_fix_file.py ........................................... [ 24%]\n...................................................................      [ 34%]\ntests/rules/test_git_add.py .......                                      [ 35%]\ntests/rules/test_git_branch_delete.py ..                                 [ 35%]\ntests/rules/test_git_branch_list.py ...                                  [ 36%]\ntests/rules/test_git_checkout.py .........                               [ 37%]\ntests/rules/test_git_diff_staged.py ........                             [ 38%]\ntests/rules/test_git_fix_stash.py ......                                 [ 39%]\ntests/rules/test_git_not_command.py ..                                   [ 40%]\ntests/rules/test_git_pull.py ..                                          [ 40%]\ntests/rules/test_git_pull_clone.py ..                                    [ 40%]\ntests/rules/test_git_push.py ..                                          [ 40%]\ntests/rules/test_git_push_force.py ............                          [ 42%]\ntests/rules/test_git_push_pull.py ............                           [ 44%]\ntests/rules/test_git_stash.py ......                                     [ 45%]\ntests/rules/test_go_run.py ....                                          [ 46%]\ntests/rules/test_grep_recursive.py ..                                    [ 46%]\ntests/rules/test_gulp_not_task.py ....                                   [ 46%]\ntests/rules/test_has_exists_script.py ..                                 [ 47%]\ntests/rules/test_heroku_not_command.py ......                            [ 48%]\ntests/rules/test_history.py ......                                       [ 49%]\ntests/rules/test_java.py ....                                            [ 49%]\ntests/rules/test_javac.py ....                                           [ 50%]\ntests/rules/test_lein_not_task.py ..                                     [ 50%]\ntests/rules/test_ls_lah.py ..                                            [ 50%]\ntests/rules/test_man.py ................                                 [ 53%]\ntests/rules/test_man_no_space.py ..                                      [ 53%]\ntests/rules/test_mercurial.py ...........................                [ 57%]\ntests/rules/test_mkdir_p.py ...........                                  [ 59%]\ntests/rules/test_no_command.py ..                                        [ 59%]\ntests/rules/test_no_such_file.py ......                                  [ 60%]\ntests/rules/test_open.py ..................                              [ 63%]\ntests/rules/test_pacman.py ss......ssss.....                             [ 65%]\ntests/rules/test_pacman_not_found.py sss...sss...                        [ 67%]\ntests/rules/test_pip_unknown_command.py ..                               [ 67%]\ntests/rules/test_python_command.py ..                                    [ 68%]\ntests/rules/test_python_execute.py ....                                  [ 68%]\ntests/rules/test_quotation_marks.py ......                               [ 69%]\ntests/rules/test_rm_dir.py ..........                                    [ 71%]\ntests/rules/test_rm_root.py .....                                        [ 72%]\ntests/rules/test_sed_unterminated_s.py ..                                [ 72%]\ntests/rules/test_sl_ls.py ..                                             [ 72%]\ntests/rules/test_ssh_known_host.py ...                                   [ 73%]\ntests/rules/test_sudo.py .............                                   [ 75%]\ntests/rules/test_switch_lang.py ........                                 [ 76%]\ntests/rules/test_systemctl.py ..                                         [ 76%]\ntests/rules/test_tmux.py ..                                              [ 76%]\ntests/rules/test_tsuru_login.py .......                                  [ 77%]\ntests/rules/test_tsuru_not_command.py .............                      [ 79%]\ntests/rules/test_unknown_command.py ...........                          [ 81%]\ntests/rules/test_whois.py .......                                        [ 82%]\ntests/test_conf.py ..........                                            [ 84%]\ntests/test_corrector.py ..........                                       [ 85%]\ntests/test_logs.py ..                                                    [ 85%]\ntests/test_main.py .....                                                 [ 86%]\ntests/test_readme.py .                                                   [ 86%]\ntests/test_shells.py .............................................       [ 93%]\ntests/test_types.py ..                                                   [ 93%]\ntests/test_ui.py ..........                                              [ 95%]\ntests/test_utils.py ..............................                       [100%]\n\n=============================== warnings summary ===============================\ntests/test_conf.py:28\n  /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/tests/test_conf.py:28: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture('environ')\n\ntests/test_conf.py:35\n  /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/tests/test_conf.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture('environ')\n\ntests/test_conf.py:59\n  /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/tests/test_conf.py:59: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture('load_source')\n\nthefuck/main.py:6\n  /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/thefuck/main.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n    import pkg_resources\n\ntests/test_shells.py:131\n  /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/tests/test_shells.py:131: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture('environ')\n\ntests/rules/test_dirty_untar.py: 27 warnings\n  /usr/lib/python3.12/tarfile.py:2301: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================= 611 passed, 51 skipped, 32 warnings in 3.33s =================\n\n",
+              "errors": 0,
+              "returncode": 0,
+              "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 662 items\n\ntests/functional/test_bash.py ssssssss                                   [  1%]\ntests/functional/test_fish.py ssssssss                                   [  2%]\ntests/functional/test_tcsh.py ssssssss                                   [  3%]\ntests/functional/test_zsh.py ssssssss                                    [  4%]\ntests/rules/test_apt_get.py s....ssss....                                [  6%]\ntests/rules/test_brew_install.py ss                                      [  7%]\ntests/rules/test_brew_unknown_command.py ..                              [  7%]\ntests/rules/test_brew_upgrade.py ..                                      [  7%]\ntests/rules/test_cargo_no_command.py ..                                  [  8%]\ntests/rules/test_cd_mkdir.py .......                                     [  9%]\ntests/rules/test_cd_parent.py ..                                         [  9%]\ntests/rules/test_composer_not_command.py ..                              [  9%]\ntests/rules/test_cp_omitting_directory.py ......                         [ 10%]\ntests/rules/test_dirty_untar.py ...........................              [ 14%]\ntests/rules/test_dirty_unzip.py ......                                   [ 15%]\ntests/rules/test_django_south_ghost.py ..                                [ 15%]\ntests/rules/test_django_south_merge.py ..                                [ 16%]\ntests/rules/test_docker_not_command.py .....                             [ 16%]\ntests/rules/test_dry.py ....                                             [ 17%]\ntests/rules/test_fix_alt_space.py ..                                     [ 17%]\ntests/rules/test_fix_file.py ........................................... [ 24%]\n...................................................................      [ 34%]\ntests/rules/test_git_add.py .......                                      [ 35%]\ntests/rules/test_git_branch_delete.py ..                                 [ 35%]\ntests/rules/test_git_branch_list.py ...                                  [ 36%]\ntests/rules/test_git_checkout.py .........                               [ 37%]\ntests/rules/test_git_diff_staged.py ........                             [ 38%]\ntests/rules/test_git_fix_stash.py ......                                 [ 39%]\ntests/rules/test_git_not_command.py ..                                   [ 40%]\ntests/rules/test_git_pull.py ..                                          [ 40%]\ntests/rules/test_git_pull_clone.py ..                                    [ 40%]\ntests/rules/test_git_push.py ..                                          [ 40%]\ntests/rules/test_git_push_force.py ............                          [ 42%]\ntests/rules/test_git_push_pull.py ............                           [ 44%]\ntests/rules/test_git_stash.py ......                                     [ 45%]\ntests/rules/test_go_run.py ....                                          [ 46%]\ntests/rules/test_grep_recursive.py ..                                    [ 46%]\ntests/rules/test_gulp_not_task.py ....                                   [ 46%]\ntests/rules/test_has_exists_script.py ..                                 [ 47%]\ntests/rules/test_heroku_not_command.py ......                            [ 48%]\ntests/rules/test_history.py ......                                       [ 49%]\ntests/rules/test_java.py ....                                            [ 49%]\ntests/rules/test_javac.py ....                                           [ 50%]\ntests/rules/test_lein_not_task.py ..                                     [ 50%]\ntests/rules/test_ls_lah.py ..                                            [ 50%]\ntests/rules/test_man.py ................                                 [ 53%]\ntests/rules/test_man_no_space.py ..                                      [ 53%]\ntests/rules/test_mercurial.py ...........................                [ 57%]\ntests/rules/test_mkdir_p.py ...........                                  [ 59%]\ntests/rules/test_no_command.py ..                                        [ 59%]\ntests/rules/test_no_such_file.py ......                                  [ 60%]\ntests/rules/test_open.py ..................                              [ 63%]\ntests/rules/test_pacman.py ss......ssss.....                             [ 65%]\ntests/rules/test_pacman_not_found.py sss...sss...                        [ 67%]\ntests/rules/test_pip_unknown_command.py ..                               [ 67%]\ntests/rules/test_python_command.py ..                                    [ 68%]\ntests/rules/test_python_execute.py ....                                  [ 68%]\ntests/rules/test_quotation_marks.py ......                               [ 69%]\ntests/rules/test_rm_dir.py ..........                                    [ 71%]\ntests/rules/test_rm_root.py .....                                        [ 72%]\ntests/rules/test_sed_unterminated_s.py ..                                [ 72%]\ntests/rules/test_sl_ls.py ..                                             [ 72%]\ntests/rules/test_ssh_known_host.py ...                                   [ 73%]\ntests/rules/test_sudo.py .............                                   [ 75%]\ntests/rules/test_switch_lang.py ........                                 [ 76%]\ntests/rules/test_systemctl.py ..                                         [ 76%]\ntests/rules/test_tmux.py ..                                              [ 76%]\ntests/rules/test_tsuru_login.py .......                                  [ 77%]\ntests/rules/test_tsuru_not_command.py .............                      [ 79%]\ntests/rules/test_unknown_command.py ...........                          [ 81%]\ntests/rules/test_whois.py .......                                        [ 82%]\ntests/test_conf.py ..........                                            [ 84%]\ntests/test_corrector.py ..........                                       [ 85%]\ntests/test_logs.py ..                                                    [ 85%]\ntests/test_main.py .....                                                 [ 86%]\ntests/test_readme.py .                                                   [ 86%]\ntests/test_shells.py .............................................       [ 93%]\ntests/test_types.py ..                                                   [ 93%]\ntests/test_ui.py ..........                                              [ 95%]\ntests/test_utils.py ..............................                       [100%]\n\n=============================== warnings summary ===============================\ntests/test_conf.py:28\n  /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/tests/test_conf.py:28: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture('environ')\n\ntests/test_conf.py:35\n  /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/tests/test_conf.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture('environ')\n\ntests/test_conf.py:59\n  /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/tests/test_conf.py:59: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture('load_source')\n\nthefuck/main.py:6\n  /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/thefuck/main.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n    import pkg_resources\n\ntests/test_shells.py:131\n  /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/tests/test_shells.py:131: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture('environ')\n\ntests/rules/test_dirty_untar.py: 27 warnings\n  /usr/lib/python3.12/tarfile.py:2301: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================= 611 passed, 51 skipped, 32 warnings in 3.33s =================\n",
+              "stderr": "",
+              "duration_seconds": 4.712652947999231,
+              "timed_out": false,
+              "execution_error": null,
+              "command": [
+                "\"/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001/env/bin/python\" -m pytest -p apr_framework.testing.pytest_legacy_compat"
+              ],
+              "success": true,
+              "valid": true
+            },
+            "isolation_cleanup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "remove",
+                "--force",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0001"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.007161772999097593,
+              "timed_out": false
+            },
+            "diff_artifact": "/app/results/assignment03-real/run_002/cases/thefuck_25_perfect/run_001/candidate_diffs/candidate_0001.patch"
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": 2,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 13,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 18
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 3,
+          "fl_score": 1.0,
+          "error": "initially failing tests still fail",
+          "generation_rank": 2,
+          "ranked_rank": null,
+          "validation": {
+            "execution_mode": "real",
+            "isolation": "git-worktree",
+            "candidate_worktree": "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0002",
+            "isolation_setup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "add",
+                "--detach",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0002",
+                "HEAD"
+              ],
+              "returncode": 0,
+              "stdout": "HEAD is now at 42a8b4f Support for hdfs dfs -rm /directory\n",
+              "stderr": "Preparing worktree (detached HEAD 42a8b4f)\n",
+              "duration_seconds": 0.017048826999598532,
+              "timed_out": false
+            },
+            "runtime_inputs": {
+              "source_readmes": [
+                "README.md"
+              ],
+              "candidate_readme": true,
+              "readme_backup": true
+            },
+            "compile": {
+              "command": [
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0002/env/bin/python",
+                "-m",
+                "py_compile",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0002/thefuck/rules/mkdir_p.py"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.05499463200067112,
+              "timed_out": false
+            },
+            "failing_tests": {
+              "project": "thefuck",
+              "bug_id": 25,
+              "total": 3,
+              "passed": 0,
+              "failed": 3,
+              "failing_tests": [
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs"
+              ],
+              "mode": "real",
+              "raw_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0002\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'encoding'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'encoding'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'encoding'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.13s ===============================\n\n",
+              "errors": 0,
+              "returncode": 1,
+              "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0002\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'encoding'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'encoding'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'encoding'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.13s ===============================\n",
+              "stderr": "",
+              "duration_seconds": 1.4500432169988926,
+              "timed_out": false,
+              "execution_error": null,
+              "command": [
+                "\"/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0002/env/bin/python\" -m pytest tests/rules/test_mkdir_p.py::test_get_new_command"
+              ],
+              "success": false,
+              "valid": true
+            },
+            "isolation_cleanup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "remove",
+                "--force",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0002"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.005640806000883458,
+              "timed_out": false
+            },
+            "diff_artifact": "/app/results/assignment03-real/run_002/cases/thefuck_25_perfect/run_001/candidate_diffs/candidate_0002.patch"
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": 3,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 13,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 20
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 3,
+          "fl_score": 1.0,
+          "error": "initially failing tests still fail",
+          "generation_rank": 3,
+          "ranked_rank": null,
+          "validation": {
+            "execution_mode": "real",
+            "isolation": "git-worktree",
+            "candidate_worktree": "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0003",
+            "isolation_setup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "add",
+                "--detach",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0003",
+                "HEAD"
+              ],
+              "returncode": 0,
+              "stdout": "HEAD is now at 42a8b4f Support for hdfs dfs -rm /directory\n",
+              "stderr": "Preparing worktree (detached HEAD 42a8b4f)\n",
+              "duration_seconds": 0.017385276998538757,
+              "timed_out": false
+            },
+            "runtime_inputs": {
+              "source_readmes": [
+                "README.md"
+              ],
+              "candidate_readme": true,
+              "readme_backup": true
+            },
+            "compile": {
+              "command": [
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0003/env/bin/python",
+                "-m",
+                "py_compile",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0003/thefuck/rules/mkdir_p.py"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.045170209001298645,
+              "timed_out": false
+            },
+            "failing_tests": {
+              "project": "thefuck",
+              "bug_id": 25,
+              "total": 3,
+              "passed": 0,
+              "failed": 3,
+              "failing_tests": [
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs"
+              ],
+              "mode": "real",
+              "raw_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0003\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'show_choices'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'show_choices'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'show_choices'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.18s ===============================\n\n",
+              "errors": 0,
+              "returncode": 1,
+              "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0003\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'show_choices'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'show_choices'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'show_choices'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.18s ===============================\n",
+              "stderr": "",
+              "duration_seconds": 1.679129093001393,
+              "timed_out": false,
+              "execution_error": null,
+              "command": [
+                "\"/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0003/env/bin/python\" -m pytest tests/rules/test_mkdir_p.py::test_get_new_command"
+              ],
+              "success": false,
+              "valid": true
+            },
+            "isolation_cleanup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "remove",
+                "--force",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0003"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.008477638999465853,
+              "timed_out": false
+            },
+            "diff_artifact": "/app/results/assignment03-real/run_002/cases/thefuck_25_perfect/run_001/candidate_diffs/candidate_0003.patch"
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": 4,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 13,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 15
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 3,
+          "fl_score": 1.0,
+          "error": "initially failing tests still fail",
+          "generation_rank": 4,
+          "ranked_rank": null,
+          "validation": {
+            "execution_mode": "real",
+            "isolation": "git-worktree",
+            "candidate_worktree": "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0004",
+            "isolation_setup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "add",
+                "--detach",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0004",
+                "HEAD"
+              ],
+              "returncode": 0,
+              "stdout": "HEAD is now at 42a8b4f Support for hdfs dfs -rm /directory\n",
+              "stderr": "Preparing worktree (detached HEAD 42a8b4f)\n",
+              "duration_seconds": 0.02392495899948699,
+              "timed_out": false
+            },
+            "runtime_inputs": {
+              "source_readmes": [
+                "README.md"
+              ],
+              "candidate_readme": true,
+              "readme_backup": true
+            },
+            "compile": {
+              "command": [
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0004/env/bin/python",
+                "-m",
+                "py_compile",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0004/thefuck/rules/mkdir_p.py"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.05689445899952261,
+              "timed_out": false
+            },
+            "failing_tests": {
+              "project": "thefuck",
+              "bug_id": 25,
+              "total": 3,
+              "passed": 0,
+              "failed": 3,
+              "failing_tests": [
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs"
+              ],
+              "mode": "real",
+              "raw_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0004\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'exist_ok'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'exist_ok'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'exist_ok'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.14s ===============================\n\n",
+              "errors": 0,
+              "returncode": 1,
+              "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0004\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'exist_ok'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'exist_ok'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'exist_ok'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.14s ===============================\n",
+              "stderr": "",
+              "duration_seconds": 1.4367522290012857,
+              "timed_out": false,
+              "execution_error": null,
+              "command": [
+                "\"/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0004/env/bin/python\" -m pytest tests/rules/test_mkdir_p.py::test_get_new_command"
+              ],
+              "success": false,
+              "valid": true
+            },
+            "isolation_cleanup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "remove",
+                "--force",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0004"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.005187439999644994,
+              "timed_out": false
+            },
+            "diff_artifact": "/app/results/assignment03-real/run_002/cases/thefuck_25_perfect/run_001/candidate_diffs/candidate_0004.patch"
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": 5,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 13,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 16
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 3,
+          "fl_score": 1.0,
+          "error": "initially failing tests still fail",
+          "generation_rank": 5,
+          "ranked_rank": null,
+          "validation": {
+            "execution_mode": "real",
+            "isolation": "git-worktree",
+            "candidate_worktree": "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0005",
+            "isolation_setup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "add",
+                "--detach",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0005",
+                "HEAD"
+              ],
+              "returncode": 0,
+              "stdout": "HEAD is now at 42a8b4f Support for hdfs dfs -rm /directory\n",
+              "stderr": "Preparing worktree (detached HEAD 42a8b4f)\n",
+              "duration_seconds": 0.017428774999643792,
+              "timed_out": false
+            },
+            "runtime_inputs": {
+              "source_readmes": [
+                "README.md"
+              ],
+              "candidate_readme": true,
+              "readme_backup": true
+            },
+            "compile": {
+              "command": [
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0005/env/bin/python",
+                "-m",
+                "py_compile",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0005/thefuck/rules/mkdir_p.py"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.0458965839989105,
+              "timed_out": false
+            },
+            "failing_tests": {
+              "project": "thefuck",
+              "bug_id": 25,
+              "total": 3,
+              "passed": 0,
+              "failed": 3,
+              "failing_tests": [
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs"
+              ],
+              "mode": "real",
+              "raw_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0005\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'recursive'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'recursive'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'recursive'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.16s ===============================\n\n",
+              "errors": 0,
+              "returncode": 1,
+              "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0005\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'recursive'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'recursive'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'recursive'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.16s ===============================\n",
+              "stderr": "",
+              "duration_seconds": 1.487295412000094,
+              "timed_out": false,
+              "execution_error": null,
+              "command": [
+                "\"/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0005/env/bin/python\" -m pytest tests/rules/test_mkdir_p.py::test_get_new_command"
+              ],
+              "success": false,
+              "valid": true
+            },
+            "isolation_cleanup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "remove",
+                "--force",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0005"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.005400070000177948,
+              "timed_out": false
+            },
+            "diff_artifact": "/app/results/assignment03-real/run_002/cases/thefuck_25_perfect/run_001/candidate_diffs/candidate_0005.patch"
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": 6,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 13,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 3,
+          "fl_score": 1.0,
+          "error": "initially failing tests still fail",
+          "generation_rank": 6,
+          "ranked_rank": null,
+          "validation": {
+            "execution_mode": "real",
+            "isolation": "git-worktree",
+            "candidate_worktree": "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0006",
+            "isolation_setup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "add",
+                "--detach",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0006",
+                "HEAD"
+              ],
+              "returncode": 0,
+              "stdout": "HEAD is now at 42a8b4f Support for hdfs dfs -rm /directory\n",
+              "stderr": "Preparing worktree (detached HEAD 42a8b4f)\n",
+              "duration_seconds": 0.019355931000973214,
+              "timed_out": false
+            },
+            "runtime_inputs": {
+              "source_readmes": [
+                "README.md"
+              ],
+              "candidate_readme": true,
+              "readme_backup": true
+            },
+            "compile": {
+              "command": [
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0006/env/bin/python",
+                "-m",
+                "py_compile",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0006/thefuck/rules/mkdir_p.py"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.04553783499977726,
+              "timed_out": false
+            },
+            "failing_tests": {
+              "project": "thefuck",
+              "bug_id": 25,
+              "total": 3,
+              "passed": 0,
+              "failed": 3,
+              "failing_tests": [
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs"
+              ],
+              "mode": "real",
+              "raw_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0006\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'strict'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'strict'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'strict'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.12s ===============================\n\n",
+              "errors": 0,
+              "returncode": 1,
+              "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0006\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'strict'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'strict'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'strict'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.12s ===============================\n",
+              "stderr": "",
+              "duration_seconds": 1.369272682000883,
+              "timed_out": false,
+              "execution_error": null,
+              "command": [
+                "\"/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0006/env/bin/python\" -m pytest tests/rules/test_mkdir_p.py::test_get_new_command"
+              ],
+              "success": false,
+              "valid": true
+            },
+            "isolation_cleanup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "remove",
+                "--force",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0006"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.005355387000236078,
+              "timed_out": false
+            },
+            "diff_artifact": "/app/results/assignment03-real/run_002/cases/thefuck_25_perfect/run_001/candidate_diffs/candidate_0006.patch"
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": 7,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 13,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 3,
+          "fl_score": 1.0,
+          "error": "initially failing tests still fail",
+          "generation_rank": 7,
+          "ranked_rank": null,
+          "validation": {
+            "execution_mode": "real",
+            "isolation": "git-worktree",
+            "candidate_worktree": "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0007",
+            "isolation_setup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "add",
+                "--detach",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0007",
+                "HEAD"
+              ],
+              "returncode": 0,
+              "stdout": "HEAD is now at 42a8b4f Support for hdfs dfs -rm /directory\n",
+              "stderr": "Preparing worktree (detached HEAD 42a8b4f)\n",
+              "duration_seconds": 0.018460440000126255,
+              "timed_out": false
+            },
+            "runtime_inputs": {
+              "source_readmes": [
+                "README.md"
+              ],
+              "candidate_readme": true,
+              "readme_backup": true
+            },
+            "compile": {
+              "command": [
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0007/env/bin/python",
+                "-m",
+                "py_compile",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0007/thefuck/rules/mkdir_p.py"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.04374765400098113,
+              "timed_out": false
+            },
+            "failing_tests": {
+              "project": "thefuck",
+              "bug_id": 25,
+              "total": 3,
+              "passed": 0,
+              "failed": 3,
+              "failing_tests": [
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs",
+                "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs"
+              ],
+              "mode": "real",
+              "raw_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0007\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'default'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'default'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'default'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.13s ===============================\n\n",
+              "errors": 0,
+              "returncode": 1,
+              "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0007\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py FFF                                          [100%]\n\n=================================== FAILURES ===================================\n_____________ test_get_new_command[command0-mkdir -p foo/bar/baz] ______________\n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'default'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'default'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/rules/test_mkdir_p.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nthefuck/utils.py:63: in wrapper\n    return fn(command, settings)\n           ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nsettings = None\n\n    @sudo_support\n    def get_new_command(command, settings):\n>       return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: sub() got an unexpected keyword argument 'default'\n\nthefuck/rules/mkdir_p.py:13: TypeError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n============================== 3 failed in 0.13s ===============================\n",
+              "stderr": "",
+              "duration_seconds": 1.4165053140004602,
+              "timed_out": false,
+              "execution_error": null,
+              "command": [
+                "\"/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0007/env/bin/python\" -m pytest tests/rules/test_mkdir_p.py::test_get_new_command"
+              ],
+              "success": false,
+              "valid": true
+            },
+            "isolation_cleanup": {
+              "command": [
+                "git",
+                "-C",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+                "worktree",
+                "remove",
+                "--force",
+                "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/.apr_candidates_1784655638359548012/candidate_0007"
+              ],
+              "returncode": 0,
+              "stdout": "",
+              "stderr": "",
+              "duration_seconds": 0.005426100000477163,
+              "timed_out": false
+            },
+            "diff_artifact": "/app/results/assignment03-real/run_002/cases/thefuck_25_perfect/run_001/candidate_diffs/candidate_0007.patch"
+          }
+        }
+      ],
+      "execution_mode": "real",
+      "localization_provenance": {
+        "execution_mode": "real",
+        "source": "developer-patch",
+        "fixed_commit": "298c04f89c081dc16c8653aa017ca85dd14bfad6",
+        "modified_locations": [
+          {
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 13,
+            "kind": "remove",
+            "developer_new_line": 13,
+            "source": "git-diff:buggy-HEAD-to-fixed-commit"
+          },
+          {
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 14,
+            "kind": "add",
+            "developer_new_line": 13,
+            "source": "git-diff:buggy-HEAD-to-fixed-commit"
+          }
+        ]
+      },
+      "developer_patch_source": "git-diff:buggy-HEAD-to-fixed-commit",
+      "modified_files": [
+        "tests/rules/test_mkdir_p.py",
+        "thefuck/rules/mkdir_p.py"
+      ],
+      "ranking_improved": false,
+      "workspace": "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c",
+      "project_dir": "/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck",
+      "baseline_test": {
+        "project": "thefuck",
+        "bug_id": 25,
+        "total": 3,
+        "passed": 1,
+        "failed": 2,
+        "failing_tests": [
+          "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs",
+          "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs"
+        ],
+        "mode": "real",
+        "raw_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py .FF                                          [100%]\n\n=================================== FAILURES ===================================\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\nE       AssertionError: assert 'hdfs dfs -mkdir foo/bar/baz' == 'hdfs dfs -mk...p foo/bar/baz'\nE         \nE         - hdfs dfs -mkdir -p foo/bar/baz\nE         ?                ---\nE         + hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\nE       AssertionError: assert './bin/hdfs d...r foo/bar/baz' == './bin/hdfs d...p foo/bar/baz'\nE         \nE         - ./bin/hdfs dfs -mkdir -p foo/bar/baz\nE         ?                      ---\nE         + ./bin/hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n========================= 2 failed, 1 passed in 0.11s ==========================\n\n",
+        "errors": 0,
+        "returncode": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py .FF                                          [100%]\n\n=================================== FAILURES ===================================\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\nE       AssertionError: assert 'hdfs dfs -mkdir foo/bar/baz' == 'hdfs dfs -mk...p foo/bar/baz'\nE         \nE         - hdfs dfs -mkdir -p foo/bar/baz\nE         ?                ---\nE         + hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\nE       AssertionError: assert './bin/hdfs d...r foo/bar/baz' == './bin/hdfs d...p foo/bar/baz'\nE         \nE         - ./bin/hdfs dfs -mkdir -p foo/bar/baz\nE         ?                      ---\nE         + ./bin/hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n========================= 2 failed, 1 passed in 0.11s ==========================\n",
+        "stderr": "",
+        "duration_seconds": 1.3197459960010747,
+        "timed_out": false,
+        "execution_error": null,
+        "command": [
+          "\"/tmp/apr-assignment03-real/thefuck_25_repair_d08066eb685c/thefuck/env/bin/python\" -m pytest tests/rules/test_mkdir_p.py::test_get_new_command"
+        ],
+        "success": false,
+        "valid": true
+      }
+    }
+  }
+}

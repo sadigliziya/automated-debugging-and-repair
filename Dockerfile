@@ -34,7 +34,7 @@ COPY . /app
 RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
-# Editable install with FauxPy and the test dependencies.
+# Editable install with the real fault-localization and test dependencies.
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -e ".[dev,fauxpy]"
 

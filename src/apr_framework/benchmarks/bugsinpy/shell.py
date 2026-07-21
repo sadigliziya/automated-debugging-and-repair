@@ -340,10 +340,15 @@ class BugsInPyShell:
             (virtualenv / "lib").glob("python*/site-packages")
         )
         if project_site_dirs:
-            # FauxPy executes mutants in child interpreters from the prepared
-            # project environment. Expose the framework runtime without
-            # shadowing Python 3.12 standard-library modules via PYTHONPATH.
+            # A .pth file is processed after the standard library.  This makes
+            # FauxPy/the framework importable to nested mutant subprocesses
+            # without putting third-party backports (notably ``pathlib``) ahead
+            # of Python 3.12's standard-library modules via PYTHONPATH.
             runtime_paths = list(site.getsitepackages())
+            # Editable framework installs expose ``apr_framework`` from the
+            # repository's src directory via a .pth file.  Adding only the
+            # outer site-packages path does not recursively process that .pth,
+            # so include the concrete source root as well.
             framework_source = Path(__file__).resolve().parents[3]
             if (framework_source / "apr_framework").is_dir():
                 runtime_paths.insert(0, str(framework_source))
@@ -357,6 +362,7 @@ class BugsInPyShell:
 
     def test(
         self, project_dir: Path, timeout_seconds: Optional[float] = None,
+        all_tests: bool = False,
     ) -> ShellOutcome:
         """Run each benchmark test command and preserve its real exit status.
 
@@ -384,6 +390,11 @@ class BugsInPyShell:
                 5, "", f"benchmark test command file is empty: {run_file}",
                 [str(run_file)],
             )
+
+        if all_tests:
+            commands = [
+                "pytest -p apr_framework.testing.pytest_legacy_compat"
+            ]
 
         env = self.project_environment(project_dir)
         project_python = project_dir / "env" / (

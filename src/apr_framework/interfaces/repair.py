@@ -15,7 +15,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 from ..interfaces.fault_localization import FaultLocation
 from ..models import BugInfo, RepairResult, TestResult
@@ -43,6 +43,9 @@ class RepairContext:
     test_result: Optional[TestResult] = None
     fault_locations: List[FaultLocation] = field(default_factory=list)
     oracle_patch: Optional[str] = None
+    benchmark: Optional[Any] = None
+    artifact_dir: Optional[Path] = None
+    localization_provenance: Dict[str, Any] = field(default_factory=dict)
 
 
 class RepairAlgorithm(ABC):

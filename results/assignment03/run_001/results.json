@@ -1,0 +1,3258 @@
+{
+  "run_id": "run_001",
+  "created_at": "2026-07-18T16:21:04.291557+00:00",
+  "config": {
+    "simulated": true,
+    "seed": 42,
+    "budget": 50,
+    "max_lines": 10,
+    "metric": "ochiai",
+    "ranker": "simplicity",
+    "templates": [
+      "comparison_operator",
+      "arithmetic_operator",
+      "off_by_one",
+      "boolean_operator",
+      "none_check",
+      "add_keyword_argument",
+      "identifier_substitution",
+      "regex_anchor"
+    ],
+    "fl_modes": [
+      "auto",
+      "perfect"
+    ],
+    "output_dir": "results\\assignment03",
+    "bugs": [
+      {
+        "project": "cookiecutter",
+        "bug_id": 3
+      },
+      {
+        "project": "PySnooper",
+        "bug_id": 3
+      },
+      {
+        "project": "thefuck",
+        "bug_id": 25
+      }
+    ]
+  },
+  "reports": [
+    {
+      "project": "cookiecutter",
+      "bug_id": 3,
+      "fl_mode": "auto",
+      "fl_technique": "auto:sbfl:ochiai",
+      "templates_enabled": [
+        "comparison_operator",
+        "arithmetic_operator",
+        "off_by_one",
+        "boolean_operator",
+        "none_check",
+        "add_keyword_argument",
+        "identifier_substitution",
+        "regex_anchor"
+      ],
+      "ranker": "simplicity",
+      "budget": 50,
+      "candidates_total": 50,
+      "plausible_count": 1,
+      "correct_count": 1,
+      "time_to_first_plausible": 0.004156,
+      "total_time_seconds": 0.025701,
+      "first_correct_rank_generation": 1,
+      "first_correct_rank_ranked": 1,
+      "first_correct_candidate_rank_generation": 7,
+      "first_correct_candidate_rank_ranked": 28,
+      "ground_truth_location": {
+        "file": "cookiecutter/prompt.py",
+        "line": 91
+      },
+      "suspicious_lines": [
+        {
+          "line": 6,
+          "score": 1.0
+        },
+        {
+          "line": 2,
+          "score": 0.0
+        },
+        {
+          "line": 3,
+          "score": 0.0
+        },
+        {
+          "line": 4,
+          "score": 0.0
+        },
+        {
+          "line": 5,
+          "score": 0.0
+        },
+        {
+          "line": 7,
+          "score": 0.0
+        }
+      ],
+      "patches": [
+        {
+          "candidate": {
+            "candidate_id": 1,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,7 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n+    if var_name is None:\n+        return None\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return None"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 32
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 1,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 2,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,7 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n+    if var_name is None:\n+        return 0\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return 0"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 2,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 3,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,7 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n+    if var_name is None:\n+        return ''\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return ''"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 30
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 3,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 4,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,7 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n+    if var_name is None:\n+        return []\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return []"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 30
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 4,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 5,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,7 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n+    if var_name is None:\n+        return -1\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return -1"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 30
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 5,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 6,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, encoding='utf-8')\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, encoding='utf-8')"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 18
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 6,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 7,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, show_choices=False)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, show_choices=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 20
+          },
+          "plausible": true,
+          "correct": true,
+          "tests_passed": 2,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 7,
+          "ranked_rank": 1
+        },
+        {
+          "candidate": {
+            "candidate_id": 8,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, exist_ok=True)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, exist_ok=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 15
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 8,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 9,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, recursive=True)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, recursive=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 16
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 9,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 10,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, strict=False)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, strict=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 10,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 11,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = var_name.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = var_name.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 13
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 11,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 12,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = options.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = options.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 10
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 12,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 13,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=var_name.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=var_name.Choice(choices), default=default)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 13
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 13,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 14,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=options.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=options.Choice(choices), default=default)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 10
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 14,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 15,
+            "template": "arithmetic_operator",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for i in range(1, len(options) - 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for i in range(1, len(options) - 1)]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 2
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 15,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 16,
+            "template": "off_by_one",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for i in range(1, len(options) - 1 + 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for i in range(1, len(options) - 1 + 1)]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 4
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 16,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 17,
+            "template": "off_by_one",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for i in range(1, len(options) + 1) - 1]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for i in range(1, len(options) + 1) - 1]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 4
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 17,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 18,
+            "template": "off_by_one",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for i in range(1, len(options) + 1) + 1]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for i in range(1, len(options) + 1) + 1]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 4
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 18,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 19,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,4 +1,6 @@\n def read_user_choice(var_name, options):\n+    if options is None:\n+        return None\n     choices = [str(i) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n",
+            "removed": [],
+            "added": [
+              "if options is None:",
+              "return None"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 31
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 19,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 20,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,4 +1,6 @@\n def read_user_choice(var_name, options):\n+    if options is None:\n+        return 0\n     choices = [str(i) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n",
+            "removed": [],
+            "added": [
+              "if options is None:",
+              "return 0"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 28
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 20,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 21,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,4 +1,6 @@\n def read_user_choice(var_name, options):\n+    if options is None:\n+        return ''\n     choices = [str(i) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n",
+            "removed": [],
+            "added": [
+              "if options is None:",
+              "return ''"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 21,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 22,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,4 +1,6 @@\n def read_user_choice(var_name, options):\n+    if options is None:\n+        return []\n     choices = [str(i) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n",
+            "removed": [],
+            "added": [
+              "if options is None:",
+              "return []"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 22,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 23,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,4 +1,6 @@\n def read_user_choice(var_name, options):\n+    if options is None:\n+        return -1\n     choices = [str(i) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n",
+            "removed": [],
+            "added": [
+              "if options is None:",
+              "return -1"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 23,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 24,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for i in range(1, len(options) + 1, encoding='utf-8')]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for i in range(1, len(options) + 1, encoding='utf-8')]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 18
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 24,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 25,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for i in range(1, len(options) + 1, show_choices=False)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for i in range(1, len(options) + 1, show_choices=False)]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 20
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 25,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 26,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for i in range(1, len(options) + 1, exist_ok=True)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for i in range(1, len(options) + 1, exist_ok=True)]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 15
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 26,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 27,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for i in range(1, len(options) + 1, recursive=True)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for i in range(1, len(options) + 1, recursive=True)]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 16
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 27,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 28,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for i in range(1, len(options) + 1, strict=False)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for i in range(1, len(options) + 1, strict=False)]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 28,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 29,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for i in range(1, len(options) + 1, default=None)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for i in range(1, len(options) + 1, default=None)]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 29,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 30,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(var_name) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(var_name) for i in range(1, len(options) + 1)]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 9
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 30,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 31,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(options) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(options) for i in range(1, len(options) + 1)]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 6
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 31,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 32,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for var_name in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for var_name in range(1, len(options) + 1)]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 9
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 32,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 33,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 2,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,5 @@\n def read_user_choice(var_name, options):\n-    choices = [str(i) for i in range(1, len(options) + 1)]\n+    choices = [str(i) for options in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [
+              "choices = [str(i) for i in range(1, len(options) + 1)]"
+            ],
+            "added": [
+              "choices = [str(i) for options in range(1, len(options) + 1)]"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 6
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 33,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 34,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 3,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,7 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n+    if options is None:\n+        return None\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [],
+            "added": [
+              "if options is None:",
+              "return None"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 31
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 34,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 35,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 3,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,7 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n+    if options is None:\n+        return 0\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [],
+            "added": [
+              "if options is None:",
+              "return 0"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 28
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 35,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 36,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 3,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,7 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n+    if options is None:\n+        return ''\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [],
+            "added": [
+              "if options is None:",
+              "return ''"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 36,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 37,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 3,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,7 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n+    if options is None:\n+        return []\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [],
+            "added": [
+              "if options is None:",
+              "return []"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 37,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 38,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 3,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,5 +1,7 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n+    if options is None:\n+        return -1\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n",
+            "removed": [],
+            "added": [
+              "if options is None:",
+              "return -1"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 38,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 39,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 3,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,6 +1,6 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n-    choice_map = dict(zip(choices, options))\n+    choice_map = dict(zip(choices, options), encoding='utf-8')\n     default = '1'\n     prompt = 'Select ' + var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n",
+            "removed": [
+              "choice_map = dict(zip(choices, options))"
+            ],
+            "added": [
+              "choice_map = dict(zip(choices, options), encoding='utf-8')"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 18
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 39,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 40,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 3,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,6 +1,6 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n-    choice_map = dict(zip(choices, options))\n+    choice_map = dict(zip(choices, options), show_choices=False)\n     default = '1'\n     prompt = 'Select ' + var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n",
+            "removed": [
+              "choice_map = dict(zip(choices, options))"
+            ],
+            "added": [
+              "choice_map = dict(zip(choices, options), show_choices=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 20
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 40,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 41,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 3,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,6 +1,6 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n-    choice_map = dict(zip(choices, options))\n+    choice_map = dict(zip(choices, options), exist_ok=True)\n     default = '1'\n     prompt = 'Select ' + var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n",
+            "removed": [
+              "choice_map = dict(zip(choices, options))"
+            ],
+            "added": [
+              "choice_map = dict(zip(choices, options), exist_ok=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 15
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 41,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 42,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 3,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,6 +1,6 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n-    choice_map = dict(zip(choices, options))\n+    choice_map = dict(zip(choices, options), recursive=True)\n     default = '1'\n     prompt = 'Select ' + var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n",
+            "removed": [
+              "choice_map = dict(zip(choices, options))"
+            ],
+            "added": [
+              "choice_map = dict(zip(choices, options), recursive=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 16
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 42,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 43,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 3,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,6 +1,6 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n-    choice_map = dict(zip(choices, options))\n+    choice_map = dict(zip(choices, options), strict=False)\n     default = '1'\n     prompt = 'Select ' + var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n",
+            "removed": [
+              "choice_map = dict(zip(choices, options))"
+            ],
+            "added": [
+              "choice_map = dict(zip(choices, options), strict=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 43,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 44,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 3,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,6 +1,6 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n-    choice_map = dict(zip(choices, options))\n+    choice_map = dict(zip(choices, options), default=None)\n     default = '1'\n     prompt = 'Select ' + var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n",
+            "removed": [
+              "choice_map = dict(zip(choices, options))"
+            ],
+            "added": [
+              "choice_map = dict(zip(choices, options), default=None)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 44,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 45,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 4,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,6 +1,8 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n+    if var_name is None:\n+        return None\n     default = '1'\n     prompt = 'Select ' + var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return None"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 32
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 45,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 46,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 4,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,6 +1,8 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n+    if var_name is None:\n+        return 0\n     default = '1'\n     prompt = 'Select ' + var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return 0"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 46,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 47,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 4,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,6 +1,8 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n+    if var_name is None:\n+        return ''\n     default = '1'\n     prompt = 'Select ' + var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return ''"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 30
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 47,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 48,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 4,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,6 +1,8 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n+    if var_name is None:\n+        return []\n     default = '1'\n     prompt = 'Select ' + var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return []"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 30
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 48,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 49,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 4,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -1,6 +1,8 @@\n def read_user_choice(var_name, options):\n     choices = [str(i) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n+    if var_name is None:\n+        return -1\n     default = '1'\n     prompt = 'Select ' + var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return -1"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 30
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 49,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 50,
+            "template": "arithmetic_operator",
+            "file": "cookiecutter/prompt.py",
+            "line": 5,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -2,6 +2,6 @@\n     choices = [str(i) for i in range(1, len(options) + 1)]\n     choice_map = dict(zip(choices, options))\n     default = '1'\n-    prompt = 'Select ' + var_name\n+    prompt = 'Select ' - var_name\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "prompt = 'Select ' + var_name"
+            ],
+            "added": [
+              "prompt = 'Select ' - var_name"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 2
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 50,
+          "ranked_rank": null
+        }
+      ]
+    },
+    {
+      "project": "cookiecutter",
+      "bug_id": 3,
+      "fl_mode": "perfect",
+      "fl_technique": "perfect",
+      "templates_enabled": [
+        "comparison_operator",
+        "arithmetic_operator",
+        "off_by_one",
+        "boolean_operator",
+        "none_check",
+        "add_keyword_argument",
+        "identifier_substitution",
+        "regex_anchor"
+      ],
+      "ranker": "simplicity",
+      "budget": 50,
+      "candidates_total": 14,
+      "plausible_count": 1,
+      "correct_count": 1,
+      "time_to_first_plausible": 0.003285,
+      "total_time_seconds": 0.007806,
+      "first_correct_rank_generation": 1,
+      "first_correct_rank_ranked": 1,
+      "first_correct_candidate_rank_generation": 7,
+      "first_correct_candidate_rank_ranked": 9,
+      "ground_truth_location": {
+        "file": "cookiecutter/prompt.py",
+        "line": 91
+      },
+      "suspicious_lines": [
+        {
+          "line": 6,
+          "score": 1.0
+        }
+      ],
+      "patches": [
+        {
+          "candidate": {
+            "candidate_id": 1,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,7 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n+    if var_name is None:\n+        return None\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return None"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 32
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 1,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 2,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,7 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n+    if var_name is None:\n+        return 0\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return 0"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 2,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 3,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,7 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n+    if var_name is None:\n+        return ''\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return ''"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 30
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 3,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 4,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,7 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n+    if var_name is None:\n+        return []\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return []"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 30
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 4,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 5,
+            "template": "none_check",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,7 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n+    if var_name is None:\n+        return -1\n     user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [],
+            "added": [
+              "if var_name is None:",
+              "return -1"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 30
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 5,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 6,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, encoding='utf-8')\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, encoding='utf-8')"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 18
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 6,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 7,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, show_choices=False)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, show_choices=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 20
+          },
+          "plausible": true,
+          "correct": true,
+          "tests_passed": 2,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 7,
+          "ranked_rank": 1
+        },
+        {
+          "candidate": {
+            "candidate_id": 8,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, exist_ok=True)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, exist_ok=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 15
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 8,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 9,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, recursive=True)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, recursive=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 16
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 9,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 10,
+            "template": "add_keyword_argument",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, strict=False)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default, strict=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 10,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 11,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = var_name.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = var_name.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 13
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 11,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 12,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = options.prompt(prompt, type=click.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = options.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 10
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 12,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 13,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=var_name.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=var_name.Choice(choices), default=default)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 13
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 13,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 14,
+            "template": "identifier_substitution",
+            "file": "cookiecutter/prompt.py",
+            "line": 6,
+            "diff": "--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -3,5 +3,5 @@\n     choice_map = dict(zip(choices, options))\n     default = '1'\n     prompt = 'Select ' + var_name\n-    user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)\n+    user_choice = click.prompt(prompt, type=options.Choice(choices), default=default)\n     return choice_map[user_choice]\n",
+            "removed": [
+              "user_choice = click.prompt(prompt, type=click.Choice(choices), default=default)"
+            ],
+            "added": [
+              "user_choice = click.prompt(prompt, type=options.Choice(choices), default=default)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 10
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 14,
+          "ranked_rank": null
+        }
+      ]
+    },
+    {
+      "project": "PySnooper",
+      "bug_id": 3,
+      "fl_mode": "auto",
+      "fl_technique": "auto:sbfl:ochiai",
+      "templates_enabled": [
+        "comparison_operator",
+        "arithmetic_operator",
+        "off_by_one",
+        "boolean_operator",
+        "none_check",
+        "add_keyword_argument",
+        "identifier_substitution",
+        "regex_anchor"
+      ],
+      "ranker": "simplicity",
+      "budget": 50,
+      "candidates_total": 20,
+      "plausible_count": 1,
+      "correct_count": 1,
+      "time_to_first_plausible": 0.013973,
+      "total_time_seconds": 0.030626,
+      "first_correct_rank_generation": 1,
+      "first_correct_rank_ranked": 1,
+      "first_correct_candidate_rank_generation": 7,
+      "first_correct_candidate_rank_ranked": 1,
+      "ground_truth_location": {
+        "file": "pysnooper/pysnooper.py",
+        "line": 26
+      },
+      "suspicious_lines": [
+        {
+          "line": 3,
+          "score": 1.0
+        },
+        {
+          "line": 5,
+          "score": 0.707107
+        },
+        {
+          "line": 4,
+          "score": 0.0
+        }
+      ],
+      "patches": [
+        {
+          "candidate": {
+            "candidate_id": 1,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', encoding='utf-8') as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', encoding='utf-8') as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 18
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 1,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 2,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', show_choices=False) as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', show_choices=False) as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 20
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 2,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 3,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', exist_ok=True) as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', exist_ok=True) as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 15
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 3,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 4,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', recursive=True) as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', recursive=True) as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 16
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 4,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 5,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', strict=False) as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', strict=False) as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 5,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 6,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', default=None) as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', default=None) as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 6,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 7,
+            "template": "identifier_substitution",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output, 'a') as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output, 'a') as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 5
+          },
+          "plausible": true,
+          "correct": true,
+          "tests_passed": 2,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 7,
+          "ranked_rank": 1
+        },
+        {
+          "candidate": {
+            "candidate_id": 8,
+            "template": "identifier_substitution",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a') as output:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a') as output:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 5
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 8,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 9,
+            "template": "none_check",
+            "file": "pysnooper/pysnooper.py",
+            "line": 5,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -2,4 +2,6 @@\n     def write(s):\n         with open(output_path, 'a') as output_file:\n             output_file.write(s)\n+    if output is None:\n+        return None\n     return write\n",
+            "removed": [],
+            "added": [
+              "if output is None:",
+              "return None"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 30
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.707107,
+          "error": "",
+          "generation_rank": 9,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 10,
+            "template": "none_check",
+            "file": "pysnooper/pysnooper.py",
+            "line": 5,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -2,4 +2,6 @@\n     def write(s):\n         with open(output_path, 'a') as output_file:\n             output_file.write(s)\n+    if output is None:\n+        return 0\n     return write\n",
+            "removed": [],
+            "added": [
+              "if output is None:",
+              "return 0"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 27
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.707107,
+          "error": "",
+          "generation_rank": 10,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 11,
+            "template": "none_check",
+            "file": "pysnooper/pysnooper.py",
+            "line": 5,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -2,4 +2,6 @@\n     def write(s):\n         with open(output_path, 'a') as output_file:\n             output_file.write(s)\n+    if output is None:\n+        return ''\n     return write\n",
+            "removed": [],
+            "added": [
+              "if output is None:",
+              "return ''"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 28
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.707107,
+          "error": "",
+          "generation_rank": 11,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 12,
+            "template": "none_check",
+            "file": "pysnooper/pysnooper.py",
+            "line": 5,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -2,4 +2,6 @@\n     def write(s):\n         with open(output_path, 'a') as output_file:\n             output_file.write(s)\n+    if output is None:\n+        return []\n     return write\n",
+            "removed": [],
+            "added": [
+              "if output is None:",
+              "return []"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 28
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.707107,
+          "error": "",
+          "generation_rank": 12,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 13,
+            "template": "none_check",
+            "file": "pysnooper/pysnooper.py",
+            "line": 5,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -2,4 +2,6 @@\n     def write(s):\n         with open(output_path, 'a') as output_file:\n             output_file.write(s)\n+    if output is None:\n+        return -1\n     return write\n",
+            "removed": [],
+            "added": [
+              "if output is None:",
+              "return -1"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 28
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.707107,
+          "error": "",
+          "generation_rank": 13,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 14,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 4,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n         with open(output_path, 'a') as output_file:\n-            output_file.write(s)\n+            output_file.write(s, encoding='utf-8')\n     return write\n",
+            "removed": [
+              "output_file.write(s)"
+            ],
+            "added": [
+              "output_file.write(s, encoding='utf-8')"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 18
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 14,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 15,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 4,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n         with open(output_path, 'a') as output_file:\n-            output_file.write(s)\n+            output_file.write(s, show_choices=False)\n     return write\n",
+            "removed": [
+              "output_file.write(s)"
+            ],
+            "added": [
+              "output_file.write(s, show_choices=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 20
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 15,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 16,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 4,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n         with open(output_path, 'a') as output_file:\n-            output_file.write(s)\n+            output_file.write(s, exist_ok=True)\n     return write\n",
+            "removed": [
+              "output_file.write(s)"
+            ],
+            "added": [
+              "output_file.write(s, exist_ok=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 15
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 16,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 17,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 4,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n         with open(output_path, 'a') as output_file:\n-            output_file.write(s)\n+            output_file.write(s, recursive=True)\n     return write\n",
+            "removed": [
+              "output_file.write(s)"
+            ],
+            "added": [
+              "output_file.write(s, recursive=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 16
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 17,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 18,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 4,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n         with open(output_path, 'a') as output_file:\n-            output_file.write(s)\n+            output_file.write(s, strict=False)\n     return write\n",
+            "removed": [
+              "output_file.write(s)"
+            ],
+            "added": [
+              "output_file.write(s, strict=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 18,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 19,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 4,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n         with open(output_path, 'a') as output_file:\n-            output_file.write(s)\n+            output_file.write(s, default=None)\n     return write\n",
+            "removed": [
+              "output_file.write(s)"
+            ],
+            "added": [
+              "output_file.write(s, default=None)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 19,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 20,
+            "template": "identifier_substitution",
+            "file": "pysnooper/pysnooper.py",
+            "line": 4,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n         with open(output_path, 'a') as output_file:\n-            output_file.write(s)\n+            output.write(s)\n     return write\n",
+            "removed": [
+              "output_file.write(s)"
+            ],
+            "added": [
+              "output.write(s)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 5
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 0.0,
+          "error": "",
+          "generation_rank": 20,
+          "ranked_rank": null
+        }
+      ]
+    },
+    {
+      "project": "PySnooper",
+      "bug_id": 3,
+      "fl_mode": "perfect",
+      "fl_technique": "perfect",
+      "templates_enabled": [
+        "comparison_operator",
+        "arithmetic_operator",
+        "off_by_one",
+        "boolean_operator",
+        "none_check",
+        "add_keyword_argument",
+        "identifier_substitution",
+        "regex_anchor"
+      ],
+      "ranker": "simplicity",
+      "budget": 50,
+      "candidates_total": 8,
+      "plausible_count": 1,
+      "correct_count": 1,
+      "time_to_first_plausible": 0.012454,
+      "total_time_seconds": 0.013673,
+      "first_correct_rank_generation": 1,
+      "first_correct_rank_ranked": 1,
+      "first_correct_candidate_rank_generation": 7,
+      "first_correct_candidate_rank_ranked": 1,
+      "ground_truth_location": {
+        "file": "pysnooper/pysnooper.py",
+        "line": 26
+      },
+      "suspicious_lines": [
+        {
+          "line": 3,
+          "score": 1.0
+        }
+      ],
+      "patches": [
+        {
+          "candidate": {
+            "candidate_id": 1,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', encoding='utf-8') as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', encoding='utf-8') as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 18
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 1,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 2,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', show_choices=False) as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', show_choices=False) as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 20
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 2,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 3,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', exist_ok=True) as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', exist_ok=True) as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 15
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 3,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 4,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', recursive=True) as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', recursive=True) as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 16
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 4,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 5,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', strict=False) as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', strict=False) as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 5,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 6,
+            "template": "add_keyword_argument",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a', default=None) as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a', default=None) as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 6,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 7,
+            "template": "identifier_substitution",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output, 'a') as output_file:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output, 'a') as output_file:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 5
+          },
+          "plausible": true,
+          "correct": true,
+          "tests_passed": 2,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 7,
+          "ranked_rank": 1
+        },
+        {
+          "candidate": {
+            "candidate_id": 8,
+            "template": "identifier_substitution",
+            "file": "pysnooper/pysnooper.py",
+            "line": 3,
+            "diff": "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -1,5 +1,5 @@\n def get_write_function(output):\n     def write(s):\n-        with open(output_path, 'a') as output_file:\n+        with open(output_path, 'a') as output:\n             output_file.write(s)\n     return write\n",
+            "removed": [
+              "with open(output_path, 'a') as output_file:"
+            ],
+            "added": [
+              "with open(output_path, 'a') as output:"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 5
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 8,
+          "ranked_rank": null
+        }
+      ]
+    },
+    {
+      "project": "thefuck",
+      "bug_id": 25,
+      "fl_mode": "auto",
+      "fl_technique": "auto:sbfl:ochiai",
+      "templates_enabled": [
+        "comparison_operator",
+        "arithmetic_operator",
+        "off_by_one",
+        "boolean_operator",
+        "none_check",
+        "add_keyword_argument",
+        "identifier_substitution",
+        "regex_anchor"
+      ],
+      "ranker": "simplicity",
+      "budget": 50,
+      "candidates_total": 13,
+      "plausible_count": 1,
+      "correct_count": 1,
+      "time_to_first_plausible": 0.003022,
+      "total_time_seconds": 0.003023,
+      "first_correct_rank_generation": 1,
+      "first_correct_rank_ranked": 1,
+      "first_correct_candidate_rank_generation": 13,
+      "first_correct_candidate_rank_ranked": 1,
+      "ground_truth_location": {
+        "file": "thefuck/rules/mkdir_p.py",
+        "line": 13
+      },
+      "suspicious_lines": [
+        {
+          "line": 2,
+          "score": 1.0
+        }
+      ],
+      "patches": [
+        {
+          "candidate": {
+            "candidate_id": 1,
+            "template": "none_check",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,4 @@\n def get_new_command(command):\n+    if command is None:\n+        return None\n     return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [],
+            "added": [
+              "if command is None:",
+              "return None"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 31
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 1,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 2,
+            "template": "none_check",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,4 @@\n def get_new_command(command):\n+    if command is None:\n+        return 0\n     return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [],
+            "added": [
+              "if command is None:",
+              "return 0"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 28
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 2,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 3,
+            "template": "none_check",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,4 @@\n def get_new_command(command):\n+    if command is None:\n+        return ''\n     return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [],
+            "added": [
+              "if command is None:",
+              "return ''"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 3,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 4,
+            "template": "none_check",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,4 @@\n def get_new_command(command):\n+    if command is None:\n+        return []\n     return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [],
+            "added": [
+              "if command is None:",
+              "return []"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 4,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 5,
+            "template": "none_check",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,4 @@\n def get_new_command(command):\n+    if command is None:\n+        return -1\n     return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [],
+            "added": [
+              "if command is None:",
+              "return -1"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 5,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 6,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 18
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 6,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 7,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 20
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 7,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 8,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 15
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 8,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 9,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 16
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 9,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 10,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 10,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 11,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 11,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 12,
+            "template": "identifier_substitution",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return command.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return command.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 9
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 12,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 13,
+            "template": "regex_anchor",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 4
+          },
+          "plausible": true,
+          "correct": true,
+          "tests_passed": 2,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 13,
+          "ranked_rank": 1
+        }
+      ]
+    },
+    {
+      "project": "thefuck",
+      "bug_id": 25,
+      "fl_mode": "perfect",
+      "fl_technique": "perfect",
+      "templates_enabled": [
+        "comparison_operator",
+        "arithmetic_operator",
+        "off_by_one",
+        "boolean_operator",
+        "none_check",
+        "add_keyword_argument",
+        "identifier_substitution",
+        "regex_anchor"
+      ],
+      "ranker": "simplicity",
+      "budget": 50,
+      "candidates_total": 13,
+      "plausible_count": 1,
+      "correct_count": 1,
+      "time_to_first_plausible": 0.006983,
+      "total_time_seconds": 0.006984,
+      "first_correct_rank_generation": 1,
+      "first_correct_rank_ranked": 1,
+      "first_correct_candidate_rank_generation": 13,
+      "first_correct_candidate_rank_ranked": 1,
+      "ground_truth_location": {
+        "file": "thefuck/rules/mkdir_p.py",
+        "line": 13
+      },
+      "suspicious_lines": [
+        {
+          "line": 2,
+          "score": 1.0
+        }
+      ],
+      "patches": [
+        {
+          "candidate": {
+            "candidate_id": 1,
+            "template": "none_check",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,4 @@\n def get_new_command(command):\n+    if command is None:\n+        return None\n     return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [],
+            "added": [
+              "if command is None:",
+              "return None"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 31
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 1,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 2,
+            "template": "none_check",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,4 @@\n def get_new_command(command):\n+    if command is None:\n+        return 0\n     return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [],
+            "added": [
+              "if command is None:",
+              "return 0"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 28
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 2,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 3,
+            "template": "none_check",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,4 @@\n def get_new_command(command):\n+    if command is None:\n+        return ''\n     return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [],
+            "added": [
+              "if command is None:",
+              "return ''"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 3,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 4,
+            "template": "none_check",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,4 @@\n def get_new_command(command):\n+    if command is None:\n+        return []\n     return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [],
+            "added": [
+              "if command is None:",
+              "return []"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 4,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 5,
+            "template": "none_check",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,4 @@\n def get_new_command(command):\n+    if command is None:\n+        return -1\n     return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [],
+            "added": [
+              "if command is None:",
+              "return -1"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 29
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 5,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 6,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, encoding='utf-8')"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 18
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 6,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 7,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, show_choices=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 20
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 7,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 8,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, exist_ok=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 15
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 8,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 9,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, recursive=True)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 16
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 9,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 10,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, strict=False)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 10,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 11,
+            "template": "add_keyword_argument",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script, default=None)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 14
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 11,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 12,
+            "template": "identifier_substitution",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return command.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return command.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 9
+          },
+          "plausible": false,
+          "correct": false,
+          "tests_passed": 0,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 12,
+          "ranked_rank": null
+        },
+        {
+          "candidate": {
+            "candidate_id": 13,
+            "template": "regex_anchor",
+            "file": "thefuck/rules/mkdir_p.py",
+            "line": 2,
+            "diff": "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -1,2 +1,2 @@\n def get_new_command(command):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+            "removed": [
+              "return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "added": [
+              "return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)"
+            ],
+            "changed_lines": 2,
+            "edit_distance": 4
+          },
+          "plausible": true,
+          "correct": true,
+          "tests_passed": 2,
+          "tests_total": 2,
+          "fl_score": 1.0,
+          "error": "",
+          "generation_rank": 13,
+          "ranked_rank": 1
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "seed": 42,
+    "ranker": "simplicity",
+    "templates": [
+      "comparison_operator",
+      "arithmetic_operator",
+      "off_by_one",
+      "boolean_operator",
+      "none_check",
+      "add_keyword_argument",
+      "identifier_substitution",
+      "regex_anchor"
+    ],
+    "fl_modes": [
+      "auto",
+      "perfect"
+    ],
+    "bugs": [
+      "cookiecutter#3",
+      "PySnooper#3",
+      "thefuck#25"
+    ],
+    "by_fl_mode": {
+      "auto": {
+        "bugs": 3,
+        "candidates_total": 83,
+        "plausible_total": 3,
+        "correct_total": 3,
+        "bugs_with_plausible": 3,
+        "bugs_with_correct": 3,
+        "mean_time_to_first_plausible": 0.00705
+      },
+      "perfect": {
+        "bugs": 3,
+        "candidates_total": 35,
+        "plausible_total": 3,
+        "correct_total": 3,
+        "bugs_with_plausible": 3,
+        "bugs_with_correct": 3,
+        "mean_time_to_first_plausible": 0.007574
+      }
+    }
+  }
+}

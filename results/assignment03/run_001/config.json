@@ -1,0 +1,46 @@
+{
+  "run_id": "run_001",
+  "framework_version": "0.1.0",
+  "created_at": "2026-07-18T16:21:04.073747+00:00",
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "config": {
+    "simulated": true,
+    "seed": 42,
+    "budget": 50,
+    "max_lines": 10,
+    "metric": "ochiai",
+    "ranker": "simplicity",
+    "templates": [
+      "comparison_operator",
+      "arithmetic_operator",
+      "off_by_one",
+      "boolean_operator",
+      "none_check",
+      "add_keyword_argument",
+      "identifier_substitution",
+      "regex_anchor"
+    ],
+    "fl_modes": [
+      "auto",
+      "perfect"
+    ],
+    "output_dir": "results\\assignment03",
+    "bugs": [
+      {
+        "project": "cookiecutter",
+        "bug_id": 3
+      },
+      {
+        "project": "PySnooper",
+        "bug_id": 3
+      },
+      {
+        "project": "thefuck",
+        "bug_id": 25
+      }
+    ]
+  }
+}

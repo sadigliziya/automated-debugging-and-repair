@@ -1,0 +1,11 @@
+--- a/cookiecutter/prompt.py
++++ b/cookiecutter/prompt.py
+@@ -83,7 +83,7 @@
+     choice_lines = [u'{} - {}'.format(*c) for c in choice_map.items()]
+     prompt = u'\n'.join((
+         u'Select {}:'.format(var_name),
+-        u'\n'.join(choice_lines),
++        u'\n'.join(choice_lines, encoding='utf-8'),
+         u'Choose from {}'.format(u', '.join(choices))
+     ))
+ 

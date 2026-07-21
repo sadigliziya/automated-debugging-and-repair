@@ -1,0 +1,11 @@
+--- a/cookiecutter/prompt.py
++++ b/cookiecutter/prompt.py
+@@ -75,7 +75,7 @@
+         raise ValueError
+ 
+     choice_map = OrderedDict(
+-        (u'{}'.format(i), value) for i, value in enumerate(options, 1)
++        (u'{}'.format(i), var_name) for i, value in enumerate(options, 1)
+     )
+     choices = choice_map.keys()
+     default = u'1'

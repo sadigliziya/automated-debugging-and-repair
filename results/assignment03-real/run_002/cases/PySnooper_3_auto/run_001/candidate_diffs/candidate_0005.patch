@@ -1,0 +1,11 @@
+--- a/pysnooper/pysnooper.py
++++ b/pysnooper/pysnooper.py
+@@ -21,7 +21,7 @@
+         def write(s):
+             stderr = sys.stderr
+             stderr.write(s)
+-    elif isinstance(output, (pycompat.PathLike, str)):
++    elif isinstance(output, (pycompat.PathLike, str), recursive=True):
+         def write(s):
+             with open(output_path, 'a') as output_file:
+                 output_file.write(s)

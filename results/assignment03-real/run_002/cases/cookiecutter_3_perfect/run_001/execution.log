@@ -1,0 +1,4 @@
+2026-07-21T17:36:38+0000 | INFO    | Real repair run run_001 for cookiecutter#3
+2026-07-21T17:36:38+0000 | INFO    | FL mode=perfect metric=ochiai budget=100
+2026-07-21T17:37:17+0000 | INFO    | Repair result: 5 real candidates, 1 plausible, 1 correct
+2026-07-21T17:37:17+0000 | INFO    | Artifacts: /app/results/assignment03-real/run_002/cases/cookiecutter_3_perfect/run_001

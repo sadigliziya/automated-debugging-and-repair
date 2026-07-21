@@ -1,0 +1,38 @@
+{
+  "_comment": "Assignment 3 template-repair evaluation config. Runs each bug under both FL modes ('auto' uses our Assignment 2 SBFL over the reproduction's per-line spectrum; 'perfect' uses the BugsInPy ground-truth fix line). 'simulated' patches and runs the self-contained repair_scenario reproductions in-process, so it needs no BugsInPy/FauxPy install. 'templates', 'ranker', 'budget' and 'bugs' are fully configurable.",
+  "simulated": true,
+  "seed": 42,
+  "budget": 50,
+  "max_lines": 10,
+  "metric": "ochiai",
+  "ranker": "simplicity",
+  "templates": [
+    "comparison_operator",
+    "arithmetic_operator",
+    "off_by_one",
+    "boolean_operator",
+    "none_check",
+    "add_keyword_argument",
+    "identifier_substitution",
+    "regex_anchor"
+  ],
+  "fl_modes": [
+    "auto",
+    "perfect"
+  ],
+  "output_dir": "results/assignment03",
+  "bugs": [
+    {
+      "project": "cookiecutter",
+      "bug_id": 3
+    },
+    {
+      "project": "PySnooper",
+      "bug_id": 3
+    },
+    {
+      "project": "thefuck",
+      "bug_id": 25
+    }
+  ]
+}
