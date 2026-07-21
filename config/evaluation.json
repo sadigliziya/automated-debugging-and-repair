@@ -1,0 +1,24 @@
+{
+  "benchmark": "bugsinpy",
+  "workdir": "workspace",
+  "runs_dir": "runs",
+  "seed": 1234,
+  "repair": {
+    "strategy": "dummy",
+    "correct_probability": 0.5
+  },
+  "bugs": [
+    {
+      "project": "cookiecutter",
+      "bug_id": 3
+    },
+    {
+      "project": "PySnooper",
+      "bug_id": 3
+    },
+    {
+      "project": "thefuck",
+      "bug_id": 25
+    }
+  ]
+}

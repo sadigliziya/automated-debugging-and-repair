@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apr-framework"
+version = "0.1.0"
+description = "A modular Automated Program Repair (APR) framework with a BugsInPy benchmark integration."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Ziya Sadigli" }]
+keywords = ["automated-program-repair", "apr", "bugsinpy", "benchmark", "debugging"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Software Development :: Testing",
+]
+
+# The core framework is intentionally dependency-free so that it always
+# installs and runs, which is important for the in-person checkoff and for
+# graders on a fresh machine. Optional extras below add developer tooling.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/soarsmu/bugsinpy"
+
+# Console entry point. After `pip install -e .` you can call `apr ...`
+# in addition to `python -m apr_framework ...`.
+[project.scripts]
+apr = "apr_framework.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+apr_framework = ["benchmarks/bugsinpy/catalog.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,115 @@
+{
+  "_comment": "Offline BugsInPy catalog. Project counts mirror the real dataset. The three evaluated bugs contain real commits, failing tests, locations, and developer patches; num_tests and num_failing are explicitly simulation-only values for the Assignment 1 dummy evaluator.",
+  "projects": {
+    "ansible": {
+      "bug_count": 18
+    },
+    "black": {
+      "bug_count": 23
+    },
+    "cookiecutter": {
+      "bug_count": 4
+    },
+    "fastapi": {
+      "bug_count": 16
+    },
+    "httpie": {
+      "bug_count": 5
+    },
+    "keras": {
+      "bug_count": 45
+    },
+    "luigi": {
+      "bug_count": 33
+    },
+    "matplotlib": {
+      "bug_count": 30
+    },
+    "pandas": {
+      "bug_count": 170
+    },
+    "PySnooper": {
+      "bug_count": 3
+    },
+    "sanic": {
+      "bug_count": 5
+    },
+    "scrapy": {
+      "bug_count": 40
+    },
+    "spacy": {
+      "bug_count": 10
+    },
+    "thefuck": {
+      "bug_count": 32
+    },
+    "tornado": {
+      "bug_count": 16
+    },
+    "tqdm": {
+      "bug_count": 9
+    },
+    "youtube-dl": {
+      "bug_count": 43
+    }
+  },
+  "bugs": {
+    "cookiecutter/3": {
+      "python_version": "3.6.9",
+      "buggy_commit": "5c282f020a8db7e5e7c4e7b51b010556ca31fb7f",
+      "fixed_commit": "7129d474206761a6156925db78eee4b62a0e3944",
+      "test_file": "tests/test_read_user_choice.py",
+      "num_tests": 5,
+      "num_failing": 1,
+      "failing_tests": [
+        "tests/test_read_user_choice.py::test_click_invocation"
+      ],
+      "faulty_locations": [
+        {
+          "file": "cookiecutter/prompt.py",
+          "line": 91
+        }
+      ],
+      "description": "read_user_choice renders the full choice list twice because click.prompt is called without show_choices=False.",
+      "correct_patch": "diff --git a/cookiecutter/prompt.py b/cookiecutter/prompt.py\nindex 45a065b..da4ada2 100644\n--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -88,7 +88,7 @@ def read_user_choice(var_name, options):\n     ))\n \n     user_choice = click.prompt(\n-        prompt, type=click.Choice(choices), default=default\n+        prompt, type=click.Choice(choices), default=default, show_choices=False\n     )\n     return choice_map[user_choice]\n \n"
+    },
+    "PySnooper/3": {
+      "python_version": "3.8.1",
+      "buggy_commit": "6e3d797be3fa0a746fb5b1b7c7fea78eb926c208",
+      "fixed_commit": "15555ed760000b049aff8fecc79d29339c1224c3",
+      "test_file": "tests/test_pysnooper.py",
+      "num_tests": 5,
+      "num_failing": 1,
+      "failing_tests": [
+        "tests/test_pysnooper.py::test_file_output"
+      ],
+      "faulty_locations": [
+        {
+          "file": "pysnooper/pysnooper.py",
+          "line": 26
+        }
+      ],
+      "description": "get_write_function references an undefined name output_path instead of the output parameter, raising NameError when writing to a file path.",
+      "correct_patch": "diff --git a/pysnooper/pysnooper.py b/pysnooper/pysnooper.py\nindex 8d0c6a7..19139d3 100644\n--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -23,7 +23,7 @@ def get_write_function(output):\n             stderr.write(s)\n     elif isinstance(output, (pycompat.PathLike, str)):\n         def write(s):\n-            with open(output_path, 'a') as output_file:\n+            with open(output, 'a') as output_file:\n                 output_file.write(s)\n     else:\n         assert isinstance(output, utils.WritableStream)\n"
+    },
+    "thefuck/25": {
+      "python_version": "3.7.0",
+      "buggy_commit": "42a8b4f639269886e468762e6d100b6f01aad8ab",
+      "fixed_commit": "298c04f89c081dc16c8653aa017ca85dd14bfad6",
+      "test_file": "tests/rules/test_mkdir_p.py",
+      "num_tests": 5,
+      "num_failing": 1,
+      "failing_tests": [
+        "tests/rules/test_mkdir_p.py::test_get_new_command"
+      ],
+      "faulty_locations": [
+        {
+          "file": "thefuck/rules/mkdir_p.py",
+          "line": 13
+        }
+      ],
+      "description": "The mkdir_p rule anchors its regex with ^, so it fails to rewrite the command when mkdir is prefixed (e.g. by sudo).",
+      "correct_patch": "diff --git a/thefuck/rules/mkdir_p.py b/thefuck/rules/mkdir_p.py\nindex 03b40ce..a62b447 100644\n--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@ def match(command, settings):\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)\n"
+    }
+  }
+}

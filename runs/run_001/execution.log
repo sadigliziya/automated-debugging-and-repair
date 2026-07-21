@@ -1,0 +1,32 @@
+2026-07-18T18:21:03+0200 | INFO    | Starting evaluation run run_001
+2026-07-18T18:21:03+0200 | INFO    | Framework version: 0.1.0
+2026-07-18T18:21:03+0200 | INFO    | Benchmark: bugsinpy
+2026-07-18T18:21:03+0200 | INFO    | Benchmark mode: simulated
+2026-07-18T18:21:03+0200 | INFO    | Repair strategy: dummy
+2026-07-18T18:21:03+0200 | INFO    | RNG seed: 1234
+2026-07-18T18:21:03+0200 | INFO    | Bugs to evaluate: 3
+2026-07-18T18:21:03+0200 | INFO    | ------------------------------------------------------------
+2026-07-18T18:21:03+0200 | INFO    | Evaluating cookiecutter bug #3
+2026-07-18T18:21:03+0200 | INFO    | Bug: read_user_choice renders the full choice list twice because click.prompt is called without show_choices=False.
+2026-07-18T18:21:03+0200 | INFO    | Checkout: success (simulated) -> workspace\cookiecutter
+2026-07-18T18:21:03+0200 | INFO    | Tests (before repair): 5 run, 4 passing, 1 failing (red)
+2026-07-18T18:21:03+0200 | INFO    | Repair: Returned the original buggy program for cookiecutter#3 (coin flip chose no fix, draw=0.966).
+2026-07-18T18:21:03+0200 | INFO    | Tests (after repair): 5 run, 4 passing, 1 failing (red)
+2026-07-18T18:21:03+0200 | INFO    | Bug cookiecutter#3 fixed: False
+2026-07-18T18:21:03+0200 | INFO    | ------------------------------------------------------------
+2026-07-18T18:21:03+0200 | INFO    | Evaluating PySnooper bug #3
+2026-07-18T18:21:03+0200 | INFO    | Bug: get_write_function references an undefined name output_path instead of the output parameter, raising NameError when writing to a file path.
+2026-07-18T18:21:03+0200 | INFO    | Checkout: success (simulated) -> workspace\PySnooper
+2026-07-18T18:21:03+0200 | INFO    | Tests (before repair): 5 run, 4 passing, 1 failing (red)
+2026-07-18T18:21:03+0200 | INFO    | Repair: Returned the known-correct patch for PySnooper#3 (draw=0.441).
+2026-07-18T18:21:03+0200 | INFO    | Tests (after repair): 5 run, 5 passing, 0 failing (green)
+2026-07-18T18:21:03+0200 | INFO    | Bug PySnooper#3 fixed: True
+2026-07-18T18:21:03+0200 | INFO    | ------------------------------------------------------------
+2026-07-18T18:21:03+0200 | INFO    | Evaluating thefuck bug #25
+2026-07-18T18:21:03+0200 | INFO    | Bug: The mkdir_p rule anchors its regex with ^, so it fails to rewrite the command when mkdir is prefixed (e.g. by sudo).
+2026-07-18T18:21:03+0200 | INFO    | Checkout: success (simulated) -> workspace\thefuck
+2026-07-18T18:21:03+0200 | INFO    | Tests (before repair): 5 run, 4 passing, 1 failing (red)
+2026-07-18T18:21:03+0200 | INFO    | Repair: Returned the known-correct patch for thefuck#25 (draw=0.007).
+2026-07-18T18:21:03+0200 | INFO    | Tests (after repair): 5 run, 5 passing, 0 failing (green)
+2026-07-18T18:21:03+0200 | INFO    | Bug thefuck#25 fixed: True
+2026-07-18T18:21:03+0200 | INFO    | Run run_001 finished: 2/3 bugs fixed (status=success)

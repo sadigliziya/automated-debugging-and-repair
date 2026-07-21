@@ -1,0 +1,154 @@
+{
+  "run_id": "run_001",
+  "benchmark": "bugsinpy",
+  "started_at": "2026-07-18T16:21:03.157906+00:00",
+  "finished_at": "2026-07-18T16:21:03.380629+00:00",
+  "status": "success",
+  "totals": {
+    "bugs": 3,
+    "fixed": 2,
+    "not_fixed": 1
+  },
+  "evaluations": [
+    {
+      "project": "cookiecutter",
+      "bug_id": 3,
+      "status": "failure",
+      "checkout": {
+        "project": "cookiecutter",
+        "bug_id": 3,
+        "success": true,
+        "workdir": "workspace\\cookiecutter",
+        "mode": "simulated",
+        "message": "checked out from offline catalog (BugsInPy not installed)"
+      },
+      "test_before": {
+        "project": "cookiecutter",
+        "bug_id": 3,
+        "total": 5,
+        "passed": 4,
+        "failed": 1,
+        "failing_tests": [
+          "tests/test_read_user_choice.py::test_click_invocation"
+        ],
+        "mode": "simulated",
+        "raw_output": "simulated test run from offline catalog",
+        "success": false
+      },
+      "repair": {
+        "strategy": "dummy",
+        "applied": false,
+        "is_correct_fix": false,
+        "patch": null,
+        "summary": "Returned the original buggy program for cookiecutter#3 (coin flip chose no fix, draw=0.966)."
+      },
+      "test_after": {
+        "project": "cookiecutter",
+        "bug_id": 3,
+        "total": 5,
+        "passed": 4,
+        "failed": 1,
+        "failing_tests": [
+          "tests/test_read_user_choice.py::test_click_invocation"
+        ],
+        "mode": "simulated",
+        "raw_output": "post-repair suite unchanged (no fix applied)",
+        "success": false
+      },
+      "fixed": false,
+      "error": null
+    },
+    {
+      "project": "PySnooper",
+      "bug_id": 3,
+      "status": "success",
+      "checkout": {
+        "project": "PySnooper",
+        "bug_id": 3,
+        "success": true,
+        "workdir": "workspace\\PySnooper",
+        "mode": "simulated",
+        "message": "checked out from offline catalog (BugsInPy not installed)"
+      },
+      "test_before": {
+        "project": "PySnooper",
+        "bug_id": 3,
+        "total": 5,
+        "passed": 4,
+        "failed": 1,
+        "failing_tests": [
+          "tests/test_pysnooper.py::test_file_output"
+        ],
+        "mode": "simulated",
+        "raw_output": "simulated test run from offline catalog",
+        "success": false
+      },
+      "repair": {
+        "strategy": "dummy",
+        "applied": true,
+        "is_correct_fix": true,
+        "patch": "diff --git a/pysnooper/pysnooper.py b/pysnooper/pysnooper.py\nindex 8d0c6a7..19139d3 100644\n--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -23,7 +23,7 @@ def get_write_function(output):\n             stderr.write(s)\n     elif isinstance(output, (pycompat.PathLike, str)):\n         def write(s):\n-            with open(output_path, 'a') as output_file:\n+            with open(output, 'a') as output_file:\n                 output_file.write(s)\n     else:\n         assert isinstance(output, utils.WritableStream)\n",
+        "summary": "Returned the known-correct patch for PySnooper#3 (draw=0.441)."
+      },
+      "test_after": {
+        "project": "PySnooper",
+        "bug_id": 3,
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "failing_tests": [],
+        "mode": "simulated",
+        "raw_output": "post-repair suite green (oracle patch applied)",
+        "success": true
+      },
+      "fixed": true,
+      "error": null
+    },
+    {
+      "project": "thefuck",
+      "bug_id": 25,
+      "status": "success",
+      "checkout": {
+        "project": "thefuck",
+        "bug_id": 25,
+        "success": true,
+        "workdir": "workspace\\thefuck",
+        "mode": "simulated",
+        "message": "checked out from offline catalog (BugsInPy not installed)"
+      },
+      "test_before": {
+        "project": "thefuck",
+        "bug_id": 25,
+        "total": 5,
+        "passed": 4,
+        "failed": 1,
+        "failing_tests": [
+          "tests/rules/test_mkdir_p.py::test_get_new_command"
+        ],
+        "mode": "simulated",
+        "raw_output": "simulated test run from offline catalog",
+        "success": false
+      },
+      "repair": {
+        "strategy": "dummy",
+        "applied": true,
+        "is_correct_fix": true,
+        "patch": "diff --git a/thefuck/rules/mkdir_p.py b/thefuck/rules/mkdir_p.py\nindex 03b40ce..a62b447 100644\n--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@ def match(command, settings):\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)\n",
+        "summary": "Returned the known-correct patch for thefuck#25 (draw=0.007)."
+      },
+      "test_after": {
+        "project": "thefuck",
+        "bug_id": 25,
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "failing_tests": [],
+        "mode": "simulated",
+        "raw_output": "post-repair suite green (oracle patch applied)",
+        "success": true
+      },
+      "fixed": true,
+      "error": null
+    }
+  ]
+}

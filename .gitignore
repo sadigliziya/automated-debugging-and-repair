@@ -205,3 +205,15 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# --- apr_framework project-specific ---------------------------------------
+# IDE settings
+.idea/
+
+# Benchmark checkout workspace (regenerated on demand; not committed).
+workspace/
+
+# NOTE: runs/ is intentionally NOT ignored. The assignment requires the
+# evaluation-run artifacts (config.json, results.json, execution.log) to be
+# committed as evidence, so committed sample runs live under runs/.
+!runs/run_001/execution.log

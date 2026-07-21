@@ -1,0 +1,19 @@
+# Keep the build context small and reproducible.
+
+.git
+.github
+.idea
+
+# Virtualenvs and caches
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+*.egg-info
+
+# Benchmark checkouts: recreated on demand, can be hundreds of MB.
+workspace
+
+# Lecture slides / assignment sheets are documentation, not build inputs.
+*.pdf
