@@ -1,0 +1,13 @@
+{
+    "execution_mode":  "real",
+    "project":  "PySnooper",
+    "bug_id":  3,
+    "safe_content_only":  true,
+    "messages":  [
+                     {
+                         "iteration":  1,
+                         "role":  "assistant",
+                         "content":  "```diff\n--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -19,15 +19,15 @@\n def get_write_function(output):\n     if output is None:\n         def write(s):\n             stderr = sys.stderr\n             stderr.write(s)\n     elif isinstance(output, (pycompat.PathLike, str)):\n         def write(s):\n-            with open(output_path, \u0027a\u0027) as output_file:\n+            with open(output, \u0027a\u0027) as output_file:\n                 output_file.write(s)\n     else:\n         assert isinstance(output, utils.WritableStream)\n         def write(s):\n             output.write(s)\n \n     return write\n```"
+                     }
+                 ]
+}

@@ -1,0 +1,30 @@
+{
+    "execution_mode":  "real",
+    "project":  "PySnooper",
+    "bug_id":  3,
+    "safe_content_only":  true,
+    "messages":  [
+                     {
+                         "iteration":  1,
+                         "role":  "assistant",
+                         "content":  "*** Begin Patch\n*** Update File: pysnooper/pysnooper.py\n@@\n def get_write_function(output):\n     if output is None:\n         def write(s):\n             stderr = sys.stderr\n             stderr.write(s)\n     elif isinstance(output, (pycompat.PathLike, str)):\n         def write(s):\n-            with open(output_path, \u0027a\u0027) as output_file:\n+            with open(output, \u0027a\u0027) as output_file:\n                 output_file.write(s)\n     else:\n         assert isinstance(output, utils.WritableStream)\n         def write(s):\n             output.write(s)\n \n     return write\n*** End Patch"
+                     },
+                     {
+                         "iteration":  1,
+                         "role":  "user",
+                         "feedback_type":  "parsing-error",
+                         "content":  "Your response was rejected before validation: response does not contain a unified diff\nReturn a corrected unified diff using the required format."
+                     },
+                     {
+                         "iteration":  2,
+                         "role":  "assistant",
+                         "content":  "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@\n def get_write_function(output):\n     if output is None:\n         def write(s):\n             stderr = sys.stderr\n             stderr.write(s)\n     elif isinstance(output, (pycompat.PathLike, str)):\n         def write(s):\n-            with open(output_path, \u0027a\u0027) as output_file:\n+            with open(output, \u0027a\u0027) as output_file:\n                 output_file.write(s)\n     else:\n         assert isinstance(output, utils.WritableStream)\n         def write(s):\n             output.write(s)\n \n     return write"
+                     },
+                     {
+                         "iteration":  2,
+                         "role":  "user",
+                         "feedback_type":  "parsing-error",
+                         "content":  "Your response was rejected before validation: unified diff contains no hunk\nReturn a corrected unified diff using the required format."
+                     }
+                 ]
+}

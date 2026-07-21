@@ -1,0 +1,346 @@
+{
+  "project": "PySnooper",
+  "bug_id": 3,
+  "backend": "fauxpy",
+  "mode": "sbfl",
+  "metric": "ochiai",
+  "execution_mode": "real",
+  "status": "success",
+  "execution_time_seconds": 24.076037,
+  "num_locations": 23,
+  "ranked_locations": [
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 20,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 24,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 25,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 33,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 65,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 66,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 67,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 68,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 69,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 70,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 71,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 72,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/pysnooper.py",
+      "line": 74,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/tracer.py",
+      "line": 101,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/tracer.py",
+      "line": 102,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/tracer.py",
+      "line": 103,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/tracer.py",
+      "line": 104,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/tracer.py",
+      "line": 105,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/tracer.py",
+      "line": 106,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/tracer.py",
+      "line": 107,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/tracer.py",
+      "line": 108,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/tracer.py",
+      "line": 117,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "pysnooper/tracer.py",
+      "line": 118,
+      "score": 1.0,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 1,
+        "ep": 0,
+        "nf": 0,
+        "np": 0
+      }
+    }
+  ],
+  "mutation_stats": null,
+  "metadata": {
+    "report_dir": "/tmp/apr-assignment04-real/PySnooper_3_0c6040054415/FauxPyReport_PySnooper_sbfl_statement_traditional_2026_07_21_22_16_39_554697",
+    "command": [
+      "/opt/venv/bin/python",
+      "-m",
+      "pytest",
+      "--src",
+      "pysnooper",
+      "--family",
+      "sbfl",
+      "--granularity",
+      "statement",
+      "-q",
+      "-s",
+      "tests/test_pysnooper.py::test_file_output"
+    ],
+    "returncode": 1,
+    "stdout": "F\n=================================== FAILURES ===================================\n_______________________________ test_file_output _______________________________\n\n    def test_file_output():\n    \n        with temp_file_tools.create_temp_folder(prefix='pysnooper') as folder:\n            path = folder / 'foo.log'\n            @pysnooper.snoop(str(path))\n            def my_function(foo):\n                x = 7\n                y = 8\n                return y + x\n>           result = my_function('baba')\n                     ^^^^^^^^^^^^^^^^^^^\n\ntests/test_pysnooper.py:183: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nenv/lib/python3.12/site-packages/decorator/__init__.py:247: in fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npysnooper/pysnooper.py:72: in decorate\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_pysnooper.py:178: in my_function\n    @pysnooper.snoop(str(path))\npysnooper/tracer.py:173: in trace\n    self.write('{indent}{newish_string}{name} = {value_repr}'.format(\npysnooper/tracer.py:114: in write\n    self._write(s)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ns = \"Starting var:.. foo = 'baba'\\n\"\n\n    def write(s):\n>       with open(output_path, 'a') as output_file:\n                  ^^^^^^^^^^^\nE       NameError: name 'output_path' is not defined\n\npysnooper/pysnooper.py:26: NameError\n\n\n***************************************************\n                FauxPy Started!                    \n***************************************************\n\nFauxPy: ---> Running SBFL session\n\n\n==============================\n Dynamic Analysis in Progress \n==============================\n\n\n\n--- Dynamic Analysis Complete ---\n\n============================\n Fault Localization Results \n============================\n\n=== Performance ===\nExecution Time: 0.3546\n\n----------------------------\n|   Scores for Tarantula   |\n----------------------------\nFile                   | Line | Score \n--------------------------------------\npysnooper/tracer.py    |  118 | 1.1000\npysnooper/tracer.py    |  117 | 1.1000\npysnooper/tracer.py    |  108 | 1.1000\npysnooper/tracer.py    |  107 | 1.1000\npysnooper/tracer.py    |  106 | 1.1000\npysnooper/tracer.py    |  105 | 1.1000\npysnooper/tracer.py    |  104 | 1.1000\npysnooper/tracer.py    |  103 | 1.1000\npysnooper/tracer.py    |  102 | 1.1000\npysnooper/tracer.py    |  101 | 1.1000\npysnooper/pysnooper.py |   74 | 1.1000\npysnooper/pysnooper.py |   72 | 1.1000\npysnooper/pysnooper.py |   71 | 1.1000\npysnooper/pysnooper.py |   70 | 1.1000\npysnooper/pysnooper.py |   69 | 1.1000\npysnooper/pysnooper.py |   68 | 1.1000\npysnooper/pysnooper.py |   67 | 1.1000\npysnooper/pysnooper.py |   66 | 1.1000\npysnooper/pysnooper.py |   65 | 1.1000\npysnooper/pysnooper.py |   33 | 1.1000\npysnooper/pysnooper.py |   25 | 1.1000\npysnooper/pysnooper.py |   24 | 1.1000\npysnooper/pysnooper.py |   20 | 1.1000\n--------------------------------------\n\n-------------------------\n|   Scores for Ochiai   |\n-------------------------\nFile                   | Line | Score \n--------------------------------------\npysnooper/tracer.py    |  118 | 0.9091\npysnooper/tracer.py    |  117 | 0.9091\npysnooper/tracer.py    |  108 | 0.9091\npysnooper/tracer.py    |  107 | 0.9091\npysnooper/tracer.py    |  106 | 0.9091\npysnooper/tracer.py    |  105 | 0.9091\npysnooper/tracer.py    |  104 | 0.9091\npysnooper/tracer.py    |  103 | 0.9091\npysnooper/tracer.py    |  102 | 0.9091\npysnooper/tracer.py    |  101 | 0.9091\npysnooper/pysnooper.py |   74 | 0.9091\npysnooper/pysnooper.py |   72 | 0.9091\npysnooper/pysnooper.py |   71 | 0.9091\npysnooper/pysnooper.py |   70 | 0.9091\npysnooper/pysnooper.py |   69 | 0.9091\npysnooper/pysnooper.py |   68 | 0.9091\npysnooper/pysnooper.py |   67 | 0.9091\npysnooper/pysnooper.py |   66 | 0.9091\npysnooper/pysnooper.py |   65 | 0.9091\npysnooper/pysnooper.py |   33 | 0.9091\npysnooper/pysnooper.py |   25 | 0.9091\npysnooper/pysnooper.py |   24 | 0.9091\npysnooper/pysnooper.py |   20 | 0.9091\n--------------------------------------\n\n------------------------\n|   Scores for Dstar   |\n------------------------\nFile                   | Line | Score  \n---------------------------------------\npysnooper/tracer.py    |  118 | 10.0000\npysnooper/tracer.py    |  117 | 10.0000\npysnooper/tracer.py    |  108 | 10.0000\npysnooper/tracer.py    |  107 | 10.0000\npysnooper/tracer.py    |  106 | 10.0000\npysnooper/tracer.py    |  105 | 10.0000\npysnooper/tracer.py    |  104 | 10.0000\npysnooper/tracer.py    |  103 | 10.0000\npysnooper/tracer.py    |  102 | 10.0000\npysnooper/tracer.py    |  101 | 10.0000\npysnooper/pysnooper.py |   74 | 10.0000\npysnooper/pysnooper.py |   72 | 10.0000\npysnooper/pysnooper.py |   71 | 10.0000\npysnooper/pysnooper.py |   70 | 10.0000\npysnooper/pysnooper.py |   69 | 10.0000\npysnooper/pysnooper.py |   68 | 10.0000\npysnooper/pysnooper.py |   67 | 10.0000\npysnooper/pysnooper.py |   66 | 10.0000\npysnooper/pysnooper.py |   65 | 10.0000\npysnooper/pysnooper.py |   33 | 10.0000\npysnooper/pysnooper.py |   25 | 10.0000\npysnooper/pysnooper.py |   24 | 10.0000\npysnooper/pysnooper.py |   20 | 10.0000\n---------------------------------------\n\n**************************************************\n                FauxPy Ended!                     \n**************************************************\n\n=========================== short test summary info ============================\nFAILED tests/test_pysnooper.py::test_file_output - NameError: name 'output_pa...\n1 failed in 0.29s\n",
+    "stderr": "",
+    "subprocess_seconds": 2.42561462699814,
+    "provenance": {
+      "kind": "real-fauxpy-spectrum",
+      "database": "/tmp/apr-assignment04-real/PySnooper_3_0c6040054415/FauxPyReport_PySnooper_sbfl_statement_traditional_2026_07_21_22_16_39_554697/fauxpy.db",
+      "metric": "ochiai",
+      "formula_module": "apr_framework.localization.metrics",
+      "tests": {
+        "failing": 1,
+        "passing": 0
+      }
+    },
+    "workspace": "/tmp/apr-assignment04-real/PySnooper_3_0c6040054415"
+  },
+  "message": ""
+}

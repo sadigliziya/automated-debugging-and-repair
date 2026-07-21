@@ -1,0 +1,10 @@
+--- a/thefuck/rules/mkdir_p.py
++++ b/thefuck/rules/mkdir_p.py
+@@ -12,2 +12,6 @@
+ def get_new_command(command, settings):
+-    return re.sub('^mkdir (.*)', 'mkdir -p \\1', command.script)
++    script = command.script
++    # If -p is already present in the mkdir invocation, don't add it again
++    if re.search(r'^\s*(?:sudo\s+)?mkdir\b.*\s-p(\s|$)', script):
++        return script
++    return re.sub(r'^(\s*(?:sudo\s+)?)mkdir\b', r'\1mkdir -p', script)

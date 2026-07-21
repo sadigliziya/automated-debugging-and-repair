@@ -1,0 +1,13 @@
+{
+    "execution_mode":  "real",
+    "project":  "PySnooper",
+    "bug_id":  3,
+    "safe_content_only":  true,
+    "messages":  [
+                     {
+                         "iteration":  1,
+                         "role":  "assistant",
+                         "content":  "```diff\n--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@\n-        def write(s):\n-            with open(output_path, \u0027a\u0027) as output_file:\n-                output_file.write(s)\n+        def write(s):\n+            with open(output_path, \u0027a\u0027, encoding=\u0027utf-8\u0027) as output_file:\n+                output_file.write(s)\n```"
+                     }
+                 ]
+}

@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import uuid
 from pathlib import Path
-from typing import List, Optional, Tuple
+from typing import Any, List, Optional, Tuple
 
 from ..benchmarks.bugsinpy.adapter import BugsInPyBenchmark
 from ..evaluation.runner import allocate_run_dir
@@ -48,6 +48,9 @@ class RealRepairPipeline:
         budget: int,
         max_lines: int,
         ranker: str,
+        technique: str = "traditional",
+        llm_options: Optional[Any] = None,
+        llm_client: Optional[Any] = None,
     ) -> Tuple[RepairResult, Path]:
         run_dir = allocate_run_dir(self.output_dir)
         logger = build_run_logger(run_dir.name, run_dir / "execution.log")
@@ -60,7 +63,10 @@ class RealRepairPipeline:
                     "real repair requires BugsInPy; pass --home or set BUGSINPY_HOME"
                 )
             logger.info("Real repair run %s for %s#%s", run_dir.name, project, bug_id)
-            logger.info("FL mode=%s metric=%s budget=%s", fl_mode, metric, budget)
+            logger.info(
+                "FL mode=%s metric=%s technique=%s budget=%s",
+                fl_mode, metric, technique, budget,
+            )
 
             if fl_mode == "auto":
                 request = LocalizationRequest(
@@ -83,6 +89,13 @@ class RealRepairPipeline:
                     "metric": localization.metric,
                     "report_dir": localization.metadata.get("report_dir"),
                     "source": "live-localization-result",
+                    "ranked_locations": [
+                        {"rank": rank, **item.to_dict()}
+                        for rank, item in enumerate(
+                            localization.ranked_locations, 1
+                        )
+                    ],
+                    "backend_metadata": localization.metadata,
                 }
                 (run_dir / "localization.json").write_text(
                     json.dumps(localization.to_dict(), indent=2), encoding="utf-8"
@@ -133,10 +146,19 @@ class RealRepairPipeline:
                 })
 
             enabled = templates or list(TEMPLATES)
-            repairer = TemplateRepair(
-                templates=enabled, budget=budget, max_lines=max_lines,
-                ranker=ranker,
-            )
+            if technique == "traditional":
+                repairer = TemplateRepair(
+                    templates=enabled, budget=budget, max_lines=max_lines,
+                    ranker=ranker,
+                )
+            elif technique == "llm":
+                from .llm_repair import LLMRepair, LLMRepairOptions
+
+                repairer = LLMRepair(
+                    llm_options or LLMRepairOptions(), client=llm_client
+                )
+            else:
+                raise ValueError(f"unknown repair technique: {technique}")
             context = RepairContext(
                 bug=bug, workdir=project_dir, test_result=baseline,
                 fault_locations=fault_locations, oracle_patch=truth,
@@ -144,6 +166,37 @@ class RealRepairPipeline:
                 localization_provenance=provenance,
             )
             result = repairer.repair(context)
+            ground_truth = result.details.get("ground_truth_location")
+            actual_fault_rank = None
+            if ground_truth:
+                for index, item in enumerate(
+                    result.details.get("suspicious_lines", []), 1
+                ):
+                    if (
+                        item.get("file") == ground_truth.get("file")
+                        and item.get("line") == ground_truth.get("line")
+                    ):
+                        actual_fault_rank = index
+                        break
+            result.details["actual_fault_rank"] = actual_fault_rank
+            result.details.setdefault("localization_provenance", {})[
+                "ground_truth_evaluation"
+            ] = {
+                "computed_after_localization": True,
+                "actual_fault_rank": actual_fault_rank,
+            }
+            conversation = result.details.get("llm", {}).get("conversation")
+            if conversation is not None:
+                (run_dir / "conversation_trace.json").write_text(
+                    json.dumps({
+                        "execution_mode": "real",
+                        "project": project,
+                        "bug_id": bug_id,
+                        "safe_content_only": True,
+                        "messages": conversation,
+                    }, indent=2),
+                    encoding="utf-8",
+                )
             result.details["workspace"] = str(workspace)
             result.details["project_dir"] = str(project_dir)
             result.details["baseline_test"] = baseline.to_dict()
@@ -159,8 +212,13 @@ class RealRepairPipeline:
                 json.dumps({
                     "execution_mode": "real", "project": project,
                     "bug_id": bug_id, "fl_mode": fl_mode, "metric": metric,
-                    "seed": seed, "templates": enabled, "budget": budget,
+                    "seed": seed, "technique": technique,
+                    "templates": enabled if technique == "traditional" else None,
+                    "budget": budget,
                     "max_lines": max_lines, "ranker": ranker,
+                    "llm": (
+                        repairer.options.to_dict() if technique == "llm" else None
+                    ),
                     "timeout_seconds": self.timeout_seconds,
                     "workdir": str(self.workdir),
                     "bugsinpy_home": str(self.home) if self.home else None,

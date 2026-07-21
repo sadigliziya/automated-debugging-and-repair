@@ -8,6 +8,7 @@ logging and experiment output handling" requirement.
 from __future__ import annotations
 
 import logging
+import hashlib
 from pathlib import Path
 
 _LOG_FORMAT = "%(asctime)s | %(levelname)-7s | %(message)s"
@@ -26,7 +27,13 @@ def build_run_logger(run_id: str, log_file: Path) -> logging.Logger:
         A configured :class:`logging.Logger`. Handlers are reset on each call so
         repeated runs never accumulate duplicate output.
     """
-    logger = logging.getLogger(f"apr_framework.run.{run_id}")
+    # Nested evaluation runners commonly allocate ``run_001`` independently.
+    # Include the resolved artifact path so a per-case logger cannot detach the
+    # parent aggregate logger's handlers merely because their short ids match.
+    path_id = hashlib.sha256(
+        str(log_file.resolve()).encode("utf-8")
+    ).hexdigest()[:16]
+    logger = logging.getLogger(f"apr_framework.run.{run_id}.{path_id}")
     logger.setLevel(logging.DEBUG)
     logger.propagate = False
 

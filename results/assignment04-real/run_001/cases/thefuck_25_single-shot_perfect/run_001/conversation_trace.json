@@ -1,0 +1,13 @@
+{
+    "execution_mode":  "real",
+    "project":  "thefuck",
+    "bug_id":  25,
+    "safe_content_only":  true,
+    "messages":  [
+                     {
+                         "iteration":  1,
+                         "role":  "assistant",
+                         "content":  "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@\n \n \n def get_new_command(command, settings):\n-    return re.sub(\u0027^mkdir (.*)\u0027, \u0027mkdir -p \\\\1\u0027, command.script)\n+    return re.sub(r\u0027^mkdir(\\s+)\u0027, r\u0027mkdir -p\\1\u0027, command.script)"
+                     }
+                 ]
+}

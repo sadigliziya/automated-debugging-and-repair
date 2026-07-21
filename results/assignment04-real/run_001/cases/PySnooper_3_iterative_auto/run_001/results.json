@@ -1,0 +1,849 @@
+{
+    "status":  "success",
+    "execution_mode":  "real",
+    "project":  "PySnooper",
+    "bug_id":  3,
+    "result":  {
+                   "strategy":  "llm",
+                   "applied":  false,
+                   "is_correct_fix":  false,
+                   "patch":  null,
+                   "summary":  "2 LLM queries, 0 candidates, 0 plausible, 0 correct; query-budget-exhausted",
+                   "details":  {
+                                   "project":  "PySnooper",
+                                   "bug_id":  3,
+                                   "technique":  "llm",
+                                   "execution_mode":  "real",
+                                   "fl_mode":  "auto",
+                                   "fl_technique":  "sbfl:ochiai",
+                                   "localization_provenance":  {
+                                                                   "execution_mode":  "real",
+                                                                   "backend":  "fauxpy",
+                                                                   "mode":  "sbfl",
+                                                                   "metric":  "ochiai",
+                                                                   "report_dir":  "/tmp/apr-assignment04-real/PySnooper_3_6b5ff5bed509/FauxPyReport_PySnooper_sbfl_statement_traditional_2026_07_21_22_19_01_641168",
+                                                                   "source":  "live-localization-result",
+                                                                   "ranked_locations":  [
+                                                                                            {
+                                                                                                "rank":  1,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  20,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  2,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  24,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  3,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  25,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  4,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  33,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  5,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  65,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  6,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  66,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  7,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  67,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  8,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  68,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  9,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  69,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  10,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  70,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  11,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  71,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  12,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  72,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  13,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  74,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  14,
+                                                                                                "file":  "pysnooper/tracer.py",
+                                                                                                "line":  101,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  15,
+                                                                                                "file":  "pysnooper/tracer.py",
+                                                                                                "line":  102,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  16,
+                                                                                                "file":  "pysnooper/tracer.py",
+                                                                                                "line":  103,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  17,
+                                                                                                "file":  "pysnooper/tracer.py",
+                                                                                                "line":  104,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  18,
+                                                                                                "file":  "pysnooper/tracer.py",
+                                                                                                "line":  105,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  19,
+                                                                                                "file":  "pysnooper/tracer.py",
+                                                                                                "line":  106,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  20,
+                                                                                                "file":  "pysnooper/tracer.py",
+                                                                                                "line":  107,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  21,
+                                                                                                "file":  "pysnooper/tracer.py",
+                                                                                                "line":  108,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  22,
+                                                                                                "file":  "pysnooper/tracer.py",
+                                                                                                "line":  117,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  23,
+                                                                                                "file":  "pysnooper/tracer.py",
+                                                                                                "line":  118,
+                                                                                                "score":  1.0,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  1,
+                                                                                                                 "ep":  0,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            }
+                                                                                        ],
+                                                                   "backend_metadata":  {
+                                                                                            "report_dir":  "/tmp/apr-assignment04-real/PySnooper_3_6b5ff5bed509/FauxPyReport_PySnooper_sbfl_statement_traditional_2026_07_21_22_19_01_641168",
+                                                                                            "command":  [
+                                                                                                            "/opt/venv/bin/python",
+                                                                                                            "-m",
+                                                                                                            "pytest",
+                                                                                                            "--src",
+                                                                                                            "pysnooper",
+                                                                                                            "--family",
+                                                                                                            "sbfl",
+                                                                                                            "--granularity",
+                                                                                                            "statement",
+                                                                                                            "-q",
+                                                                                                            "-s",
+                                                                                                            "tests/test_pysnooper.py::test_file_output"
+                                                                                                        ],
+                                                                                            "returncode":  1,
+                                                                                            "stdout":  "F\n=================================== FAILURES ===================================\n_______________________________ test_file_output _______________________________\n\n    def test_file_output():\n    \n        with temp_file_tools.create_temp_folder(prefix=\u0027pysnooper\u0027) as folder:\n            path = folder / \u0027foo.log\u0027\n            @pysnooper.snoop(str(path))\n            def my_function(foo):\n                x = 7\n                y = 8\n                return y + x\n\u003e           result = my_function(\u0027baba\u0027)\n                     ^^^^^^^^^^^^^^^^^^^\n\ntests/test_pysnooper.py:183: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nenv/lib/python3.12/site-packages/decorator/__init__.py:247: in fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npysnooper/pysnooper.py:72: in decorate\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_pysnooper.py:178: in my_function\n    @pysnooper.snoop(str(path))\npysnooper/tracer.py:173: in trace\n    self.write(\u0027{indent}{newish_string}{name} = {value_repr}\u0027.format(\npysnooper/tracer.py:114: in write\n    self._write(s)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ns = \"Starting var:.. foo = \u0027baba\u0027\\n\"\n\n    def write(s):\n\u003e       with open(output_path, \u0027a\u0027) as output_file:\n                  ^^^^^^^^^^^\nE       NameError: name \u0027output_path\u0027 is not defined\n\npysnooper/pysnooper.py:26: NameError\n\n\n***************************************************\n                FauxPy Started!                    \n***************************************************\n\nFauxPy: ---\u003e Running SBFL session\n\n\n==============================\n Dynamic Analysis in Progress \n==============================\n\n\n\n--- Dynamic Analysis Complete ---\n\n============================\n Fault Localization Results \n============================\n\n=== Performance ===\nExecution Time: 0.2825\n\n----------------------------\n|   Scores for Tarantula   |\n----------------------------\nFile                   | Line | Score \n--------------------------------------\npysnooper/tracer.py    |  118 | 1.1000\npysnooper/tracer.py    |  117 | 1.1000\npysnooper/tracer.py    |  108 | 1.1000\npysnooper/tracer.py    |  107 | 1.1000\npysnooper/tracer.py    |  106 | 1.1000\npysnooper/tracer.py    |  105 | 1.1000\npysnooper/tracer.py    |  104 | 1.1000\npysnooper/tracer.py    |  103 | 1.1000\npysnooper/tracer.py    |  102 | 1.1000\npysnooper/tracer.py    |  101 | 1.1000\npysnooper/pysnooper.py |   74 | 1.1000\npysnooper/pysnooper.py |   72 | 1.1000\npysnooper/pysnooper.py |   71 | 1.1000\npysnooper/pysnooper.py |   70 | 1.1000\npysnooper/pysnooper.py |   69 | 1.1000\npysnooper/pysnooper.py |   68 | 1.1000\npysnooper/pysnooper.py |   67 | 1.1000\npysnooper/pysnooper.py |   66 | 1.1000\npysnooper/pysnooper.py |   65 | 1.1000\npysnooper/pysnooper.py |   33 | 1.1000\npysnooper/pysnooper.py |   25 | 1.1000\npysnooper/pysnooper.py |   24 | 1.1000\npysnooper/pysnooper.py |   20 | 1.1000\n--------------------------------------\n\n-------------------------\n|   Scores for Ochiai   |\n-------------------------\nFile                   | Line | Score \n--------------------------------------\npysnooper/tracer.py    |  118 | 0.9091\npysnooper/tracer.py    |  117 | 0.9091\npysnooper/tracer.py    |  108 | 0.9091\npysnooper/tracer.py    |  107 | 0.9091\npysnooper/tracer.py    |  106 | 0.9091\npysnooper/tracer.py    |  105 | 0.9091\npysnooper/tracer.py    |  104 | 0.9091\npysnooper/tracer.py    |  103 | 0.9091\npysnooper/tracer.py    |  102 | 0.9091\npysnooper/tracer.py    |  101 | 0.9091\npysnooper/pysnooper.py |   74 | 0.9091\npysnooper/pysnooper.py |   72 | 0.9091\npysnooper/pysnooper.py |   71 | 0.9091\npysnooper/pysnooper.py |   70 | 0.9091\npysnooper/pysnooper.py |   69 | 0.9091\npysnooper/pysnooper.py |   68 | 0.9091\npysnooper/pysnooper.py |   67 | 0.9091\npysnooper/pysnooper.py |   66 | 0.9091\npysnooper/pysnooper.py |   65 | 0.9091\npysnooper/pysnooper.py |   33 | 0.9091\npysnooper/pysnooper.py |   25 | 0.9091\npysnooper/pysnooper.py |   24 | 0.9091\npysnooper/pysnooper.py |   20 | 0.9091\n--------------------------------------\n\n------------------------\n|   Scores for Dstar   |\n------------------------\nFile                   | Line | Score  \n---------------------------------------\npysnooper/tracer.py    |  118 | 10.0000\npysnooper/tracer.py    |  117 | 10.0000\npysnooper/tracer.py    |  108 | 10.0000\npysnooper/tracer.py    |  107 | 10.0000\npysnooper/tracer.py    |  106 | 10.0000\npysnooper/tracer.py    |  105 | 10.0000\npysnooper/tracer.py    |  104 | 10.0000\npysnooper/tracer.py    |  103 | 10.0000\npysnooper/tracer.py    |  102 | 10.0000\npysnooper/tracer.py    |  101 | 10.0000\npysnooper/pysnooper.py |   74 | 10.0000\npysnooper/pysnooper.py |   72 | 10.0000\npysnooper/pysnooper.py |   71 | 10.0000\npysnooper/pysnooper.py |   70 | 10.0000\npysnooper/pysnooper.py |   69 | 10.0000\npysnooper/pysnooper.py |   68 | 10.0000\npysnooper/pysnooper.py |   67 | 10.0000\npysnooper/pysnooper.py |   66 | 10.0000\npysnooper/pysnooper.py |   65 | 10.0000\npysnooper/pysnooper.py |   33 | 10.0000\npysnooper/pysnooper.py |   25 | 10.0000\npysnooper/pysnooper.py |   24 | 10.0000\npysnooper/pysnooper.py |   20 | 10.0000\n---------------------------------------\n\n**************************************************\n                FauxPy Ended!                     \n**************************************************\n\n=========================== short test summary info ============================\nFAILED tests/test_pysnooper.py::test_file_output - NameError: name \u0027output_pa...\n1 failed in 0.23s\n",
+                                                                                            "stderr":  "",
+                                                                                            "subprocess_seconds":  1.8406850329993176,
+                                                                                            "provenance":  {
+                                                                                                               "kind":  "real-fauxpy-spectrum",
+                                                                                                               "database":  "/tmp/apr-assignment04-real/PySnooper_3_6b5ff5bed509/FauxPyReport_PySnooper_sbfl_statement_traditional_2026_07_21_22_19_01_641168/fauxpy.db",
+                                                                                                               "metric":  "ochiai",
+                                                                                                               "formula_module":  "apr_framework.localization.metrics",
+                                                                                                               "tests":  {
+                                                                                                                             "failing":  1,
+                                                                                                                             "passing":  0
+                                                                                                                         }
+                                                                                                           },
+                                                                                            "workspace":  "/tmp/apr-assignment04-real/PySnooper_3_6b5ff5bed509"
+                                                                                        },
+                                                                   "ground_truth_evaluation":  {
+                                                                                                   "computed_after_localization":  true,
+                                                                                                   "actual_fault_rank":  null
+                                                                                               }
+                                                               },
+                                   "suspicious_lines":  [
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  20,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  24,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  25,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  33,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  65,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  66,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  67,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  68,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  69,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  70,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  71,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  72,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  74,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/tracer.py",
+                                                                "line":  101,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/tracer.py",
+                                                                "line":  102,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/tracer.py",
+                                                                "line":  103,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/tracer.py",
+                                                                "line":  104,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/tracer.py",
+                                                                "line":  105,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/tracer.py",
+                                                                "line":  106,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/tracer.py",
+                                                                "line":  107,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/tracer.py",
+                                                                "line":  108,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/tracer.py",
+                                                                "line":  117,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/tracer.py",
+                                                                "line":  118,
+                                                                "score":  1.0,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  1,
+                                                                                 "ep":  0,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            }
+                                                        ],
+                                   "ground_truth_location":  {
+                                                                 "file":  "pysnooper/pysnooper.py",
+                                                                 "line":  26,
+                                                                 "kind":  "remove",
+                                                                 "developer_new_line":  26,
+                                                                 "source":  "git-diff:buggy-HEAD-to-fixed-commit"
+                                                             },
+                                   "llm":  {
+                                               "model":  "its-sl-ai-gpt-5",
+                                               "temperature":  0.0,
+                                               "max_patch_candidates":  1,
+                                               "request_timeout_seconds":  90.0,
+                                               "retries":  1,
+                                               "retry_backoff_seconds":  0.5,
+                                               "query_budget":  2,
+                                               "candidate_budget":  2,
+                                               "max_output_tokens":  1200,
+                                               "iterative":  true,
+                                               "max_iterations":  2,
+                                               "feedback_limit":  3500,
+                                               "code_context_limit":  7000,
+                                               "test_context_limit":  4500,
+                                               "error_context_limit":  4500,
+                                               "context":  [
+                                                               "failing-tests",
+                                                               "error-traceback"
+                                                           ],
+                                               "base_url":  "https://gpt.ruhr-uni-bochum.de/external/v1",
+                                               "query_count":  2,
+                                               "queries":  [
+                                                               {
+                                                                   "query_number":  1,
+                                                                   "iteration":  1,
+                                                                   "attempt":  1,
+                                                                   "model":  "gpt-5-2025-08-07",
+                                                                   "temperature":  0.0,
+                                                                   "request_duration_seconds":  9.68297,
+                                                                   "prompt_tokens":  1875,
+                                                                   "completion_tokens":  715,
+                                                                   "total_tokens":  2590,
+                                                                   "finish_reason":  null,
+                                                                   "response_empty":  false,
+                                                                   "request_options":  {
+                                                                                           "endpoint":  "chat_completions",
+                                                                                           "token_limit_parameter":  "none",
+                                                                                           "temperature_included":  false,
+                                                                                           "stream":  false
+                                                                                       }
+                                                               },
+                                                               {
+                                                                   "query_number":  2,
+                                                                   "iteration":  2,
+                                                                   "attempt":  1,
+                                                                   "model":  "gpt-5-2025-08-07",
+                                                                   "temperature":  0.0,
+                                                                   "request_duration_seconds":  9.033463,
+                                                                   "prompt_tokens":  2039,
+                                                                   "completion_tokens":  846,
+                                                                   "total_tokens":  2885,
+                                                                   "finish_reason":  null,
+                                                                   "response_empty":  false,
+                                                                   "request_options":  {
+                                                                                           "endpoint":  "chat_completions",
+                                                                                           "token_limit_parameter":  "none",
+                                                                                           "temperature_included":  false,
+                                                                                           "stream":  false
+                                                                                       }
+                                                               }
+                                                           ],
+                                               "conversation":  [
+                                                                    {
+                                                                        "iteration":  1,
+                                                                        "role":  "assistant",
+                                                                        "content":  "*** Begin Patch\n*** Update File: pysnooper/pysnooper.py\n@@\n def get_write_function(output):\n     if output is None:\n         def write(s):\n             stderr = sys.stderr\n             stderr.write(s)\n     elif isinstance(output, (pycompat.PathLike, str)):\n         def write(s):\n-            with open(output_path, \u0027a\u0027) as output_file:\n+            with open(output, \u0027a\u0027) as output_file:\n                 output_file.write(s)\n     else:\n         assert isinstance(output, utils.WritableStream)\n         def write(s):\n             output.write(s)\n \n     return write\n*** End Patch"
+                                                                    },
+                                                                    {
+                                                                        "iteration":  1,
+                                                                        "role":  "user",
+                                                                        "feedback_type":  "parsing-error",
+                                                                        "content":  "Your response was rejected before validation: response does not contain a unified diff\nReturn a corrected unified diff using the required format."
+                                                                    },
+                                                                    {
+                                                                        "iteration":  2,
+                                                                        "role":  "assistant",
+                                                                        "content":  "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@\n def get_write_function(output):\n     if output is None:\n         def write(s):\n             stderr = sys.stderr\n             stderr.write(s)\n     elif isinstance(output, (pycompat.PathLike, str)):\n         def write(s):\n-            with open(output_path, \u0027a\u0027) as output_file:\n+            with open(output, \u0027a\u0027) as output_file:\n                 output_file.write(s)\n     else:\n         assert isinstance(output, utils.WritableStream)\n         def write(s):\n             output.write(s)\n \n     return write"
+                                                                    },
+                                                                    {
+                                                                        "iteration":  2,
+                                                                        "role":  "user",
+                                                                        "feedback_type":  "parsing-error",
+                                                                        "content":  "Your response was rejected before validation: unified diff contains no hunk\nReturn a corrected unified diff using the required format."
+                                                                    }
+                                                                ],
+                                               "parsing_failures":  [
+                                                                        {
+                                                                            "iteration":  1,
+                                                                            "status":  "rejected",
+                                                                            "error":  "response does not contain a unified diff"
+                                                                        },
+                                                                        {
+                                                                            "iteration":  2,
+                                                                            "status":  "rejected",
+                                                                            "error":  "unified diff contains no hunk"
+                                                                        }
+                                                                    ]
+                                           },
+                                   "context_configuration":  {
+                                                                 "enabled":  [
+                                                                                 "failing-tests",
+                                                                                 "error-traceback"
+                                                                             ],
+                                                                 "code_context_limit":  7000,
+                                                                 "test_context_limit":  4500,
+                                                                 "error_context_limit":  4500,
+                                                                 "source_file":  "pysnooper/pysnooper.py",
+                                                                 "source_start":  19,
+                                                                 "source_end":  33,
+                                                                 "function":  "get_write_function",
+                                                                 "failing_tests_included":  true,
+                                                                 "error_traceback_included":  true
+                                                             },
+                                   "candidates_total":  0,
+                                   "plausible_count":  0,
+                                   "correct_count":  0,
+                                   "time_to_first_plausible":  null,
+                                   "total_time_seconds":  18.740388,
+                                   "iteration_count":  2,
+                                   "stop_reason":  "query-budget-exhausted",
+                                   "patches":  [
+
+                                               ],
+                                   "developer_patch_source":  "git-diff:buggy-HEAD-to-fixed-commit",
+                                   "workspace":  "/tmp/apr-assignment04-real/PySnooper_3_6b5ff5bed509",
+                                   "project_dir":  "/tmp/apr-assignment04-real/PySnooper_3_6b5ff5bed509/PySnooper",
+                                   "baseline_test":  {
+                                                         "project":  "PySnooper",
+                                                         "bug_id":  3,
+                                                         "total":  1,
+                                                         "passed":  0,
+                                                         "failed":  1,
+                                                         "failing_tests":  [
+                                                                               "tests/test_pysnooper.py::test_file_output"
+                                                                           ],
+                                                         "mode":  "real",
+                                                         "raw_output":  "F\n=================================== FAILURES ===================================\n_______________________________ test_file_output _______________________________\n\n    def test_file_output():\n    \n        with temp_file_tools.create_temp_folder(prefix=\u0027pysnooper\u0027) as folder:\n            path = folder / \u0027foo.log\u0027\n            @pysnooper.snoop(str(path))\n            def my_function(foo):\n                x = 7\n                y = 8\n                return y + x\n\u003e           result = my_function(\u0027baba\u0027)\n                     ^^^^^^^^^^^^^^^^^^^\n\ntests/test_pysnooper.py:183: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nenv/lib/python3.12/site-packages/decorator/__init__.py:247: in fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npysnooper/pysnooper.py:72: in decorate\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_pysnooper.py:178: in my_function\n    @pysnooper.snoop(str(path))\npysnooper/tracer.py:173: in trace\n    self.write(\u0027{indent}{newish_string}{name} = {value_repr}\u0027.format(\npysnooper/tracer.py:114: in write\n    self._write(s)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ns = \"Starting var:.. foo = \u0027baba\u0027\\n\"\n\n    def write(s):\n\u003e       with open(output_path, \u0027a\u0027) as output_file:\n                  ^^^^^^^^^^^\nE       NameError: name \u0027output_path\u0027 is not defined\n\npysnooper/pysnooper.py:26: NameError\n=========================== short test summary info ============================\nFAILED tests/test_pysnooper.py::test_file_output - NameError: name \u0027output_pa...\n1 failed in 0.16s\n\n",
+                                                         "errors":  0,
+                                                         "returncode":  1,
+                                                         "stdout":  "F\n=================================== FAILURES ===================================\n_______________________________ test_file_output _______________________________\n\n    def test_file_output():\n    \n        with temp_file_tools.create_temp_folder(prefix=\u0027pysnooper\u0027) as folder:\n            path = folder / \u0027foo.log\u0027\n            @pysnooper.snoop(str(path))\n            def my_function(foo):\n                x = 7\n                y = 8\n                return y + x\n\u003e           result = my_function(\u0027baba\u0027)\n                     ^^^^^^^^^^^^^^^^^^^\n\ntests/test_pysnooper.py:183: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nenv/lib/python3.12/site-packages/decorator/__init__.py:247: in fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npysnooper/pysnooper.py:72: in decorate\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_pysnooper.py:178: in my_function\n    @pysnooper.snoop(str(path))\npysnooper/tracer.py:173: in trace\n    self.write(\u0027{indent}{newish_string}{name} = {value_repr}\u0027.format(\npysnooper/tracer.py:114: in write\n    self._write(s)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ns = \"Starting var:.. foo = \u0027baba\u0027\\n\"\n\n    def write(s):\n\u003e       with open(output_path, \u0027a\u0027) as output_file:\n                  ^^^^^^^^^^^\nE       NameError: name \u0027output_path\u0027 is not defined\n\npysnooper/pysnooper.py:26: NameError\n=========================== short test summary info ============================\nFAILED tests/test_pysnooper.py::test_file_output - NameError: name \u0027output_pa...\n1 failed in 0.16s\n",
+                                                         "stderr":  "",
+                                                         "duration_seconds":  1.6798325410018151,
+                                                         "timed_out":  false,
+                                                         "execution_error":  null,
+                                                         "command":  [
+                                                                         "\"/tmp/apr-assignment04-real/PySnooper_3_6b5ff5bed509/PySnooper/env/bin/python\" -m pytest -q -s tests/test_pysnooper.py::test_file_output"
+                                                                     ],
+                                                         "success":  false,
+                                                         "valid":  true
+                                                     },
+                                   "actual_fault_rank":  null
+                               }
+               }
+}

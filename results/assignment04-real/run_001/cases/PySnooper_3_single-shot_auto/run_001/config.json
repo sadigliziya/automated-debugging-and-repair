@@ -1,0 +1,36 @@
+{
+    "execution_mode":  "real",
+    "project":  "PySnooper",
+    "bug_id":  3,
+    "fl_mode":  "auto",
+    "metric":  "ochiai",
+    "seed":  42,
+    "technique":  "llm",
+    "templates":  null,
+    "budget":  2,
+    "max_lines":  1,
+    "ranker":  "generation",
+    "llm":  {
+                "model":  "its-sl-ai-gpt-5",
+                "temperature":  0.0,
+                "max_patch_candidates":  1,
+                "request_timeout_seconds":  90.0,
+                "retries":  1,
+                "retry_backoff_seconds":  0.5,
+                "query_budget":  2,
+                "candidate_budget":  2,
+                "max_output_tokens":  1200,
+                "iterative":  false,
+                "max_iterations":  2,
+                "feedback_limit":  3500,
+                "code_context_limit":  7000,
+                "test_context_limit":  4500,
+                "error_context_limit":  4500,
+                "context":  [
+
+                            ]
+            },
+    "timeout_seconds":  600.0,
+    "workdir":  "/tmp/apr-assignment04-real",
+    "bugsinpy_home":  "/tmp/BugsInPy"
+}

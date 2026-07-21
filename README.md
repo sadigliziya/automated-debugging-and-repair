@@ -262,6 +262,138 @@ pytest idioms and Python 3.12. This is loaded only for full regression runs and
 does not change benchmark production source. Representative successful full
 suites include cookiecutter (262 passed) and thefuck (610 passed, 51 skipped).
 
+## Assignment 4: LLM-based APR
+
+Assignment 4 adds `LLMRepair`, a second implementation of the existing
+`RepairAlgorithm` contract. It consumes the same `RepairContext` as the
+traditional backend and returns the same `RepairResult`/unified-diff candidate
+shape. Consequently, automated/perfect FL, the BugsInPy checkout, developer
+diff, candidate artifact writer, and isolated `RealPatchValidator` remain the
+single shared pipeline rather than being duplicated.
+
+Install the LLM extra and configure GPT@RUB through the process environment:
+
+```bash
+python -m pip install -e '.[dev,fauxpy,llm]'
+export GPT_RUB_API_KEY='<provided securely by GPT@RUB>'
+export GPT_RUB_BASE_URL='https://the-configured-openai-compatible-endpoint'
+export GPT_RUB_MODEL='the-configured-model-id'
+```
+
+Never place these values in `.env`, configuration JSON, Docker build arguments,
+or Git. Results record the model and base URL but the client has no
+serialization path for the API key. The `openai` package is imported lazily, so
+package imports, CLI help, and scripted tests work without credentials. Real
+mode uses non-streaming `chat.completions.create`; missing credentials or a
+missing/unsupported model fails explicitly.
+
+GPT@RUB compatibility was verified against the configured GPT-5 deployment.
+Its chat-completions gateway accepts the minimal non-streaming request but
+rejects `temperature`, `max_tokens`, and `max_completion_tokens`. Production
+therefore uses an explicit request policy: `chat_completions`, no provider-side
+token-limit field, and provider-default temperature. The framework still
+enforces query, candidate, iteration, timeout, prompt-context, and feedback
+budgets. Other compatible deployments can explicitly enable a token parameter
+or temperature through `GPT_RUB_TOKEN_PARAMETER` and
+`GPT_RUB_TEMPERATURE_SUPPORTED`; arbitrary HTTP 400 errors are never retried as
+compatibility guesses.
+
+### Prompt and safe patch protocol
+
+The initial prompt has four bounded sections:
+
+1. project, bug, source path, suspicious line, rank, score, and enclosing symbol;
+2. the smallest AST-enclosing function/class, falling back to a line window;
+3. independently selected context enrichments; and
+4. a strict response contract requiring one single-file unified diff.
+
+The parser accepts a bare diff or one `diff`/`patch` fence. It rejects empty or
+multiple blocks, malformed hunks, absolute paths, traversal, renames, new files,
+test edits, unexpected files, and context that does not match the checked-out
+source. Diff application happens in memory. Model prose and commands are never
+executed; only an accepted source diff reaches the existing validator.
+
+Two independent enrichments are implemented:
+
+- `failing-tests`: real test-file bodies from BugsInPy metadata;
+- `error-traceback`: the real failing-test output, assertion, and traceback.
+
+Both use deterministic head/tail truncation. Defaults are 8,000 source, 6,000
+test, 6,000 error, and 4,000 feedback characters; every limit is configurable.
+Disabled sections are completely absent from the prompt and result metadata
+records each toggle.
+
+```bash
+python -m apr_framework repair --technique llm \
+  --project thefuck --bug 25 --fl-mode auto --metric ochiai \
+  --model "$GPT_RUB_MODEL" --temperature 0 --max-candidates 1 \
+  --query-budget 2 --candidate-budget 2 \
+  --home workspace/BugsInPy --workdir /tmp/apr-a4 \
+  --output-dir results/a4-single
+
+python -m apr_framework repair --technique llm \
+  --project PySnooper --bug 3 --fl-mode perfect \
+  --context failing-tests error-traceback \
+  --iterative --max-iterations 2 --query-budget 2 \
+  --feedback-limit 3500 --home workspace/BugsInPy \
+  --workdir /tmp/apr-a4 --output-dir results/a4-iterative
+```
+
+Automated mode consumes the live FauxPy SBFL result and records its backend,
+metric, scores, ranks, and report provenance. Ground truth is obtained only
+afterward for correctness comparison. Perfect mode maps production edits from
+`git diff HEAD <fixed_commit>` into the buggy checkout.
+
+### Iterative feedback and stopping
+
+Iterative mode preserves the system/user/assistant history. After a rejected
+response or failed real validation it appends bounded parsing, compilation,
+targeted-test, assertion/traceback, patch-application, or regression feedback
+and requests a revised complete diff. It stops on a plausible patch, explicit
+`CANNOT_IMPROVE`, iteration/query/candidate exhaustion, or a nonrecoverable API
+failure. Transient timeouts, connection failures, rate limits, and 5xx errors
+receive bounded exponential-backoff retries. Every request records duration,
+model, temperature, finish reason, token usage when supplied, parsing and
+validation status, iteration, safe conversation content, and stop reason.
+
+The credential-free integration smoke test is:
+
+```bash
+python scripts/verify_llm_fake.py
+```
+
+The required genuine matrix is configured in
+`config/assignment04_real_eval.json`: PySnooper#3 and thefuck#25, each under
+single-shot, both-enrichments, and iterative repair, with automated and perfect
+FL (12 cells total).
+
+```bash
+python -m apr_framework evaluate-llm-repair \
+  --config config/assignment04_real_eval.json
+```
+
+The genuine matrix is stored in `results/assignment04-real/run_001/`. All 12
+cells used real GPT@RUB requests and real isolated BugsInPy validation: 15
+queries produced three syntactically valid candidates, two plausible patches,
+and one developer-diff-correct patch. Context-enriched PySnooper with automated
+FL produced the correct patch in 16.749463 seconds. Iterative thefuck with
+automated FL produced a plausible but developer-diff-incorrect patch in
+23.889983 seconds. Other cells honestly record malformed responses, one
+non-plausible candidate, or two-query exhaustion.
+
+Context enrichment was the only variant to produce a correct patch (four
+queries, one plausible/correct); single-shot used four queries and produced no
+plausible patch. Iterative repair used seven queries and recovered one
+plausible but incorrect patch. Both plausible outcomes used automated FL;
+perfect-FL cells did not overcome response-format failures in this small run.
+Per-cell JSON, logs, diffs, safe conversation traces, context flags,
+localization provenance, and stop reasons are retained with the artifacts.
+
+LLM output is nondeterministic and the two-bug sample is too small for general
+claims; query/context limits can also trade repair quality for cost. A
+plausible patch remains only test-adequate until developer-diff comparison
+establishes correctness.
+
 ## Artifacts and execution modes
 
 Real evaluation directories contain:

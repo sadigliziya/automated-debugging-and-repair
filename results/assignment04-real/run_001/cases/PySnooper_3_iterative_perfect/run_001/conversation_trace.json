@@ -1,0 +1,30 @@
+{
+    "execution_mode":  "real",
+    "project":  "PySnooper",
+    "bug_id":  3,
+    "safe_content_only":  true,
+    "messages":  [
+                     {
+                         "iteration":  1,
+                         "role":  "assistant",
+                         "content":  "```diff\n--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -23,7 +23,7 @@\n \n    25:         def write(s):\n-   26:             with open(output_path, \u0027a\u0027) as output_file:\n+   26:             with open(output, \u0027a\u0027) as output_file:\n    27:                 output_file.write(s)\n```"
+                     },
+                     {
+                         "iteration":  1,
+                         "role":  "user",
+                         "feedback_type":  "parsing-error",
+                         "content":  "Your response was rejected before validation: diff context does not match checked-out source\nReturn a corrected unified diff using the required format."
+                     },
+                     {
+                         "iteration":  2,
+                         "role":  "assistant",
+                         "content":  "```diff\n--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@\n-        def write(s):\n-            with open(output_path, \u0027a\u0027) as output_file:\n-                output_file.write(s)\n+        def write(s):\n+            with open(output, \u0027a\u0027) as output_file:\n+                output_file.write(s)\n```"
+                     },
+                     {
+                         "iteration":  2,
+                         "role":  "user",
+                         "feedback_type":  "parsing-error",
+                         "content":  "Your response was rejected before validation: unified diff contains no hunk\nReturn a corrected unified diff using the required format."
+                     }
+                 ]
+}

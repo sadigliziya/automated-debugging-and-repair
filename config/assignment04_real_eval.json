@@ -1,0 +1,31 @@
+{
+  "bugs": [
+    {"project": "PySnooper", "bug_id": 3},
+    {"project": "thefuck", "bug_id": 25}
+  ],
+  "fl_modes": ["auto", "perfect"],
+  "variants": [
+    {"name": "single-shot", "context": [], "iterative": false},
+    {"name": "context-enriched", "context": ["failing-tests", "error-traceback"], "iterative": false},
+    {"name": "iterative", "context": ["failing-tests", "error-traceback"], "iterative": true}
+  ],
+  "model": "",
+  "temperature": 0.0,
+  "max_patch_candidates": 1,
+  "request_timeout_seconds": 90,
+  "retries": 1,
+  "query_budget": 2,
+  "candidate_budget": 2,
+  "max_iterations": 2,
+  "max_output_tokens": 1200,
+  "feedback_limit": 3500,
+  "code_context_limit": 7000,
+  "test_context_limit": 4500,
+  "error_context_limit": 4500,
+  "metric": "ochiai",
+  "seed": 42,
+  "output_dir": "results/assignment04-real",
+  "workdir": "/tmp/apr-assignment04-real",
+  "bugsinpy_home": "/tmp/BugsInPy",
+  "timeout_seconds": 600
+}

@@ -2,3 +2,8 @@
 
 *.pdf binary
 *.zip binary
+
+# Unified-diff context lines may consist of the mandatory single-space prefix.
+# Treat generated candidate artifacts as opaque so `git diff --check` does not
+# misclassify valid patch syntax as repository-source trailing whitespace.
+results/**/candidate_diffs/*.patch binary

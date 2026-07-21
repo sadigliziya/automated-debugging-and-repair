@@ -36,7 +36,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 
 # Editable install with the real fault-localization and test dependencies.
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -e ".[dev,fauxpy]"
+    pip install --no-cache-dir -e ".[dev,fauxpy,llm]"
 
 # Real project suites include permission-sensitive tests.  Running as an
 # ordinary user matches a normal developer/grader environment and prevents a

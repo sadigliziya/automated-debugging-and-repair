@@ -1,0 +1,13 @@
+{
+    "execution_mode":  "real",
+    "project":  "thefuck",
+    "bug_id":  25,
+    "safe_content_only":  true,
+    "messages":  [
+                     {
+                         "iteration":  1,
+                         "role":  "assistant",
+                         "content":  "```diff\n--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -12,4 +12,9 @@\n def get_new_command(command, settings):\n-    return re.sub(\u0027^mkdir (.*)\u0027, \u0027mkdir -p \\\\1\u0027, command.script)\n+    # Add -p option for both plain mkdir and Hadoop\u0027s `hdfs dfs -mkdir`\n+    script = command.script\n+    # For Hadoop-style commands, insert -p right after `-mkdir` if it\u0027s not already there\n+    if re.search(r\u0027(?\u003c=\\s)-mkdir\\s\u0027, script):\n+        return re.sub(r\u0027(?\u003c=\\s)-mkdir\\s(?!-p\\b)\u0027, \u0027-mkdir -p \u0027, script)\n+    # For plain mkdir commands\n+    return re.sub(r\u0027^mkdir\\s+\u0027, \u0027mkdir -p \u0027, script)\n```"
+                     }
+                 ]
+}

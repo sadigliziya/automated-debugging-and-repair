@@ -1,0 +1,4 @@
+2026-07-21T22:16:56+0000 | INFO    | Real repair run run_001 for PySnooper#3
+2026-07-21T22:16:56+0000 | INFO    | FL mode=perfect metric=ochiai technique=llm budget=2
+2026-07-21T22:17:33+0000 | INFO    | Repair result: 1 LLM queries, 0 candidates, 0 plausible, 0 correct; malformed-response
+2026-07-21T22:17:33+0000 | INFO    | Artifacts: /app/results/assignment04-real/run_001/cases/PySnooper_3_single-shot_perfect/run_001

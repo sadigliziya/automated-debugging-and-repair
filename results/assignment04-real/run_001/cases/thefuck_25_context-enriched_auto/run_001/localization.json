@@ -1,0 +1,84 @@
+{
+  "project": "thefuck",
+  "bug_id": 25,
+  "backend": "fauxpy",
+  "mode": "sbfl",
+  "metric": "ochiai",
+  "execution_mode": "real",
+  "status": "success",
+  "execution_time_seconds": 25.578518,
+  "num_locations": 3,
+  "ranked_locations": [
+    {
+      "file": "thefuck/rules/mkdir_p.py",
+      "line": 13,
+      "score": 0.8164965809277261,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 2,
+        "ep": 1,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "thefuck/utils.py",
+      "line": 62,
+      "score": 0.8164965809277261,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 2,
+        "ep": 1,
+        "nf": 0,
+        "np": 0
+      }
+    },
+    {
+      "file": "thefuck/utils.py",
+      "line": 63,
+      "score": 0.8164965809277261,
+      "function": null,
+      "technique": "sbfl:ochiai",
+      "metadata": {
+        "ef": 2,
+        "ep": 1,
+        "nf": 0,
+        "np": 0
+      }
+    }
+  ],
+  "mutation_stats": null,
+  "metadata": {
+    "report_dir": "/tmp/apr-assignment04-real/thefuck_25_72bab5498dc0/FauxPyReport_thefuck_sbfl_statement_traditional_2026_07_21_22_22_58_740441",
+    "command": [
+      "/opt/venv/bin/python",
+      "-m",
+      "pytest",
+      "--src",
+      "thefuck",
+      "--family",
+      "sbfl",
+      "--granularity",
+      "statement",
+      "tests/rules/test_mkdir_p.py::test_get_new_command"
+    ],
+    "returncode": 1,
+    "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment04-real/thefuck_25_72bab5498dc0/thefuck\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py .FF                                          [100%]\n\n=================================== FAILURES ===================================\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\nE       AssertionError: assert 'hdfs dfs -mkdir foo/bar/baz' == 'hdfs dfs -mk...p foo/bar/baz'\nE         \nE         - hdfs dfs -mkdir -p foo/bar/baz\nE         ?                ---\nE         + hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\nE       AssertionError: assert './bin/hdfs d...r foo/bar/baz' == './bin/hdfs d...p foo/bar/baz'\nE         \nE         - ./bin/hdfs dfs -mkdir -p foo/bar/baz\nE         ?                      ---\nE         + ./bin/hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n\n\n***************************************************\n                FauxPy Started!                    \n***************************************************\n\nFauxPy: ---> Running SBFL session\n\n\n==============================\n Dynamic Analysis in Progress \n==============================\n\n\n\n--- Dynamic Analysis Complete ---\n\n============================\n Fault Localization Results \n============================\n\n=== Performance ===\nExecution Time: 0.3181\n\n----------------------------\n|   Scores for Tarantula   |\n----------------------------\nFile                     | Line | Score \n----------------------------------------\nthefuck/utils.py         |   63 | 0.6116\nthefuck/utils.py         |   62 | 0.6116\nthefuck/rules/mkdir_p.py |   13 | 0.6116\n----------------------------------------\n\n-------------------------\n|   Scores for Ochiai   |\n-------------------------\nFile                     | Line | Score \n----------------------------------------\nthefuck/utils.py         |   63 | 0.7845\nthefuck/utils.py         |   62 | 0.7845\nthefuck/rules/mkdir_p.py |   13 | 0.7845\n----------------------------------------\n\n------------------------\n|   Scores for Dstar   |\n------------------------\nFile                     | Line | Score \n----------------------------------------\nthefuck/utils.py         |   63 | 3.6364\nthefuck/utils.py         |   62 | 3.6364\nthefuck/rules/mkdir_p.py |   13 | 3.6364\n----------------------------------------\n\n**************************************************\n                FauxPy Ended!                     \n**************************************************\n\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n========================= 2 failed, 1 passed in 0.25s ==========================\n",
+    "stderr": "",
+    "subprocess_seconds": 1.9673915240018687,
+    "provenance": {
+      "kind": "real-fauxpy-spectrum",
+      "database": "/tmp/apr-assignment04-real/thefuck_25_72bab5498dc0/FauxPyReport_thefuck_sbfl_statement_traditional_2026_07_21_22_22_58_740441/fauxpy.db",
+      "metric": "ochiai",
+      "formula_module": "apr_framework.localization.metrics",
+      "tests": {
+        "failing": 2,
+        "passing": 1
+      }
+    },
+    "workspace": "/tmp/apr-assignment04-real/thefuck_25_72bab5498dc0"
+  },
+  "message": ""
+}

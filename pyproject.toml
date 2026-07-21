@@ -28,6 +28,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
 fauxpy = ["fauxpy>=0.1"]
+llm = ["openai>=1.30,<3"]
 
 [project.urls]
 Homepage = "https://github.com/soarsmu/bugsinpy"

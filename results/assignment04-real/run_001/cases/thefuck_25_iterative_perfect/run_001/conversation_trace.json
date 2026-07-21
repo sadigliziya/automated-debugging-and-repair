@@ -1,0 +1,30 @@
+{
+    "execution_mode":  "real",
+    "project":  "thefuck",
+    "bug_id":  25,
+    "safe_content_only":  true,
+    "messages":  [
+                     {
+                         "iteration":  1,
+                         "role":  "assistant",
+                         "content":  "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,7 @@\n \n def get_new_command(command, settings):\n-    return re.sub(\u0027^mkdir (.*)\u0027, \u0027mkdir -p \\\\1\u0027, command.script)\n+    script = command.script\n+    if re.search(r\u0027(^|\\s)-mkdir(\\s+)\u0027, script):\n+        return re.sub(r\u0027(^|\\s)-mkdir(\\s+)\u0027, r\u0027\\1-mkdir -p\\2\u0027, script, count=1)\n+    return re.sub(r\u0027^mkdir(\\s+)\u0027, r\u0027mkdir -p\\1\u0027, script)"
+                     },
+                     {
+                         "iteration":  1,
+                         "role":  "user",
+                         "feedback_type":  "parsing-error",
+                         "content":  "Your response was rejected before validation: diff context does not match checked-out source\nReturn a corrected unified diff using the required format."
+                     },
+                     {
+                         "iteration":  2,
+                         "role":  "assistant",
+                         "content":  "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@\n-def get_new_command(command, settings):\n-    return re.sub(\u0027^mkdir (.*)\u0027, \u0027mkdir -p \\\\1\u0027, command.script)\n+def get_new_command(command, settings):\n+    script = command.script\n+    if re.search(r\u0027(^|\\s)-mkdir(\\s+)\u0027, script):\n+        return re.sub(r\u0027(^|\\s)(-mkdir)(\\s+)\u0027, r\u0027\\1\\2 -p\\3\u0027, script, count=1)\n+    return re.sub(r\u0027^mkdir(\\s+)\u0027, r\u0027mkdir -p\\1\u0027, script)"
+                     },
+                     {
+                         "iteration":  2,
+                         "role":  "user",
+                         "feedback_type":  "parsing-error",
+                         "content":  "Your response was rejected before validation: unified diff contains no hunk\nReturn a corrected unified diff using the required format."
+                     }
+                 ]
+}

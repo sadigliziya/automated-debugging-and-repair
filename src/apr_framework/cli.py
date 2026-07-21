@@ -44,6 +44,7 @@ _DEFAULT_CONFIG = Path("config/evaluation.json")
 _DEFAULT_WORKDIR = Path("workspace")
 _DEFAULT_LOCALIZE_CONFIG = Path("config/assignment02_eval.json")
 _DEFAULT_REPAIR_CONFIG = Path("config/assignment03_eval.json")
+_DEFAULT_LLM_REPAIR_CONFIG = Path("config/assignment04_real_eval.json")
 
 
 # --------------------------------------------------------------------------
@@ -134,6 +135,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--config", type=Path, default=_DEFAULT_REPAIR_CONFIG,
         help=f"Repair evaluation config (default: {_DEFAULT_REPAIR_CONFIG}).",
     )
+
+    p_evllm = sub.add_parser(
+        "evaluate-llm-repair",
+        help="Run the real Assignment 4 two-bug, twelve-cell LLM matrix.",
+    )
+    p_evllm.add_argument("--config", type=Path, default=_DEFAULT_LLM_REPAIR_CONFIG)
+    p_evllm.add_argument("--output-dir", type=Path, default=None)
     p_evrep.add_argument(
         "--output-dir", type=Path, default=None,
         help="Override the output directory from the config.",
@@ -218,16 +226,19 @@ def _add_localize_parser(sub) -> None:
 
 
 def _add_repair_parser(sub) -> None:
-    """Register the `repair` subcommand (single-bug template repair)."""
+    """Register the shared traditional/LLM repair subcommand."""
     p = sub.add_parser(
         "repair",
-        help="Run template-based repair for a single bug (Assignment 3).",
+        help="Run traditional or LLM-based repair for a single BugsInPy bug.",
     )
     p.add_argument("--project", required=True, help="BugsInPy project name.")
     p.add_argument("--bug", type=int, required=True, help="Bug id.")
     p.add_argument("--fl-mode", choices=["auto", "perfect"], default="auto",
                    help="Suspicious locations from our FL (auto) or ground "
                         "truth (perfect). Default: auto.")
+    p.add_argument("--technique", choices=["traditional", "llm"],
+                   default="traditional",
+                   help="Repair backend (default: traditional).")
     p.add_argument("--budget", type=int, default=50,
                    help="Max candidate patches to generate (default: 50).")
     p.add_argument("--max-lines", type=int, default=10,
@@ -254,6 +265,35 @@ def _add_repair_parser(sub) -> None:
                    help="Directory for structured repair run artifacts.")
     p.add_argument("--timeout", type=float, default=600.0,
                    help="Per-command timeout in seconds (default: 600).")
+    # Assignment 4 LLM settings. They are harmless for the traditional backend.
+    p.add_argument("--model", default=None,
+                   help="LLM model (default: $GPT_RUB_MODEL).")
+    p.add_argument("--temperature", type=float, default=0.0,
+                   help="LLM sampling temperature (default: 0).")
+    p.add_argument("--max-candidates", type=int, default=1,
+                   help="Maximum LLM patch responses to request.")
+    p.add_argument("--llm-timeout", type=float, default=60.0,
+                   help="Timeout for one GPT@RUB request.")
+    p.add_argument("--llm-retries", type=int, default=2,
+                   help="Bounded retries for transient API failures.")
+    p.add_argument("--query-budget", type=int, default=3,
+                   help="Maximum real LLM requests including retries.")
+    p.add_argument("--candidate-budget", type=int, default=3,
+                   help="Maximum parsed candidates to validate.")
+    p.add_argument("--max-output-tokens", type=int, default=1200,
+                   help="Maximum completion tokens per request.")
+    p.add_argument("--context", nargs="*", default=[],
+                   choices=["failing-tests", "error-traceback"],
+                   help="Independently toggle bounded prompt enrichments.")
+    p.add_argument("--iterative", action="store_true",
+                   help="Feed real validation failures back to the LLM.")
+    p.add_argument("--max-iterations", type=int, default=3,
+                   help="Maximum iterative repair turns.")
+    p.add_argument("--feedback-limit", type=int, default=4000,
+                   help="Maximum feedback characters per turn.")
+    p.add_argument("--code-context-limit", type=int, default=8000)
+    p.add_argument("--test-context-limit", type=int, default=6000)
+    p.add_argument("--error-context-limit", type=int, default=6000)
 
 
 def _available_templates() -> List[str]:
@@ -467,10 +507,28 @@ def _print_localization_result(result, show: int) -> None:
 
 def _cmd_repair(args: argparse.Namespace) -> int:
     """Build FL locations, run the template repairer, print the report."""
+    if args.simulated and args.technique == "llm":
+        print("error: real LLM repair never supports simulated responses", file=sys.stderr)
+        return 2
     if not args.simulated:
         from .repair.pipeline import RealRepairPipeline
+        from .repair.llm_repair import LLMRepairOptions
 
         templates = args.templates.split(",") if args.templates else None
+        llm_options = LLMRepairOptions(
+            model=args.model or "", temperature=args.temperature,
+            max_patch_candidates=args.max_candidates,
+            request_timeout_seconds=args.llm_timeout,
+            retries=args.llm_retries, query_budget=args.query_budget,
+            candidate_budget=args.candidate_budget,
+            max_output_tokens=args.max_output_tokens,
+            iterative=args.iterative, max_iterations=args.max_iterations,
+            feedback_limit=args.feedback_limit,
+            code_context_limit=args.code_context_limit,
+            test_context_limit=args.test_context_limit,
+            error_context_limit=args.error_context_limit,
+            context=args.context,
+        )
         try:
             result, run_dir = RealRepairPipeline(
                 bugsinpy_home=args.home, workdir=args.workdir,
@@ -480,6 +538,7 @@ def _cmd_repair(args: argparse.Namespace) -> int:
                 metric=args.metric, seed=args.seed, templates=templates,
                 budget=args.budget, max_lines=args.max_lines,
                 ranker=args.ranker,
+                technique=args.technique, llm_options=llm_options,
             )
         except (RuntimeError, ValueError, KeyError) as exc:
             print(f"error: {exc}", file=sys.stderr)
@@ -530,7 +589,13 @@ def _print_repair_result(result, show: int) -> None:
     print(f"Project:   {report['project']}")
     print(f"Bug ID:    {report['bug_id']}")
     print(f"FL mode:   {report['fl_mode']} ({report['fl_technique']})")
-    print(f"Ranker:    {report['ranker']}")
+    if result.strategy == "llm":
+        print(f"LLM model: {report['llm']['model']}")
+        print(f"Queries:   {report['llm']['query_count']}  "
+              f"iterations: {report['iteration_count']}  "
+              f"stop: {report['stop_reason']}")
+    else:
+        print(f"Ranker:    {report['ranker']}")
     print(f"Suspicious lines: "
           f"{[s['line'] for s in report['suspicious_lines']]}")
     print(f"Candidates: {report['candidates_total']}  "
@@ -544,9 +609,10 @@ def _print_repair_result(result, show: int) -> None:
     if gt:
         print(f"Ground truth: {gt['file']}:{gt['line']} (real BugsInPy location; "
               f"candidate lines below are relative to the reproduction)")
-    print(f"First correct rank (plausible only): generation="
-          f"{report['first_correct_rank_generation']} "
-          f"ranked={report['first_correct_rank_ranked']}")
+    if "first_correct_rank_generation" in report:
+        print(f"First correct rank (plausible only): generation="
+              f"{report['first_correct_rank_generation']} "
+              f"ranked={report['first_correct_rank_ranked']}")
     ranked = [p for p in report["patches"] if p["plausible"]]
     ranked.sort(key=lambda p: (p["ranked_rank"] is None, p["ranked_rank"]))
     print(f"Top {min(show, len(ranked))} plausible patches (ranked):")
@@ -622,6 +688,23 @@ def _cmd_evaluate_localization(
     return 0
 
 
+def _cmd_evaluate_llm_repair(config_path: Path, output_dir: Optional[Path]) -> int:
+    from .evaluation.llm_repair_runner import (
+        LLMRepairEvalConfig, LLMRepairEvaluationRunner,
+    )
+    try:
+        config = LLMRepairEvalConfig.load(config_path)
+        if output_dir is not None:
+            config.output_dir = output_dir
+        aggregate = LLMRepairEvaluationRunner().run(config)
+    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"Assignment 4 matrix complete: {aggregate['cells']} real cells")
+    print(f"Artifacts: {aggregate['run_dir']}")
+    return 0
+
+
 # --------------------------------------------------------------------------
 # Dispatch
 # --------------------------------------------------------------------------
@@ -673,6 +756,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         return _cmd_evaluate_repair(
             args.config, args.output_dir, args.fl_mode, args.ranker
         )
+
+    if args.command == "evaluate-llm-repair":
+        return _cmd_evaluate_llm_repair(args.config, args.output_dir)
 
     # No command given: show help.
     parser.print_help()

@@ -1,0 +1,396 @@
+{
+    "status":  "success",
+    "execution_mode":  "real",
+    "project":  "thefuck",
+    "bug_id":  25,
+    "result":  {
+                   "strategy":  "llm",
+                   "applied":  true,
+                   "is_correct_fix":  false,
+                   "patch":  "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -12,2 +12,2 @@\n def get_new_command(command, settings):\n-    return re.sub(\u0027^mkdir (.*)\u0027, \u0027mkdir -p \\\\1\u0027, command.script)\n+    return re.sub(r\u0027(^mkdir|\\s-mkdir)(\\s+)\u0027, r\u0027\\1 -p\\2\u0027, command.script)\n",
+                   "summary":  "1 LLM queries, 1 candidates, 1 plausible, 0 correct; plausible-patch-found",
+                   "details":  {
+                                   "project":  "thefuck",
+                                   "bug_id":  25,
+                                   "technique":  "llm",
+                                   "execution_mode":  "real",
+                                   "fl_mode":  "auto",
+                                   "fl_technique":  "sbfl:ochiai",
+                                   "localization_provenance":  {
+                                                                   "execution_mode":  "real",
+                                                                   "backend":  "fauxpy",
+                                                                   "mode":  "sbfl",
+                                                                   "metric":  "ochiai",
+                                                                   "report_dir":  "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/FauxPyReport_thefuck_sbfl_statement_traditional_2026_07_21_22_24_42_525549",
+                                                                   "source":  "live-localization-result",
+                                                                   "ranked_locations":  [
+                                                                                            {
+                                                                                                "rank":  1,
+                                                                                                "file":  "thefuck/rules/mkdir_p.py",
+                                                                                                "line":  13,
+                                                                                                "score":  0.8164965809277261,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  2,
+                                                                                                                 "ep":  1,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  2,
+                                                                                                "file":  "thefuck/utils.py",
+                                                                                                "line":  62,
+                                                                                                "score":  0.8164965809277261,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  2,
+                                                                                                                 "ep":  1,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  3,
+                                                                                                "file":  "thefuck/utils.py",
+                                                                                                "line":  63,
+                                                                                                "score":  0.8164965809277261,
+                                                                                                "function":  null,
+                                                                                                "technique":  "sbfl:ochiai",
+                                                                                                "metadata":  {
+                                                                                                                 "ef":  2,
+                                                                                                                 "ep":  1,
+                                                                                                                 "nf":  0,
+                                                                                                                 "np":  0
+                                                                                                             }
+                                                                                            }
+                                                                                        ],
+                                                                   "backend_metadata":  {
+                                                                                            "report_dir":  "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/FauxPyReport_thefuck_sbfl_statement_traditional_2026_07_21_22_24_42_525549",
+                                                                                            "command":  [
+                                                                                                            "/opt/venv/bin/python",
+                                                                                                            "-m",
+                                                                                                            "pytest",
+                                                                                                            "--src",
+                                                                                                            "thefuck",
+                                                                                                            "--family",
+                                                                                                            "sbfl",
+                                                                                                            "--granularity",
+                                                                                                            "statement",
+                                                                                                            "tests/rules/test_mkdir_p.py::test_get_new_command"
+                                                                                                        ],
+                                                                                            "returncode":  1,
+                                                                                            "stdout":  "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/thefuck\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py .FF                                          [100%]\n\n=================================== FAILURES ===================================\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script=\u0027hdfs dfs -mkdir foo/bar/baz\u0027, stdout=\u0027\u0027, stderr=\u0027\u0027)\nnew_command = \u0027hdfs dfs -mkdir -p foo/bar/baz\u0027\n\n    @pytest.mark.parametrize(\u0027command, new_command\u0027, [\n        (Command(\u0027mkdir foo/bar/baz\u0027), \u0027mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027hdfs dfs -mkdir foo/bar/baz\u0027), \u0027hdfs dfs -mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027./bin/hdfs dfs -mkdir foo/bar/baz\u0027), \u0027./bin/hdfs dfs -mkdir -p foo/bar/baz\u0027)])\n    def test_get_new_command(command, new_command):\n\u003e       assert get_new_command(command, None) == new_command\nE       AssertionError: assert \u0027hdfs dfs -mkdir foo/bar/baz\u0027 == \u0027hdfs dfs -mk...p foo/bar/baz\u0027\nE         \nE         - hdfs dfs -mkdir -p foo/bar/baz\nE         ?                ---\nE         + hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script=\u0027./bin/hdfs dfs -mkdir foo/bar/baz\u0027, stdout=\u0027\u0027, stderr=\u0027\u0027)\nnew_command = \u0027./bin/hdfs dfs -mkdir -p foo/bar/baz\u0027\n\n    @pytest.mark.parametrize(\u0027command, new_command\u0027, [\n        (Command(\u0027mkdir foo/bar/baz\u0027), \u0027mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027hdfs dfs -mkdir foo/bar/baz\u0027), \u0027hdfs dfs -mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027./bin/hdfs dfs -mkdir foo/bar/baz\u0027), \u0027./bin/hdfs dfs -mkdir -p foo/bar/baz\u0027)])\n    def test_get_new_command(command, new_command):\n\u003e       assert get_new_command(command, None) == new_command\nE       AssertionError: assert \u0027./bin/hdfs d...r foo/bar/baz\u0027 == \u0027./bin/hdfs d...p foo/bar/baz\u0027\nE         \nE         - ./bin/hdfs dfs -mkdir -p foo/bar/baz\nE         ?                      ---\nE         + ./bin/hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n\n\n***************************************************\n                FauxPy Started!                    \n***************************************************\n\nFauxPy: ---\u003e Running SBFL session\n\n\n==============================\n Dynamic Analysis in Progress \n==============================\n\n\n\n--- Dynamic Analysis Complete ---\n\n============================\n Fault Localization Results \n============================\n\n=== Performance ===\nExecution Time: 0.3401\n\n----------------------------\n|   Scores for Tarantula   |\n----------------------------\nFile                     | Line | Score \n----------------------------------------\nthefuck/utils.py         |   63 | 0.6116\nthefuck/utils.py         |   62 | 0.6116\nthefuck/rules/mkdir_p.py |   13 | 0.6116\n----------------------------------------\n\n-------------------------\n|   Scores for Ochiai   |\n-------------------------\nFile                     | Line | Score \n----------------------------------------\nthefuck/utils.py         |   63 | 0.7845\nthefuck/utils.py         |   62 | 0.7845\nthefuck/rules/mkdir_p.py |   13 | 0.7845\n----------------------------------------\n\n------------------------\n|   Scores for Dstar   |\n------------------------\nFile                     | Line | Score \n----------------------------------------\nthefuck/utils.py         |   63 | 3.6364\nthefuck/utils.py         |   62 | 3.6364\nthefuck/rules/mkdir_p.py |   13 | 3.6364\n----------------------------------------\n\n**************************************************\n                FauxPy Ended!                     \n**************************************************\n\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n========================= 2 failed, 1 passed in 0.27s ==========================\n",
+                                                                                            "stderr":  "",
+                                                                                            "subprocess_seconds":  2.007254162999743,
+                                                                                            "provenance":  {
+                                                                                                               "kind":  "real-fauxpy-spectrum",
+                                                                                                               "database":  "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/FauxPyReport_thefuck_sbfl_statement_traditional_2026_07_21_22_24_42_525549/fauxpy.db",
+                                                                                                               "metric":  "ochiai",
+                                                                                                               "formula_module":  "apr_framework.localization.metrics",
+                                                                                                               "tests":  {
+                                                                                                                             "failing":  2,
+                                                                                                                             "passing":  1
+                                                                                                                         }
+                                                                                                           },
+                                                                                            "workspace":  "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88"
+                                                                                        },
+                                                                   "ground_truth_evaluation":  {
+                                                                                                   "computed_after_localization":  true,
+                                                                                                   "actual_fault_rank":  1
+                                                                                               }
+                                                               },
+                                   "suspicious_lines":  [
+                                                            {
+                                                                "file":  "thefuck/rules/mkdir_p.py",
+                                                                "line":  13,
+                                                                "score":  0.8164965809277261,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  2,
+                                                                                 "ep":  1,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "thefuck/utils.py",
+                                                                "line":  62,
+                                                                "score":  0.8164965809277261,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  2,
+                                                                                 "ep":  1,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "thefuck/utils.py",
+                                                                "line":  63,
+                                                                "score":  0.8164965809277261,
+                                                                "function":  null,
+                                                                "technique":  "sbfl:ochiai",
+                                                                "metadata":  {
+                                                                                 "ef":  2,
+                                                                                 "ep":  1,
+                                                                                 "nf":  0,
+                                                                                 "np":  0
+                                                                             }
+                                                            }
+                                                        ],
+                                   "ground_truth_location":  {
+                                                                 "file":  "thefuck/rules/mkdir_p.py",
+                                                                 "line":  13,
+                                                                 "kind":  "remove",
+                                                                 "developer_new_line":  13,
+                                                                 "source":  "git-diff:buggy-HEAD-to-fixed-commit"
+                                                             },
+                                   "llm":  {
+                                               "model":  "its-sl-ai-gpt-5",
+                                               "temperature":  0.0,
+                                               "max_patch_candidates":  1,
+                                               "request_timeout_seconds":  90.0,
+                                               "retries":  1,
+                                               "retry_backoff_seconds":  0.5,
+                                               "query_budget":  2,
+                                               "candidate_budget":  2,
+                                               "max_output_tokens":  1200,
+                                               "iterative":  true,
+                                               "max_iterations":  2,
+                                               "feedback_limit":  3500,
+                                               "code_context_limit":  7000,
+                                               "test_context_limit":  4500,
+                                               "error_context_limit":  4500,
+                                               "context":  [
+                                                               "failing-tests",
+                                                               "error-traceback"
+                                                           ],
+                                               "base_url":  "https://gpt.ruhr-uni-bochum.de/external/v1",
+                                               "query_count":  1,
+                                               "queries":  [
+                                                               {
+                                                                   "query_number":  1,
+                                                                   "iteration":  1,
+                                                                   "attempt":  1,
+                                                                   "model":  "gpt-5-2025-08-07",
+                                                                   "temperature":  0.0,
+                                                                   "request_duration_seconds":  15.908924,
+                                                                   "prompt_tokens":  1390,
+                                                                   "completion_tokens":  1641,
+                                                                   "total_tokens":  3031,
+                                                                   "finish_reason":  null,
+                                                                   "response_empty":  false,
+                                                                   "request_options":  {
+                                                                                           "endpoint":  "chat_completions",
+                                                                                           "token_limit_parameter":  "none",
+                                                                                           "temperature_included":  false,
+                                                                                           "stream":  false
+                                                                                       }
+                                                               }
+                                                           ],
+                                               "conversation":  [
+                                                                    {
+                                                                        "iteration":  1,
+                                                                        "role":  "assistant",
+                                                                        "content":  "```diff\n--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -12,2 +12,2 @@\n def get_new_command(command, settings):\n-    return re.sub(\u0027^mkdir (.*)\u0027, \u0027mkdir -p \\\\1\u0027, command.script)\n+    return re.sub(r\u0027(^mkdir|\\s-mkdir)(\\s+)\u0027, r\u0027\\1 -p\\2\u0027, command.script)\n```"
+                                                                    }
+                                                                ],
+                                               "parsing_failures":  [
+
+                                                                    ]
+                                           },
+                                   "context_configuration":  {
+                                                                 "enabled":  [
+                                                                                 "failing-tests",
+                                                                                 "error-traceback"
+                                                                             ],
+                                                                 "code_context_limit":  7000,
+                                                                 "test_context_limit":  4500,
+                                                                 "error_context_limit":  4500,
+                                                                 "source_file":  "thefuck/rules/mkdir_p.py",
+                                                                 "source_start":  12,
+                                                                 "source_end":  13,
+                                                                 "function":  "get_new_command",
+                                                                 "failing_tests_included":  true,
+                                                                 "error_traceback_included":  true
+                                                             },
+                                   "candidates_total":  1,
+                                   "plausible_count":  1,
+                                   "correct_count":  0,
+                                   "time_to_first_plausible":  23.889983,
+                                   "total_time_seconds":  23.889983,
+                                   "iteration_count":  1,
+                                   "stop_reason":  "plausible-patch-found",
+                                   "patches":  [
+                                                   {
+                                                       "candidate":  {
+                                                                         "candidate_id":  1,
+                                                                         "template":  "llm",
+                                                                         "file":  "thefuck/rules/mkdir_p.py",
+                                                                         "line":  12,
+                                                                         "diff":  "--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -12,2 +12,2 @@\n def get_new_command(command, settings):\n-    return re.sub(\u0027^mkdir (.*)\u0027, \u0027mkdir -p \\\\1\u0027, command.script)\n+    return re.sub(r\u0027(^mkdir|\\s-mkdir)(\\s+)\u0027, r\u0027\\1 -p\\2\u0027, command.script)\n",
+                                                                         "removed":  [
+                                                                                         "return re.sub(\u0027^mkdir (.*)\u0027, \u0027mkdir -p \\\\1\u0027, command.script)"
+                                                                                     ],
+                                                                         "added":  [
+                                                                                       "return re.sub(r\u0027(^mkdir|\\s-mkdir)(\\s+)\u0027, r\u0027\\1 -p\\2\u0027, command.script)"
+                                                                                   ],
+                                                                         "changed_lines":  2,
+                                                                         "edit_distance":  32
+                                                                     },
+                                                       "plausible":  true,
+                                                       "correct":  false,
+                                                       "tests_passed":  614,
+                                                       "tests_total":  614,
+                                                       "fl_score":  0.816497,
+                                                       "error":  "",
+                                                       "generation_rank":  1,
+                                                       "ranked_rank":  1,
+                                                       "validation":  {
+                                                                          "execution_mode":  "real",
+                                                                          "isolation":  "git-worktree",
+                                                                          "candidate_worktree":  "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001",
+                                                                          "isolation_setup":  {
+                                                                                                  "command":  [
+                                                                                                                  "git",
+                                                                                                                  "-C",
+                                                                                                                  "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/thefuck",
+                                                                                                                  "worktree",
+                                                                                                                  "add",
+                                                                                                                  "--detach",
+                                                                                                                  "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001",
+                                                                                                                  "HEAD"
+                                                                                                              ],
+                                                                                                  "returncode":  0,
+                                                                                                  "stdout":  "HEAD is now at 42a8b4f Support for hdfs dfs -rm /directory\n",
+                                                                                                  "stderr":  "Preparing worktree (detached HEAD 42a8b4f)\n",
+                                                                                                  "duration_seconds":  0.0374084769973706,
+                                                                                                  "timed_out":  false
+                                                                                              },
+                                                                          "runtime_inputs":  {
+                                                                                                 "source_readmes":  [
+                                                                                                                        "README.md"
+                                                                                                                    ],
+                                                                                                 "candidate_readme":  true,
+                                                                                                 "readme_backup":  true
+                                                                                             },
+                                                                          "compile":  {
+                                                                                          "command":  [
+                                                                                                          "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/env/bin/python",
+                                                                                                          "-m",
+                                                                                                          "py_compile",
+                                                                                                          "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/thefuck/rules/mkdir_p.py"
+                                                                                                      ],
+                                                                                          "returncode":  0,
+                                                                                          "stdout":  "",
+                                                                                          "stderr":  "",
+                                                                                          "duration_seconds":  0.05580410300171934,
+                                                                                          "timed_out":  false
+                                                                                      },
+                                                                          "failing_tests":  {
+                                                                                                "project":  "thefuck",
+                                                                                                "bug_id":  25,
+                                                                                                "total":  3,
+                                                                                                "passed":  3,
+                                                                                                "failed":  0,
+                                                                                                "failing_tests":  [
+
+                                                                                                                  ],
+                                                                                                "mode":  "real",
+                                                                                                "raw_output":  "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py ...                                          [100%]\n\n============================== 3 passed in 0.09s ===============================\n\n",
+                                                                                                "errors":  0,
+                                                                                                "returncode":  0,
+                                                                                                "stdout":  "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py ...                                          [100%]\n\n============================== 3 passed in 0.09s ===============================\n",
+                                                                                                "stderr":  "",
+                                                                                                "duration_seconds":  1.7446240009994654,
+                                                                                                "timed_out":  false,
+                                                                                                "execution_error":  null,
+                                                                                                "command":  [
+                                                                                                                "\"/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/env/bin/python\" -m pytest tests/rules/test_mkdir_p.py::test_get_new_command"
+                                                                                                            ],
+                                                                                                "success":  true,
+                                                                                                "valid":  true
+                                                                                            },
+                                                                          "regression_tests":  {
+                                                                                                   "project":  "thefuck",
+                                                                                                   "bug_id":  25,
+                                                                                                   "total":  611,
+                                                                                                   "passed":  611,
+                                                                                                   "failed":  0,
+                                                                                                   "failing_tests":  [
+
+                                                                                                                     ],
+                                                                                                   "mode":  "real",
+                                                                                                   "raw_output":  "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 662 items\n\ntests/functional/test_bash.py ssssssss                                   [  1%]\ntests/functional/test_fish.py ssssssss                                   [  2%]\ntests/functional/test_tcsh.py ssssssss                                   [  3%]\ntests/functional/test_zsh.py ssssssss                                    [  4%]\ntests/rules/test_apt_get.py s....ssss....                                [  6%]\ntests/rules/test_brew_install.py ss                                      [  7%]\ntests/rules/test_brew_unknown_command.py ..                              [  7%]\ntests/rules/test_brew_upgrade.py ..                                      [  7%]\ntests/rules/test_cargo_no_command.py ..                                  [  8%]\ntests/rules/test_cd_mkdir.py .......                                     [  9%]\ntests/rules/test_cd_parent.py ..                                         [  9%]\ntests/rules/test_composer_not_command.py ..                              [  9%]\ntests/rules/test_cp_omitting_directory.py ......                         [ 10%]\ntests/rules/test_dirty_untar.py ...........................              [ 14%]\ntests/rules/test_dirty_unzip.py ......                                   [ 15%]\ntests/rules/test_django_south_ghost.py ..                                [ 15%]\ntests/rules/test_django_south_merge.py ..                                [ 16%]\ntests/rules/test_docker_not_command.py .....                             [ 16%]\ntests/rules/test_dry.py ....                                             [ 17%]\ntests/rules/test_fix_alt_space.py ..                                     [ 17%]\ntests/rules/test_fix_file.py ........................................... [ 24%]\n...................................................................      [ 34%]\ntests/rules/test_git_add.py .......                                      [ 35%]\ntests/rules/test_git_branch_delete.py ..                                 [ 35%]\ntests/rules/test_git_branch_list.py ...                                  [ 36%]\ntests/rules/test_git_checkout.py .........                               [ 37%]\ntests/rules/test_git_diff_staged.py ........                             [ 38%]\ntests/rules/test_git_fix_stash.py ......                                 [ 39%]\ntests/rules/test_git_not_command.py ..                                   [ 40%]\ntests/rules/test_git_pull.py ..                                          [ 40%]\ntests/rules/test_git_pull_clone.py ..                                    [ 40%]\ntests/rules/test_git_push.py ..                                          [ 40%]\ntests/rules/test_git_push_force.py ............                          [ 42%]\ntests/rules/test_git_push_pull.py ............                           [ 44%]\ntests/rules/test_git_stash.py ......                                     [ 45%]\ntests/rules/test_go_run.py ....                                          [ 46%]\ntests/rules/test_grep_recursive.py ..                                    [ 46%]\ntests/rules/test_gulp_not_task.py ....                                   [ 46%]\ntests/rules/test_has_exists_script.py ..                                 [ 47%]\ntests/rules/test_heroku_not_command.py ......                            [ 48%]\ntests/rules/test_history.py ......                                       [ 49%]\ntests/rules/test_java.py ....                                            [ 49%]\ntests/rules/test_javac.py ....                                           [ 50%]\ntests/rules/test_lein_not_task.py ..                                     [ 50%]\ntests/rules/test_ls_lah.py ..                                            [ 50%]\ntests/rules/test_man.py ................                                 [ 53%]\ntests/rules/test_man_no_space.py ..                                      [ 53%]\ntests/rules/test_mercurial.py ...........................                [ 57%]\ntests/rules/test_mkdir_p.py ...........                                  [ 59%]\ntests/rules/test_no_command.py ..                                        [ 59%]\ntests/rules/test_no_such_file.py ......                                  [ 60%]\ntests/rules/test_open.py ..................                              [ 63%]\ntests/rules/test_pacman.py ss......ssss.....                             [ 65%]\ntests/rules/test_pacman_not_found.py sss...sss...                        [ 67%]\ntests/rules/test_pip_unknown_command.py ..                               [ 67%]\ntests/rules/test_python_command.py ..                                    [ 68%]\ntests/rules/test_python_execute.py ....                                  [ 68%]\ntests/rules/test_quotation_marks.py ......                               [ 69%]\ntests/rules/test_rm_dir.py ..........                                    [ 71%]\ntests/rules/test_rm_root.py .....                                        [ 72%]\ntests/rules/test_sed_unterminated_s.py ..                                [ 72%]\ntests/rules/test_sl_ls.py ..                                             [ 72%]\ntests/rules/test_ssh_known_host.py ...                                   [ 73%]\ntests/rules/test_sudo.py .............                                   [ 75%]\ntests/rules/test_switch_lang.py ........                                 [ 76%]\ntests/rules/test_systemctl.py ..                                         [ 76%]\ntests/rules/test_tmux.py ..                                              [ 76%]\ntests/rules/test_tsuru_login.py .......                                  [ 77%]\ntests/rules/test_tsuru_not_command.py .............                      [ 79%]\ntests/rules/test_unknown_command.py ...........                          [ 81%]\ntests/rules/test_whois.py .......                                        [ 82%]\ntests/test_conf.py ..........                                            [ 84%]\ntests/test_corrector.py ..........                                       [ 85%]\ntests/test_logs.py ..                                                    [ 85%]\ntests/test_main.py .....                                                 [ 86%]\ntests/test_readme.py .                                                   [ 86%]\ntests/test_shells.py .............................................       [ 93%]\ntests/test_types.py ..                                                   [ 93%]\ntests/test_ui.py ..........                                              [ 95%]\ntests/test_utils.py ..............................                       [100%]\n\n=============================== warnings summary ===============================\ntests/test_conf.py:28\n  /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/tests/test_conf.py:28: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture(\u0027environ\u0027)\n\ntests/test_conf.py:35\n  /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/tests/test_conf.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture(\u0027environ\u0027)\n\ntests/test_conf.py:59\n  /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/tests/test_conf.py:59: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture(\u0027load_source\u0027)\n\nthefuck/main.py:6\n  /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/thefuck/main.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n    import pkg_resources\n\ntests/test_shells.py:131\n  /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/tests/test_shells.py:131: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture(\u0027environ\u0027)\n\ntests/rules/test_dirty_untar.py: 27 warnings\n  /usr/lib/python3.12/tarfile.py:2301: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================= 611 passed, 51 skipped, 32 warnings in 4.32s =================\n\n",
+                                                                                                   "errors":  0,
+                                                                                                   "returncode":  0,
+                                                                                                   "stdout":  "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 662 items\n\ntests/functional/test_bash.py ssssssss                                   [  1%]\ntests/functional/test_fish.py ssssssss                                   [  2%]\ntests/functional/test_tcsh.py ssssssss                                   [  3%]\ntests/functional/test_zsh.py ssssssss                                    [  4%]\ntests/rules/test_apt_get.py s....ssss....                                [  6%]\ntests/rules/test_brew_install.py ss                                      [  7%]\ntests/rules/test_brew_unknown_command.py ..                              [  7%]\ntests/rules/test_brew_upgrade.py ..                                      [  7%]\ntests/rules/test_cargo_no_command.py ..                                  [  8%]\ntests/rules/test_cd_mkdir.py .......                                     [  9%]\ntests/rules/test_cd_parent.py ..                                         [  9%]\ntests/rules/test_composer_not_command.py ..                              [  9%]\ntests/rules/test_cp_omitting_directory.py ......                         [ 10%]\ntests/rules/test_dirty_untar.py ...........................              [ 14%]\ntests/rules/test_dirty_unzip.py ......                                   [ 15%]\ntests/rules/test_django_south_ghost.py ..                                [ 15%]\ntests/rules/test_django_south_merge.py ..                                [ 16%]\ntests/rules/test_docker_not_command.py .....                             [ 16%]\ntests/rules/test_dry.py ....                                             [ 17%]\ntests/rules/test_fix_alt_space.py ..                                     [ 17%]\ntests/rules/test_fix_file.py ........................................... [ 24%]\n...................................................................      [ 34%]\ntests/rules/test_git_add.py .......                                      [ 35%]\ntests/rules/test_git_branch_delete.py ..                                 [ 35%]\ntests/rules/test_git_branch_list.py ...                                  [ 36%]\ntests/rules/test_git_checkout.py .........                               [ 37%]\ntests/rules/test_git_diff_staged.py ........                             [ 38%]\ntests/rules/test_git_fix_stash.py ......                                 [ 39%]\ntests/rules/test_git_not_command.py ..                                   [ 40%]\ntests/rules/test_git_pull.py ..                                          [ 40%]\ntests/rules/test_git_pull_clone.py ..                                    [ 40%]\ntests/rules/test_git_push.py ..                                          [ 40%]\ntests/rules/test_git_push_force.py ............                          [ 42%]\ntests/rules/test_git_push_pull.py ............                           [ 44%]\ntests/rules/test_git_stash.py ......                                     [ 45%]\ntests/rules/test_go_run.py ....                                          [ 46%]\ntests/rules/test_grep_recursive.py ..                                    [ 46%]\ntests/rules/test_gulp_not_task.py ....                                   [ 46%]\ntests/rules/test_has_exists_script.py ..                                 [ 47%]\ntests/rules/test_heroku_not_command.py ......                            [ 48%]\ntests/rules/test_history.py ......                                       [ 49%]\ntests/rules/test_java.py ....                                            [ 49%]\ntests/rules/test_javac.py ....                                           [ 50%]\ntests/rules/test_lein_not_task.py ..                                     [ 50%]\ntests/rules/test_ls_lah.py ..                                            [ 50%]\ntests/rules/test_man.py ................                                 [ 53%]\ntests/rules/test_man_no_space.py ..                                      [ 53%]\ntests/rules/test_mercurial.py ...........................                [ 57%]\ntests/rules/test_mkdir_p.py ...........                                  [ 59%]\ntests/rules/test_no_command.py ..                                        [ 59%]\ntests/rules/test_no_such_file.py ......                                  [ 60%]\ntests/rules/test_open.py ..................                              [ 63%]\ntests/rules/test_pacman.py ss......ssss.....                             [ 65%]\ntests/rules/test_pacman_not_found.py sss...sss...                        [ 67%]\ntests/rules/test_pip_unknown_command.py ..                               [ 67%]\ntests/rules/test_python_command.py ..                                    [ 68%]\ntests/rules/test_python_execute.py ....                                  [ 68%]\ntests/rules/test_quotation_marks.py ......                               [ 69%]\ntests/rules/test_rm_dir.py ..........                                    [ 71%]\ntests/rules/test_rm_root.py .....                                        [ 72%]\ntests/rules/test_sed_unterminated_s.py ..                                [ 72%]\ntests/rules/test_sl_ls.py ..                                             [ 72%]\ntests/rules/test_ssh_known_host.py ...                                   [ 73%]\ntests/rules/test_sudo.py .............                                   [ 75%]\ntests/rules/test_switch_lang.py ........                                 [ 76%]\ntests/rules/test_systemctl.py ..                                         [ 76%]\ntests/rules/test_tmux.py ..                                              [ 76%]\ntests/rules/test_tsuru_login.py .......                                  [ 77%]\ntests/rules/test_tsuru_not_command.py .............                      [ 79%]\ntests/rules/test_unknown_command.py ...........                          [ 81%]\ntests/rules/test_whois.py .......                                        [ 82%]\ntests/test_conf.py ..........                                            [ 84%]\ntests/test_corrector.py ..........                                       [ 85%]\ntests/test_logs.py ..                                                    [ 85%]\ntests/test_main.py .....                                                 [ 86%]\ntests/test_readme.py .                                                   [ 86%]\ntests/test_shells.py .............................................       [ 93%]\ntests/test_types.py ..                                                   [ 93%]\ntests/test_ui.py ..........                                              [ 95%]\ntests/test_utils.py ..............................                       [100%]\n\n=============================== warnings summary ===============================\ntests/test_conf.py:28\n  /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/tests/test_conf.py:28: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture(\u0027environ\u0027)\n\ntests/test_conf.py:35\n  /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/tests/test_conf.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture(\u0027environ\u0027)\n\ntests/test_conf.py:59\n  /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/tests/test_conf.py:59: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture(\u0027load_source\u0027)\n\nthefuck/main.py:6\n  /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/thefuck/main.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n    import pkg_resources\n\ntests/test_shells.py:131\n  /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/tests/test_shells.py:131: PytestUnknownMarkWarning: Unknown pytest.mark.usefixture - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.usefixture(\u0027environ\u0027)\n\ntests/rules/test_dirty_untar.py: 27 warnings\n  /usr/lib/python3.12/tarfile.py:2301: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================= 611 passed, 51 skipped, 32 warnings in 4.32s =================\n",
+                                                                                                   "stderr":  "",
+                                                                                                   "duration_seconds":  6.093039178998879,
+                                                                                                   "timed_out":  false,
+                                                                                                   "execution_error":  null,
+                                                                                                   "command":  [
+                                                                                                                   "\"/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001/env/bin/python\" -m pytest -p apr_framework.testing.pytest_legacy_compat"
+                                                                                                               ],
+                                                                                                   "success":  true,
+                                                                                                   "valid":  true
+                                                                                               },
+                                                                          "isolation_cleanup":  {
+                                                                                                    "command":  [
+                                                                                                                    "git",
+                                                                                                                    "-C",
+                                                                                                                    "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/thefuck",
+                                                                                                                    "worktree",
+                                                                                                                    "remove",
+                                                                                                                    "--force",
+                                                                                                                    "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/.apr_llm_candidates_1784672685009764223/candidate_0001"
+                                                                                                                ],
+                                                                                                    "returncode":  0,
+                                                                                                    "stdout":  "",
+                                                                                                    "stderr":  "",
+                                                                                                    "duration_seconds":  0.010135263000847772,
+                                                                                                    "timed_out":  false
+                                                                                                },
+                                                                          "diff_artifact":  "/app/results/assignment04-real/run_001/cases/thefuck_25_iterative_auto/run_001/candidate_diffs/candidate_0001.patch",
+                                                                          "iteration":  1,
+                                                                          "parsing_status":  "accepted"
+                                                                      }
+                                                   }
+                                               ],
+                                   "developer_patch_source":  "git-diff:buggy-HEAD-to-fixed-commit",
+                                   "workspace":  "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88",
+                                   "project_dir":  "/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/thefuck",
+                                   "baseline_test":  {
+                                                         "project":  "thefuck",
+                                                         "bug_id":  25,
+                                                         "total":  3,
+                                                         "passed":  1,
+                                                         "failed":  2,
+                                                         "failing_tests":  [
+                                                                               "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs",
+                                                                               "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs"
+                                                                           ],
+                                                         "mode":  "real",
+                                                         "raw_output":  "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/thefuck\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py .FF                                          [100%]\n\n=================================== FAILURES ===================================\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script=\u0027hdfs dfs -mkdir foo/bar/baz\u0027, stdout=\u0027\u0027, stderr=\u0027\u0027)\nnew_command = \u0027hdfs dfs -mkdir -p foo/bar/baz\u0027\n\n    @pytest.mark.parametrize(\u0027command, new_command\u0027, [\n        (Command(\u0027mkdir foo/bar/baz\u0027), \u0027mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027hdfs dfs -mkdir foo/bar/baz\u0027), \u0027hdfs dfs -mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027./bin/hdfs dfs -mkdir foo/bar/baz\u0027), \u0027./bin/hdfs dfs -mkdir -p foo/bar/baz\u0027)])\n    def test_get_new_command(command, new_command):\n\u003e       assert get_new_command(command, None) == new_command\nE       AssertionError: assert \u0027hdfs dfs -mkdir foo/bar/baz\u0027 == \u0027hdfs dfs -mk...p foo/bar/baz\u0027\nE         \nE         - hdfs dfs -mkdir -p foo/bar/baz\nE         ?                ---\nE         + hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script=\u0027./bin/hdfs dfs -mkdir foo/bar/baz\u0027, stdout=\u0027\u0027, stderr=\u0027\u0027)\nnew_command = \u0027./bin/hdfs dfs -mkdir -p foo/bar/baz\u0027\n\n    @pytest.mark.parametrize(\u0027command, new_command\u0027, [\n        (Command(\u0027mkdir foo/bar/baz\u0027), \u0027mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027hdfs dfs -mkdir foo/bar/baz\u0027), \u0027hdfs dfs -mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027./bin/hdfs dfs -mkdir foo/bar/baz\u0027), \u0027./bin/hdfs dfs -mkdir -p foo/bar/baz\u0027)])\n    def test_get_new_command(command, new_command):\n\u003e       assert get_new_command(command, None) == new_command\nE       AssertionError: assert \u0027./bin/hdfs d...r foo/bar/baz\u0027 == \u0027./bin/hdfs d...p foo/bar/baz\u0027\nE         \nE         - ./bin/hdfs dfs -mkdir -p foo/bar/baz\nE         ?                      ---\nE         + ./bin/hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n========================= 2 failed, 1 passed in 0.13s ==========================\n\n",
+                                                         "errors":  0,
+                                                         "returncode":  1,
+                                                         "stdout":  "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/thefuck\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py .FF                                          [100%]\n\n=================================== FAILURES ===================================\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script=\u0027hdfs dfs -mkdir foo/bar/baz\u0027, stdout=\u0027\u0027, stderr=\u0027\u0027)\nnew_command = \u0027hdfs dfs -mkdir -p foo/bar/baz\u0027\n\n    @pytest.mark.parametrize(\u0027command, new_command\u0027, [\n        (Command(\u0027mkdir foo/bar/baz\u0027), \u0027mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027hdfs dfs -mkdir foo/bar/baz\u0027), \u0027hdfs dfs -mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027./bin/hdfs dfs -mkdir foo/bar/baz\u0027), \u0027./bin/hdfs dfs -mkdir -p foo/bar/baz\u0027)])\n    def test_get_new_command(command, new_command):\n\u003e       assert get_new_command(command, None) == new_command\nE       AssertionError: assert \u0027hdfs dfs -mkdir foo/bar/baz\u0027 == \u0027hdfs dfs -mk...p foo/bar/baz\u0027\nE         \nE         - hdfs dfs -mkdir -p foo/bar/baz\nE         ?                ---\nE         + hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script=\u0027./bin/hdfs dfs -mkdir foo/bar/baz\u0027, stdout=\u0027\u0027, stderr=\u0027\u0027)\nnew_command = \u0027./bin/hdfs dfs -mkdir -p foo/bar/baz\u0027\n\n    @pytest.mark.parametrize(\u0027command, new_command\u0027, [\n        (Command(\u0027mkdir foo/bar/baz\u0027), \u0027mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027hdfs dfs -mkdir foo/bar/baz\u0027), \u0027hdfs dfs -mkdir -p foo/bar/baz\u0027),\n        (Command(\u0027./bin/hdfs dfs -mkdir foo/bar/baz\u0027), \u0027./bin/hdfs dfs -mkdir -p foo/bar/baz\u0027)])\n    def test_get_new_command(command, new_command):\n\u003e       assert get_new_command(command, None) == new_command\nE       AssertionError: assert \u0027./bin/hdfs d...r foo/bar/baz\u0027 == \u0027./bin/hdfs d...p foo/bar/baz\u0027\nE         \nE         - ./bin/hdfs dfs -mkdir -p foo/bar/baz\nE         ?                      ---\nE         + ./bin/hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n========================= 2 failed, 1 passed in 0.13s ==========================\n",
+                                                         "stderr":  "",
+                                                         "duration_seconds":  1.7983151650005311,
+                                                         "timed_out":  false,
+                                                         "execution_error":  null,
+                                                         "command":  [
+                                                                         "\"/tmp/apr-assignment04-real/thefuck_25_056ea1da7d88/thefuck/env/bin/python\" -m pytest tests/rules/test_mkdir_p.py::test_get_new_command"
+                                                                     ],
+                                                         "success":  false,
+                                                         "valid":  true
+                                                     },
+                                   "actual_fault_rank":  1
+                               }
+               }
+}

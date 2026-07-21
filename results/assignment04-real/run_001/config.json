@@ -1,0 +1,69 @@
+{
+  "run_id": "run_001",
+  "framework_version": "0.1.0",
+  "created_at": "2026-07-21T22:16:16.036615+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "execution_mode": "real",
+  "config": {
+    "bugs": [
+      {
+        "project": "PySnooper",
+        "bug_id": 3
+      },
+      {
+        "project": "thefuck",
+        "bug_id": 25
+      }
+    ],
+    "fl_modes": [
+      "auto",
+      "perfect"
+    ],
+    "variants": [
+      {
+        "name": "single-shot",
+        "context": [],
+        "iterative": false
+      },
+      {
+        "name": "context-enriched",
+        "context": [
+          "failing-tests",
+          "error-traceback"
+        ],
+        "iterative": false
+      },
+      {
+        "name": "iterative",
+        "context": [
+          "failing-tests",
+          "error-traceback"
+        ],
+        "iterative": true
+      }
+    ],
+    "model": "its-sl-ai-gpt-5",
+    "base_url": "https://gpt.ruhr-uni-bochum.de/external/v1",
+    "temperature": 0.0,
+    "max_patch_candidates": 1,
+    "request_timeout_seconds": 90.0,
+    "retries": 1,
+    "query_budget": 2,
+    "candidate_budget": 2,
+    "max_iterations": 2,
+    "max_output_tokens": 1200,
+    "feedback_limit": 3500,
+    "code_context_limit": 7000,
+    "test_context_limit": 4500,
+    "error_context_limit": 4500,
+    "metric": "ochiai",
+    "seed": 42,
+    "output_dir": "results/assignment04-real",
+    "workdir": "/tmp/apr-assignment04-real",
+    "bugsinpy_home": "/tmp/BugsInPy",
+    "timeout_seconds": 600.0
+  }
+}
