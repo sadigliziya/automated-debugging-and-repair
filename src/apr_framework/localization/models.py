@@ -29,6 +29,7 @@ class LocalizationMode(str, Enum):
     PS = "ps"        # predicate switching
     ST = "st"        # stack-trace
     HYBRID = "hybrid"
+    LLM = "llm"
 
 
 @dataclass
@@ -75,6 +76,12 @@ class LocalizationRequest:
     workdir: str = "workspace"
     bugsinpy_home: Optional[str] = None
     timeout_seconds: float = 600.0
+    # Assignment 5 LLM-backend limits. FauxPy ignores these fields.
+    model: str = ""
+    temperature: float = 0.0
+    llm_query_budget: int = 1
+    llm_max_output_tokens: int = 1000
+    llm_context_limit: int = 12000
 
     def to_dict(self) -> Dict[str, Any]:
         data = asdict(self)

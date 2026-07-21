@@ -51,6 +51,10 @@ class RealRepairPipeline:
         technique: str = "traditional",
         llm_options: Optional[Any] = None,
         llm_client: Optional[Any] = None,
+        fl_backend: str = "fauxpy",
+        assess: bool = False,
+        assessment_options: Optional[Any] = None,
+        assessment_client: Optional[Any] = None,
     ) -> Tuple[RepairResult, Path]:
         run_dir = allocate_run_dir(self.output_dir)
         logger = build_run_logger(run_dir.name, run_dir / "execution.log")
@@ -71,12 +75,21 @@ class RealRepairPipeline:
             if fl_mode == "auto":
                 request = LocalizationRequest(
                     project=project, bug_id=bug_id, mode=LocalizationMode.SBFL,
+                    backend=fl_backend,
                     metric=metric, seed=seed, simulated=False,
                     workdir=str(self.workdir),
                     bugsinpy_home=str(self.home) if self.home else None,
                     timeout_seconds=self.timeout_seconds,
+                    model=getattr(llm_options, "model", "") if llm_options else "",
+                    temperature=getattr(llm_options, "temperature", 0.0) if llm_options else 0.0,
+                    llm_query_budget=getattr(llm_options, "query_budget", 1) if llm_options else 1,
+                    llm_max_output_tokens=getattr(llm_options, "max_output_tokens", 1000) if llm_options else 1000,
+                    llm_context_limit=getattr(llm_options, "code_context_limit", 12000) if llm_options else 12000,
                 )
-                localization = get_localizer("fauxpy", logger=logger).localize(request)
+                localizer_kwargs = {"logger": logger}
+                if fl_backend == "llm" and llm_client is not None:
+                    localizer_kwargs["client"] = llm_client
+                localization = get_localizer(fl_backend, **localizer_kwargs).localize(request)
                 if localization.execution_mode.value != "real":
                     raise RuntimeError("automated FL did not produce a real result")
                 workspace = Path(localization.metadata["workspace"])
@@ -88,12 +101,11 @@ class RealRepairPipeline:
                     "mode": localization.mode.value,
                     "metric": localization.metric,
                     "report_dir": localization.metadata.get("report_dir"),
+                    "execution_time_seconds": localization.execution_time_seconds,
                     "source": "live-localization-result",
                     "ranked_locations": [
                         {"rank": rank, **item.to_dict()}
-                        for rank, item in enumerate(
-                            localization.ranked_locations, 1
-                        )
+                        for rank, item in enumerate(localization.ranked_locations, 1)
                     ],
                     "backend_metadata": localization.metadata,
                 }
@@ -185,6 +197,38 @@ class RealRepairPipeline:
                 "computed_after_localization": True,
                 "actual_fault_rank": actual_fault_rank,
             }
+            if assess:
+                if technique != "llm":
+                    raise ValueError("LLM assessment requires --technique llm")
+                from .llm_assessor import AssessmentOptions, LLMPatchAssessor
+
+                assessor = LLMPatchAssessor(
+                    assessment_options or AssessmentOptions(
+                        model=getattr(llm_options, "model", "")
+                    ),
+                    client=assessment_client or llm_client,
+                )
+                assessor.assess_report(context, result.details)
+                ranked = sorted(
+                    (item for item in result.details.get("patches", []) if item.get("plausible")),
+                    key=lambda item: item.get("rank_after_assessment", 10**9),
+                )
+                if ranked:
+                    result.patch = ranked[0]["candidate"]["diff"]
+            result.details["workspace"] = str(workspace)
+            result.details["project_dir"] = str(project_dir)
+            result.details["baseline_test"] = baseline.to_dict()
+            retrieval_trace = result.details.get("llm", {}).get("retrieval_trace")
+            if retrieval_trace is not None:
+                (run_dir / "retrieval_trace.json").write_text(
+                    json.dumps({
+                        "execution_mode": "real",
+                        "project": project,
+                        "bug_id": bug_id,
+                        "steps": retrieval_trace,
+                    }, indent=2),
+                    encoding="utf-8",
+                )
             conversation = result.details.get("llm", {}).get("conversation")
             if conversation is not None:
                 (run_dir / "conversation_trace.json").write_text(
@@ -197,9 +241,11 @@ class RealRepairPipeline:
                     }, indent=2),
                     encoding="utf-8",
                 )
-            result.details["workspace"] = str(workspace)
-            result.details["project_dir"] = str(project_dir)
-            result.details["baseline_test"] = baseline.to_dict()
+            if "assessment" in result.details:
+                (run_dir / "assessment.json").write_text(
+                    json.dumps(result.details["assessment"], indent=2),
+                    encoding="utf-8",
+                )
             payload = {
                 "status": "success", "execution_mode": "real",
                 "project": project, "bug_id": bug_id,
@@ -213,11 +259,15 @@ class RealRepairPipeline:
                     "execution_mode": "real", "project": project,
                     "bug_id": bug_id, "fl_mode": fl_mode, "metric": metric,
                     "seed": seed, "technique": technique,
+                    "fl_backend": fl_backend, "assess": assess,
                     "templates": enabled if technique == "traditional" else None,
                     "budget": budget,
                     "max_lines": max_lines, "ranker": ranker,
                     "llm": (
                         repairer.options.to_dict() if technique == "llm" else None
+                    ),
+                    "assessment": (
+                        assessor.options.to_dict() if assess else None
                     ),
                     "timeout_seconds": self.timeout_seconds,
                     "workdir": str(self.workdir),

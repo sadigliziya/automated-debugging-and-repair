@@ -221,3 +221,4 @@ workspace/
 !results/assignment03/run_001/execution.log
 !results/assignment03-real/run_002/**/execution.log
 !results/assignment04-real/**/execution.log
+!results/assignment05-real/**/execution.log

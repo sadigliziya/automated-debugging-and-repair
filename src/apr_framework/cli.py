@@ -45,6 +45,7 @@ _DEFAULT_WORKDIR = Path("workspace")
 _DEFAULT_LOCALIZE_CONFIG = Path("config/assignment02_eval.json")
 _DEFAULT_REPAIR_CONFIG = Path("config/assignment03_eval.json")
 _DEFAULT_LLM_REPAIR_CONFIG = Path("config/assignment04_real_eval.json")
+_DEFAULT_FULL_LLM_CONFIG = Path("config/assignment05_real_eval.json")
 
 
 # --------------------------------------------------------------------------
@@ -142,6 +143,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_evllm.add_argument("--config", type=Path, default=_DEFAULT_LLM_REPAIR_CONFIG)
     p_evllm.add_argument("--output-dir", type=Path, default=None)
+    p_evfull = sub.add_parser(
+        "evaluate-full-llm",
+        help="Run the real Assignment 5 two-bug fully LLM-driven pipeline.",
+    )
+    p_evfull.add_argument("--config", type=Path, default=_DEFAULT_FULL_LLM_CONFIG)
+    p_evfull.add_argument("--output-dir", type=Path, default=None)
     p_evrep.add_argument(
         "--output-dir", type=Path, default=None,
         help="Override the output directory from the config.",
@@ -180,9 +187,9 @@ def _add_localize_parser(sub) -> None:
     """Register the `localize` subcommand and all its options."""
     p = sub.add_parser(
         "localize",
-        help="Run automated fault localization for a single bug (FauxPy).",
+        help="Run FauxPy or LLM fault localization for a real BugsInPy bug.",
     )
-    p.add_argument("--backend", default="fauxpy",
+    p.add_argument("--backend", choices=["fauxpy", "llm"], default="fauxpy",
                    help="Localization backend (default: fauxpy).")
     p.add_argument("--project", required=True, help="BugsInPy project name.")
     p.add_argument("--bug", type=int, required=True, help="Bug id.")
@@ -223,6 +230,16 @@ def _add_localize_parser(sub) -> None:
                         "(default: runs/localization).")
     p.add_argument("--show", type=int, default=10,
                    help="How many top locations to print (default: 10).")
+    p.add_argument("--model", default=None,
+                   help="LLM-FL model (default: $GPT_RUB_MODEL).")
+    p.add_argument("--temperature", type=float, default=0.0,
+                   help="LLM-FL temperature (default: 0).")
+    p.add_argument("--query-budget", type=int, default=1,
+                   help="LLM-FL query budget (exactly one is currently used).")
+    p.add_argument("--max-output-tokens", type=int, default=1000,
+                   help="LLM-FL response token limit.")
+    p.add_argument("--context-limit", type=int, default=12000,
+                   help="Total bounded LLM-FL evidence size.")
 
 
 def _add_repair_parser(sub) -> None:
@@ -236,6 +253,8 @@ def _add_repair_parser(sub) -> None:
     p.add_argument("--fl-mode", choices=["auto", "perfect"], default="auto",
                    help="Suspicious locations from our FL (auto) or ground "
                         "truth (perfect). Default: auto.")
+    p.add_argument("--fl-backend", choices=["fauxpy", "llm"], default="fauxpy",
+                   help="Automated FL backend (default: fauxpy).")
     p.add_argument("--technique", choices=["traditional", "llm"],
                    default="traditional",
                    help="Repair backend (default: traditional).")
@@ -294,6 +313,15 @@ def _add_repair_parser(sub) -> None:
     p.add_argument("--code-context-limit", type=int, default=8000)
     p.add_argument("--test-context-limit", type=int, default=6000)
     p.add_argument("--error-context-limit", type=int, default=6000)
+    p.add_argument("--retrieval-budget", type=int, default=0,
+                   help="Maximum A5 static retrieval steps (default: disabled).")
+    p.add_argument("--retrieval-max-results", type=int, default=5)
+    p.add_argument("--retrieval-result-limit", type=int, default=6000)
+    p.add_argument("--assess", action="store_true",
+                   help="LLM-assess and rerank every plausible patch.")
+    p.add_argument("--assessment-query-budget", type=int, default=10)
+    p.add_argument("--assessment-timeout", type=float, default=60.0)
+    p.add_argument("--assessment-max-output-tokens", type=int, default=400)
 
 
 def _available_templates() -> List[str]:
@@ -464,6 +492,10 @@ def _cmd_localize(args: argparse.Namespace) -> int:
         workdir=str(args.workdir.resolve()),
         bugsinpy_home=str(args.home.resolve()) if args.home else None,
         timeout_seconds=args.timeout,
+        model=args.model or "", temperature=args.temperature,
+        llm_query_budget=args.query_budget,
+        llm_max_output_tokens=args.max_output_tokens,
+        llm_context_limit=args.context_limit,
     )
     try:
         runner = LocalizationRunner(output_dir=args.output_dir)
@@ -513,6 +545,7 @@ def _cmd_repair(args: argparse.Namespace) -> int:
     if not args.simulated:
         from .repair.pipeline import RealRepairPipeline
         from .repair.llm_repair import LLMRepairOptions
+        from .repair.llm_assessor import AssessmentOptions
 
         templates = args.templates.split(",") if args.templates else None
         llm_options = LLMRepairOptions(
@@ -528,6 +561,15 @@ def _cmd_repair(args: argparse.Namespace) -> int:
             test_context_limit=args.test_context_limit,
             error_context_limit=args.error_context_limit,
             context=args.context,
+            retrieval_budget=args.retrieval_budget,
+            retrieval_max_results=args.retrieval_max_results,
+            retrieval_result_limit=args.retrieval_result_limit,
+        )
+        assessment_options = AssessmentOptions(
+            model=args.model or "", temperature=args.temperature,
+            request_timeout_seconds=args.assessment_timeout,
+            max_output_tokens=args.assessment_max_output_tokens,
+            query_budget=args.assessment_query_budget,
         )
         try:
             result, run_dir = RealRepairPipeline(
@@ -539,6 +581,8 @@ def _cmd_repair(args: argparse.Namespace) -> int:
                 budget=args.budget, max_lines=args.max_lines,
                 ranker=args.ranker,
                 technique=args.technique, llm_options=llm_options,
+                fl_backend=args.fl_backend, assess=args.assess,
+                assessment_options=assessment_options,
             )
         except (RuntimeError, ValueError, KeyError) as exc:
             print(f"error: {exc}", file=sys.stderr)
@@ -594,6 +638,10 @@ def _print_repair_result(result, show: int) -> None:
         print(f"Queries:   {report['llm']['query_count']}  "
               f"iterations: {report['iteration_count']}  "
               f"stop: {report['stop_reason']}")
+        print(f"Retrieval steps: {report['llm'].get('retrieval_steps', 0)}")
+        if "assessment" in report:
+            print(f"Assessed plausible patches: {report['assessment']['plausible_patches']}  "
+                  f"queries: {report['assessment']['query_count']}")
     else:
         print(f"Ranker:    {report['ranker']}")
     print(f"Suspicious lines: "
@@ -705,6 +753,22 @@ def _cmd_evaluate_llm_repair(config_path: Path, output_dir: Optional[Path]) -> i
     return 0
 
 
+def _cmd_evaluate_full_llm(config_path: Path, output_dir: Optional[Path]) -> int:
+    from .evaluation.full_llm_runner import FullLLMEvalConfig, FullLLMEvaluationRunner
+
+    try:
+        config = FullLLMEvalConfig.load(config_path)
+        if output_dir is not None:
+            config.output_dir = output_dir
+        aggregate = FullLLMEvaluationRunner().run(config)
+    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"Assignment 5 full pipeline complete: {aggregate['runs']} real runs")
+    print(f"Artifacts: {aggregate['run_dir']}")
+    return 0
+
+
 # --------------------------------------------------------------------------
 # Dispatch
 # --------------------------------------------------------------------------
@@ -759,6 +823,9 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.command == "evaluate-llm-repair":
         return _cmd_evaluate_llm_repair(args.config, args.output_dir)
+
+    if args.command == "evaluate-full-llm":
+        return _cmd_evaluate_full_llm(args.config, args.output_dir)
 
     # No command given: show help.
     parser.print_help()

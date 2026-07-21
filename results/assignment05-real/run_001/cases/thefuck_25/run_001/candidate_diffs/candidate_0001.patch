@@ -1,0 +1,22 @@
+--- a/thefuck/rules/mkdir_p.py
++++ b/thefuck/rules/mkdir_p.py
+@@ -1,13 +1,18 @@
+ import re
+ from thefuck.utils import sudo_support
+ 
+ 
+ @sudo_support
+ def match(command, settings):
+     return ('mkdir' in command.script
+             and 'No such file or directory' in command.stderr)
+ 
+ 
+ @sudo_support
+ def get_new_command(command, settings):
+-    return re.sub('^mkdir (.*)', 'mkdir -p \\1', command.script)
++    script = command.script
++    # Handle commands like "hdfs dfs -mkdir path" by inserting -p after -mkdir
++    if re.search(r'(^|\s)-mkdir(\s+)', script):
++        return re.sub(r'(^|\s)-mkdir(\s+)', r'\1-mkdir -p\2', script, count=1)
++    # Handle plain "mkdir path" at the beginning of the command
++    return re.sub(r'^mkdir(\s+)', r'mkdir -p\1', script)

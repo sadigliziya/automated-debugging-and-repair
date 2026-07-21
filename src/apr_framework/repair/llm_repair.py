@@ -15,6 +15,10 @@ from ..models import RepairResult
 from .llm_patching import PatchParseError, parse_and_apply
 from .models import CandidatePatch, PatchEvaluation
 from .real_validator import RealPatchValidator
+from .retrieval import (
+    RetrievalError, StaticProjectRetriever, format_retrieval_result,
+    parse_retrieval_request,
+)
 from .validator import perfect_locations_from_diff
 
 
@@ -38,6 +42,9 @@ class LLMRepairOptions:
     test_context_limit: int = 6000
     error_context_limit: int = 6000
     context: List[str] = field(default_factory=list)
+    retrieval_budget: int = 0
+    retrieval_max_results: int = 5
+    retrieval_result_limit: int = 6000
 
     def normalized(self) -> "LLMRepairOptions":
         self.model = self.model or os.environ.get("GPT_RUB_MODEL", "")
@@ -56,6 +63,10 @@ class LLMRepairOptions:
                 raise ValueError(f"{name} must be positive")
         if self.retries < 0 or self.request_timeout_seconds <= 0:
             raise ValueError("retries must be non-negative and timeout positive")
+        if self.retrieval_budget < 0:
+            raise ValueError("retrieval_budget must be non-negative")
+        if self.retrieval_max_results < 1 or self.retrieval_result_limit < 1:
+            raise ValueError("retrieval result limits must be positive")
         unknown = set(self.context) - {"failing-tests", "error-traceback"}
         if unknown:
             raise ValueError(f"unknown context enrichment: {sorted(unknown)}")
@@ -131,6 +142,16 @@ class LLMRepair(RepairAlgorithm):
         conversations: List[Dict[str, Any]] = []
         evaluations: List[PatchEvaluation] = []
         parsing_failures: List[Dict[str, Any]] = []
+        retrieval_trace: List[Dict[str, Any]] = []
+        retriever = (
+            StaticProjectRetriever(
+                project_dir, max_results=self.options.retrieval_max_results,
+                snippet_limit=self.options.retrieval_result_limit,
+            ) if self.options.retrieval_budget else None
+        )
+        retrieval_stop_reason = (
+            "not-requested" if retriever is not None else "disabled"
+        )
         first_plausible: Optional[float] = None
         stop_reason = "candidate-budget-exhausted"
         max_turns = (
@@ -145,6 +166,7 @@ class LLMRepair(RepairAlgorithm):
                 reply = self._complete_with_retries(messages, query_records, iteration)
             except LLMClientError as exc:
                 stop_reason = "api-error"
+                retrieval_stop_reason = "api-error"
                 conversations.append({
                     "iteration": iteration, "role": "error",
                     "content": truncate(str(exc), 1000),
@@ -152,6 +174,67 @@ class LLMRepair(RepairAlgorithm):
                 })
                 break
             content = reply.content.strip()
+            retrieval_stop = None
+            while content.lstrip().upper().startswith("RETRIEVE:"):
+                if retriever is None:
+                    retrieval_stop = "retrieval-disabled"
+                    break
+                if len(retrieval_trace) >= self.options.retrieval_budget:
+                    retrieval_stop = "retrieval-budget-exhausted"
+                    break
+                try:
+                    request = parse_retrieval_request(content)
+                    if request is None:
+                        raise RetrievalError("invalid retrieval request")
+                    result = retriever.execute(request.tool, request.name)
+                except RetrievalError as exc:
+                    retrieval_trace.append({
+                        "step": len(retrieval_trace) + 1,
+                        "status": "rejected", "error": str(exc),
+                    })
+                    retrieval_stop = "invalid-retrieval-request"
+                    break
+                messages.append({"role": "assistant", "content": content})
+                conversations.append({
+                    "iteration": iteration, "role": "assistant",
+                    "content": content, "retrieval_request": True,
+                })
+                step = {"step": len(retrieval_trace) + 1, **result}
+                retrieval_trace.append(step)
+                retrieval_stop_reason = "continuing-after-retrieval"
+                tool_message = format_retrieval_result(
+                    result, self.options.retrieval_result_limit
+                )
+                messages.append({"role": "user", "content": tool_message})
+                conversations.append({
+                    "iteration": iteration, "role": "tool",
+                    "tool": request.tool, "argument": request.name,
+                    "content": tool_message, "status": result["status"],
+                })
+                if len(query_records) >= self.options.query_budget:
+                    retrieval_stop = "query-budget-exhausted"
+                    break
+                try:
+                    reply = self._complete_with_retries(
+                        messages, query_records, iteration
+                    )
+                except LLMClientError as exc:
+                    conversations.append({
+                        "iteration": iteration, "role": "error",
+                        "content": truncate(str(exc), 1000),
+                    })
+                    retrieval_stop = "api-error"
+                    break
+                content = reply.content.strip()
+            if retrieval_stop:
+                stop_reason = retrieval_stop
+                retrieval_stop_reason = retrieval_stop
+                break
+            if retriever is not None:
+                retrieval_stop_reason = (
+                    "patch-produced" if retrieval_trace
+                    else "patch-produced-without-retrieval"
+                )
             messages.append({"role": "assistant", "content": content})
             conversations.append({
                 "iteration": iteration, "role": "assistant",
@@ -159,6 +242,8 @@ class LLMRepair(RepairAlgorithm):
             })
             if content.upper() == "CANNOT_IMPROVE" or "CANNOT_IMPROVE" in content.upper():
                 stop_reason = "model-cannot-improve"
+                if retriever is not None:
+                    retrieval_stop_reason = "model-stopped"
                 break
             try:
                 parsed = parse_and_apply(
@@ -252,6 +337,10 @@ class LLMRepair(RepairAlgorithm):
                 "query_count": len(query_records), "queries": query_records,
                 "conversation": conversations,
                 "parsing_failures": parsing_failures,
+                "retrieval_budget": self.options.retrieval_budget,
+                "retrieval_steps": len(retrieval_trace),
+                "retrieval_stop_reason": retrieval_stop_reason,
+                "retrieval_trace": retrieval_trace,
             },
             "context_configuration": prompt_meta,
             "candidates_total": len(evaluations),
@@ -313,6 +402,17 @@ class LLMRepair(RepairAlgorithm):
         else:
             meta["error_traceback_included"] = False
         sections.append("\n# Required response\n" + _strict_instruction(location.file))
+        if self.options.retrieval_budget:
+            sections.append(
+                "\n# Optional bounded context retrieval\n"
+                "Before the patch you may return exactly one command per turn:\n"
+                "RETRIEVE: get_function_definition(\"name\")\n"
+                "RETRIEVE: get_class_definition(\"name\")\n"
+                "RETRIEVE: find_usages(\"name\")\n"
+                "Only these tools and one identifier argument are allowed. After a tool "
+                "result, continue with another retrieval or the required patch."
+            )
+            meta["retrieval_budget"] = self.options.retrieval_budget
         return "\n".join(sections), meta
 
     def _complete_with_retries(

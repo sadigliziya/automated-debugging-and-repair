@@ -1,0 +1,488 @@
+{
+    "status":  "success",
+    "execution_mode":  "real",
+    "project":  "PySnooper",
+    "bug_id":  3,
+    "result":  {
+                   "strategy":  "llm",
+                   "applied":  true,
+                   "is_correct_fix":  true,
+                   "patch":  "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -25,3 +25,3 @@\n         def write(s):\n-            with open(output_path, \u0027a\u0027) as output_file:\n+            with open(output, \u0027a\u0027) as output_file:\n                 output_file.write(s)\n",
+                   "summary":  "1 LLM queries, 1 candidates, 1 plausible, 1 correct; plausible-patch-found",
+                   "details":  {
+                                   "project":  "PySnooper",
+                                   "bug_id":  3,
+                                   "technique":  "llm",
+                                   "execution_mode":  "real",
+                                   "fl_mode":  "auto",
+                                   "fl_technique":  "llm-fl",
+                                   "localization_provenance":  {
+                                                                   "execution_mode":  "real",
+                                                                   "backend":  "llm",
+                                                                   "mode":  "llm",
+                                                                   "metric":  "llm-ranked",
+                                                                   "report_dir":  null,
+                                                                   "source":  "live-localization-result",
+                                                                   "ranked_locations":  [
+                                                                                            {
+                                                                                                "rank":  1,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  26,
+                                                                                                "score":  0.95,
+                                                                                                "function":  null,
+                                                                                                "technique":  "llm-fl",
+                                                                                                "metadata":  {
+                                                                                                                 "rank":  1,
+                                                                                                                 "reason":  "write() references output_path which is not defined in scope, causing the NameError when logging to a file path."
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  2,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  25,
+                                                                                                "score":  0.55,
+                                                                                                "function":  null,
+                                                                                                "technique":  "llm-fl",
+                                                                                                "metadata":  {
+                                                                                                                 "rank":  2,
+                                                                                                                 "reason":  "Definition of write() likely shadows the write parameter and lacks proper closure binding for output_path, contributing to the undefined variable issue."
+                                                                                                             }
+                                                                                            },
+                                                                                            {
+                                                                                                "rank":  3,
+                                                                                                "file":  "pysnooper/pysnooper.py",
+                                                                                                "line":  67,
+                                                                                                "score":  0.2,
+                                                                                                "function":  null,
+                                                                                                "technique":  "llm-fl",
+                                                                                                "metadata":  {
+                                                                                                                 "rank":  3,
+                                                                                                                 "reason":  "decorate passes write into Tracer; if snoop did not convert a path to a writer correctly, this could propagate the faulty write function."
+                                                                                                             }
+                                                                                            }
+                                                                                        ],
+                                                                   "backend_metadata":  {
+                                                                                            "workspace":  "/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1",
+                                                                                            "project_dir":  "/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/PySnooper",
+                                                                                            "provenance":  {
+                                                                                                               "kind":  "real-gpt-rub-fault-localization",
+                                                                                                               "used_developer_ground_truth":  false,
+                                                                                                               "source_files":  [
+                                                                                                                                    "env/lib/python3.12/site-packages/decorator/__init__.py",
+                                                                                                                                    "pysnooper/pysnooper.py",
+                                                                                                                                    "pysnooper/tracer.py",
+                                                                                                                                    "pysnooper/tracer.py",
+                                                                                                                                    "pysnooper/pysnooper.py"
+                                                                                                                                ],
+                                                                                                               "failing_tests":  [
+                                                                                                                                     "tests/test_pysnooper.py::test_file_output"
+                                                                                                                                 ]
+                                                                                                           },
+                                                                                            "model":  "gpt-5-2025-08-07",
+                                                                                            "temperature":  0.0,
+                                                                                            "query_count":  1,
+                                                                                            "request_duration_seconds":  24.46551267200266,
+                                                                                            "finish_reason":  null,
+                                                                                            "request_options":  {
+                                                                                                                    "endpoint":  "chat_completions",
+                                                                                                                    "token_limit_parameter":  "none",
+                                                                                                                    "temperature_included":  false,
+                                                                                                                    "stream":  false
+                                                                                                                },
+                                                                                            "token_usage":  {
+                                                                                                                "prompt":  1947,
+                                                                                                                "completion":  1894,
+                                                                                                                "total":  3841
+                                                                                                            },
+                                                                                            "prompt_configuration":  {
+                                                                                                                         "context_limit":  8000,
+                                                                                                                         "max_output_tokens":  1200,
+                                                                                                                         "source_files":  5,
+                                                                                                                         "failing_test_source_included":  true,
+                                                                                                                         "error_output_included":  true
+                                                                                                                     },
+                                                                                            "baseline_test":  {
+                                                                                                                  "project":  "PySnooper",
+                                                                                                                  "bug_id":  3,
+                                                                                                                  "total":  1,
+                                                                                                                  "passed":  0,
+                                                                                                                  "failed":  1,
+                                                                                                                  "failing_tests":  [
+                                                                                                                                        "tests/test_pysnooper.py::test_file_output"
+                                                                                                                                    ],
+                                                                                                                  "mode":  "real",
+                                                                                                                  "raw_output":  "F\n=================================== FAILURES ===================================\n_______________________________ test_file_output _______________________________\n\n    def test_file_output():\n    \n        with temp_file_tools.create_temp_folder(prefix=\u0027pysnooper\u0027) as folder:\n            path = folder / \u0027foo.log\u0027\n            @pysnooper.snoop(str(path))\n            def my_function(foo):\n                x = 7\n                y = 8\n                return y + x\n\u003e           result = my_function(\u0027baba\u0027)\n                     ^^^^^^^^^^^^^^^^^^^\n\ntests/test_pysnooper.py:183: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nenv/lib/python3.12/site-packages/decorator/__init__.py:247: in fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npysnooper/pysnooper.py:72: in decorate\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_pysnooper.py:178: in my_function\n    @pysnooper.snoop(str(path))\npysnooper/tracer.py:173: in trace\n    self.write(\u0027{indent}{newish_string}{name} = {value_repr}\u0027.format(\npysnooper/tracer.py:114: in write\n    self._write(s)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ns = \"Starting var:.. foo = \u0027baba\u0027\\n\"\n\n    def write(s):\n\u003e       with open(output_path, \u0027a\u0027) as output_file:\n                  ^^^^^^^^^^^\nE       NameError: name \u0027output_path\u0027 is not defined\n\npysnooper/pysnooper.py:26: NameError\n=========================== short test summary info ============================\nFAILED tests/test_pysnooper.py::test_file_output - NameError: name \u0027output_pa...\n1 failed in 0.14s\n\n",
+                                                                                                                  "errors":  0,
+                                                                                                                  "returncode":  1,
+                                                                                                                  "stdout":  "F\n=================================== FAILURES ===================================\n_______________________________ test_file_output _______________________________\n\n    def test_file_output():\n    \n        with temp_file_tools.create_temp_folder(prefix=\u0027pysnooper\u0027) as folder:\n            path = folder / \u0027foo.log\u0027\n            @pysnooper.snoop(str(path))\n            def my_function(foo):\n                x = 7\n                y = 8\n                return y + x\n\u003e           result = my_function(\u0027baba\u0027)\n                     ^^^^^^^^^^^^^^^^^^^\n\ntests/test_pysnooper.py:183: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nenv/lib/python3.12/site-packages/decorator/__init__.py:247: in fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npysnooper/pysnooper.py:72: in decorate\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_pysnooper.py:178: in my_function\n    @pysnooper.snoop(str(path))\npysnooper/tracer.py:173: in trace\n    self.write(\u0027{indent}{newish_string}{name} = {value_repr}\u0027.format(\npysnooper/tracer.py:114: in write\n    self._write(s)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ns = \"Starting var:.. foo = \u0027baba\u0027\\n\"\n\n    def write(s):\n\u003e       with open(output_path, \u0027a\u0027) as output_file:\n                  ^^^^^^^^^^^\nE       NameError: name \u0027output_path\u0027 is not defined\n\npysnooper/pysnooper.py:26: NameError\n=========================== short test summary info ============================\nFAILED tests/test_pysnooper.py::test_file_output - NameError: name \u0027output_pa...\n1 failed in 0.14s\n",
+                                                                                                                  "stderr":  "",
+                                                                                                                  "duration_seconds":  1.969349480998062,
+                                                                                                                  "timed_out":  false,
+                                                                                                                  "execution_error":  null,
+                                                                                                                  "command":  [
+                                                                                                                                  "\"/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/PySnooper/env/bin/python\" -m pytest -q -s tests/test_pysnooper.py::test_file_output"
+                                                                                                                              ],
+                                                                                                                  "success":  false,
+                                                                                                                  "valid":  true
+                                                                                                              }
+                                                                                        },
+                                                                   "ground_truth_evaluation":  {
+                                                                                                   "computed_after_localization":  true,
+                                                                                                   "actual_fault_rank":  1
+                                                                                               },
+                                                                   "execution_time_seconds":  48.758643
+                                                               },
+                                   "suspicious_lines":  [
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  26,
+                                                                "score":  0.95,
+                                                                "function":  null,
+                                                                "technique":  "llm-fl",
+                                                                "metadata":  {
+                                                                                 "rank":  1,
+                                                                                 "reason":  "write() references output_path which is not defined in scope, causing the NameError when logging to a file path."
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  25,
+                                                                "score":  0.55,
+                                                                "function":  null,
+                                                                "technique":  "llm-fl",
+                                                                "metadata":  {
+                                                                                 "rank":  2,
+                                                                                 "reason":  "Definition of write() likely shadows the write parameter and lacks proper closure binding for output_path, contributing to the undefined variable issue."
+                                                                             }
+                                                            },
+                                                            {
+                                                                "file":  "pysnooper/pysnooper.py",
+                                                                "line":  67,
+                                                                "score":  0.2,
+                                                                "function":  null,
+                                                                "technique":  "llm-fl",
+                                                                "metadata":  {
+                                                                                 "rank":  3,
+                                                                                 "reason":  "decorate passes write into Tracer; if snoop did not convert a path to a writer correctly, this could propagate the faulty write function."
+                                                                             }
+                                                            }
+                                                        ],
+                                   "ground_truth_location":  {
+                                                                 "file":  "pysnooper/pysnooper.py",
+                                                                 "line":  26,
+                                                                 "kind":  "remove",
+                                                                 "developer_new_line":  26,
+                                                                 "source":  "git-diff:buggy-HEAD-to-fixed-commit"
+                                                             },
+                                   "llm":  {
+                                               "model":  "its-sl-ai-gpt-5",
+                                               "temperature":  0.0,
+                                               "max_patch_candidates":  3,
+                                               "request_timeout_seconds":  90.0,
+                                               "retries":  1,
+                                               "retry_backoff_seconds":  0.5,
+                                               "query_budget":  6,
+                                               "candidate_budget":  3,
+                                               "max_output_tokens":  1200,
+                                               "iterative":  true,
+                                               "max_iterations":  3,
+                                               "feedback_limit":  4000,
+                                               "code_context_limit":  8000,
+                                               "test_context_limit":  6000,
+                                               "error_context_limit":  6000,
+                                               "context":  [
+                                                               "failing-tests",
+                                                               "error-traceback"
+                                                           ],
+                                               "retrieval_budget":  3,
+                                               "retrieval_max_results":  5,
+                                               "retrieval_result_limit":  6000,
+                                               "base_url":  "https://gpt.ruhr-uni-bochum.de/external/v1",
+                                               "query_count":  1,
+                                               "queries":  [
+                                                               {
+                                                                   "query_number":  1,
+                                                                   "iteration":  1,
+                                                                   "attempt":  1,
+                                                                   "model":  "gpt-5-2025-08-07",
+                                                                   "temperature":  0.0,
+                                                                   "request_duration_seconds":  15.294909,
+                                                                   "prompt_tokens":  1874,
+                                                                   "completion_tokens":  1123,
+                                                                   "total_tokens":  2997,
+                                                                   "finish_reason":  null,
+                                                                   "response_empty":  false,
+                                                                   "request_options":  {
+                                                                                           "endpoint":  "chat_completions",
+                                                                                           "token_limit_parameter":  "none",
+                                                                                           "temperature_included":  false,
+                                                                                           "stream":  false
+                                                                                       }
+                                                               }
+                                                           ],
+                                               "conversation":  [
+                                                                    {
+                                                                        "iteration":  1,
+                                                                        "role":  "assistant",
+                                                                        "content":  "```diff\n--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -25,3 +25,3 @@\n         def write(s):\n-            with open(output_path, \u0027a\u0027) as output_file:\n+            with open(output, \u0027a\u0027) as output_file:\n                 output_file.write(s)\n```"
+                                                                    }
+                                                                ],
+                                               "parsing_failures":  [
+
+                                                                    ],
+                                               "retrieval_steps":  0,
+                                               "retrieval_trace":  [
+
+                                                                   ],
+                                               "retrieval_stop_reason":  "patch-produced-without-retrieval"
+                                           },
+                                   "context_configuration":  {
+                                                                 "enabled":  [
+                                                                                 "failing-tests",
+                                                                                 "error-traceback"
+                                                                             ],
+                                                                 "code_context_limit":  8000,
+                                                                 "test_context_limit":  6000,
+                                                                 "error_context_limit":  6000,
+                                                                 "source_file":  "pysnooper/pysnooper.py",
+                                                                 "source_start":  25,
+                                                                 "source_end":  27,
+                                                                 "function":  "write",
+                                                                 "failing_tests_included":  true,
+                                                                 "error_traceback_included":  true,
+                                                                 "retrieval_budget":  3
+                                                             },
+                                   "candidates_total":  1,
+                                   "plausible_count":  1,
+                                   "correct_count":  1,
+                                   "time_to_first_plausible":  18.606681,
+                                   "total_time_seconds":  18.606682,
+                                   "iteration_count":  1,
+                                   "stop_reason":  "plausible-patch-found",
+                                   "patches":  [
+                                                   {
+                                                       "candidate":  {
+                                                                         "candidate_id":  1,
+                                                                         "template":  "llm",
+                                                                         "file":  "pysnooper/pysnooper.py",
+                                                                         "line":  25,
+                                                                         "diff":  "--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -25,3 +25,3 @@\n         def write(s):\n-            with open(output_path, \u0027a\u0027) as output_file:\n+            with open(output, \u0027a\u0027) as output_file:\n                 output_file.write(s)\n",
+                                                                         "removed":  [
+                                                                                         "with open(output_path, \u0027a\u0027) as output_file:"
+                                                                                     ],
+                                                                         "added":  [
+                                                                                       "with open(output, \u0027a\u0027) as output_file:"
+                                                                                   ],
+                                                                         "changed_lines":  2,
+                                                                         "edit_distance":  5
+                                                                     },
+                                                       "plausible":  true,
+                                                       "correct":  true,
+                                                       "tests_passed":  6,
+                                                       "tests_total":  6,
+                                                       "fl_score":  0.95,
+                                                       "error":  "",
+                                                       "generation_rank":  1,
+                                                       "ranked_rank":  1,
+                                                       "validation":  {
+                                                                          "execution_mode":  "real",
+                                                                          "isolation":  "git-worktree",
+                                                                          "candidate_worktree":  "/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/.apr_llm_candidates_1784672907737793051/candidate_0001",
+                                                                          "isolation_setup":  {
+                                                                                                  "command":  [
+                                                                                                                  "git",
+                                                                                                                  "-C",
+                                                                                                                  "/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/PySnooper",
+                                                                                                                  "worktree",
+                                                                                                                  "add",
+                                                                                                                  "--detach",
+                                                                                                                  "/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/.apr_llm_candidates_1784672907737793051/candidate_0001",
+                                                                                                                  "HEAD"
+                                                                                                              ],
+                                                                                                  "returncode":  0,
+                                                                                                  "stdout":  "HEAD is now at 6e3d797 Remove tests package, add docstsring\n",
+                                                                                                  "stderr":  "Preparing worktree (detached HEAD 6e3d797)\n",
+                                                                                                  "duration_seconds":  0.019290288000775035,
+                                                                                                  "timed_out":  false
+                                                                                              },
+                                                                          "runtime_inputs":  {
+                                                                                                 "source_readmes":  [
+                                                                                                                        "README.md"
+                                                                                                                    ],
+                                                                                                 "candidate_readme":  true,
+                                                                                                 "readme_backup":  true
+                                                                                             },
+                                                                          "compile":  {
+                                                                                          "command":  [
+                                                                                                          "/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/.apr_llm_candidates_1784672907737793051/candidate_0001/env/bin/python",
+                                                                                                          "-m",
+                                                                                                          "py_compile",
+                                                                                                          "/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/.apr_llm_candidates_1784672907737793051/candidate_0001/pysnooper/pysnooper.py"
+                                                                                                      ],
+                                                                                          "returncode":  0,
+                                                                                          "stdout":  "",
+                                                                                          "stderr":  "",
+                                                                                          "duration_seconds":  0.06871243399655214,
+                                                                                          "timed_out":  false
+                                                                                      },
+                                                                          "failing_tests":  {
+                                                                                                "project":  "PySnooper",
+                                                                                                "bug_id":  3,
+                                                                                                "total":  1,
+                                                                                                "passed":  1,
+                                                                                                "failed":  0,
+                                                                                                "failing_tests":  [
+
+                                                                                                                  ],
+                                                                                                "mode":  "real",
+                                                                                                "raw_output":  ".\n1 passed in 0.06s\n\n",
+                                                                                                "errors":  0,
+                                                                                                "returncode":  0,
+                                                                                                "stdout":  ".\n1 passed in 0.06s\n",
+                                                                                                "stderr":  "",
+                                                                                                "duration_seconds":  1.592313411001669,
+                                                                                                "timed_out":  false,
+                                                                                                "execution_error":  null,
+                                                                                                "command":  [
+                                                                                                                "\"/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/.apr_llm_candidates_1784672907737793051/candidate_0001/env/bin/python\" -m pytest -q -s tests/test_pysnooper.py::test_file_output"
+                                                                                                            ],
+                                                                                                "success":  true,
+                                                                                                "valid":  true
+                                                                                            },
+                                                                          "regression_tests":  {
+                                                                                                   "project":  "PySnooper",
+                                                                                                   "bug_id":  3,
+                                                                                                   "total":  5,
+                                                                                                   "passed":  5,
+                                                                                                   "failed":  0,
+                                                                                                   "failing_tests":  [
+
+                                                                                                                     ],
+                                                                                                   "mode":  "real",
+                                                                                                   "raw_output":  "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nrootdir: /tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/.apr_llm_candidates_1784672907737793051/candidate_0001\nplugins: anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 5 items\n\ntests/test_pysnooper.py .....                                            [100%]\n\n============================== 5 passed in 0.06s ===============================\n\n",
+                                                                                                   "errors":  0,
+                                                                                                   "returncode":  0,
+                                                                                                   "stdout":  "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nrootdir: /tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/.apr_llm_candidates_1784672907737793051/candidate_0001\nplugins: anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 5 items\n\ntests/test_pysnooper.py .....                                            [100%]\n\n============================== 5 passed in 0.06s ===============================\n",
+                                                                                                   "stderr":  "",
+                                                                                                   "duration_seconds":  1.5818645850013127,
+                                                                                                   "timed_out":  false,
+                                                                                                   "execution_error":  null,
+                                                                                                   "command":  [
+                                                                                                                   "\"/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/.apr_llm_candidates_1784672907737793051/candidate_0001/env/bin/python\" -m pytest -p apr_framework.testing.pytest_legacy_compat"
+                                                                                                               ],
+                                                                                                   "success":  true,
+                                                                                                   "valid":  true
+                                                                                               },
+                                                                          "isolation_cleanup":  {
+                                                                                                    "command":  [
+                                                                                                                    "git",
+                                                                                                                    "-C",
+                                                                                                                    "/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/PySnooper",
+                                                                                                                    "worktree",
+                                                                                                                    "remove",
+                                                                                                                    "--force",
+                                                                                                                    "/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/.apr_llm_candidates_1784672907737793051/candidate_0001"
+                                                                                                                ],
+                                                                                                    "returncode":  0,
+                                                                                                    "stdout":  "",
+                                                                                                    "stderr":  "",
+                                                                                                    "duration_seconds":  0.005670366997946985,
+                                                                                                    "timed_out":  false
+                                                                                                },
+                                                                          "diff_artifact":  "/app/results/assignment05-real/run_001/cases/PySnooper_3/run_001/candidate_diffs/candidate_0001.patch",
+                                                                          "iteration":  1,
+                                                                          "parsing_status":  "accepted"
+                                                                      },
+                                                       "rank_before_assessment":  1,
+                                                       "assessment":  {
+                                                                          "status":  "success",
+                                                                          "score":  0.95,
+                                                                          "rationale":  "The bug stems from referencing an undefined variable (output_path) when writing to a file; replacing it with the correct variable (output) aligns with the decoratorâ€™s logic (using a streamâ€™s write when given a writer, and opening a file when given a path). This fix generalizes beyond the specific test and properly handles file output without affecting the StringIO path.",
+                                                                          "query_number":  1,
+                                                                          "request_duration_seconds":  12.033997573002125,
+                                                                          "finish_reason":  null,
+                                                                          "request_options":  {
+                                                                                                  "endpoint":  "chat_completions",
+                                                                                                  "token_limit_parameter":  "none",
+                                                                                                  "temperature_included":  false,
+                                                                                                  "stream":  false
+                                                                                              },
+                                                                          "token_usage":  {
+                                                                                              "prompt":  939,
+                                                                                              "completion":  862,
+                                                                                              "total":  1801
+                                                                                          }
+                                                                      },
+                                                       "rank_after_assessment":  1
+                                                   }
+                                               ],
+                                   "developer_patch_source":  "git-diff:buggy-HEAD-to-fixed-commit",
+                                   "assessment":  {
+                                                      "execution_mode":  "real",
+                                                      "method":  "llm-semantic-quality",
+                                                      "model":  "its-sl-ai-gpt-5",
+                                                      "temperature":  0.0,
+                                                      "query_count":  1,
+                                                      "plausible_patches":  1,
+                                                      "records":  [
+                                                                      {
+                                                                          "candidate_id":  1,
+                                                                          "status":  "success",
+                                                                          "score":  0.95,
+                                                                          "rationale":  "The bug stems from referencing an undefined variable (output_path) when writing to a file; replacing it with the correct variable (output) aligns with the decoratorâ€™s logic (using a streamâ€™s write when given a writer, and opening a file when given a path). This fix generalizes beyond the specific test and properly handles file output without affecting the StringIO path.",
+                                                                          "query_number":  1,
+                                                                          "request_duration_seconds":  12.033997573002125,
+                                                                          "finish_reason":  null,
+                                                                          "request_options":  {
+                                                                                                  "endpoint":  "chat_completions",
+                                                                                                  "token_limit_parameter":  "none",
+                                                                                                  "temperature_included":  false,
+                                                                                                  "stream":  false
+                                                                                              },
+                                                                          "token_usage":  {
+                                                                                              "prompt":  939,
+                                                                                              "completion":  862,
+                                                                                              "total":  1801
+                                                                                          }
+                                                                      }
+                                                                  ],
+                                                      "correct_patch_rank_before":  1,
+                                                      "correct_patch_rank_after":  1,
+                                                      "total_time_seconds":  12.059089,
+                                                      "score_meaning":  "0=unsupported/incorrect, 1=strong semantic fix",
+                                                      "stores_chain_of_thought":  false
+                                                  },
+                                   "workspace":  "/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1",
+                                   "project_dir":  "/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/PySnooper",
+                                   "baseline_test":  {
+                                                         "project":  "PySnooper",
+                                                         "bug_id":  3,
+                                                         "total":  1,
+                                                         "passed":  0,
+                                                         "failed":  1,
+                                                         "failing_tests":  [
+                                                                               "tests/test_pysnooper.py::test_file_output"
+                                                                           ],
+                                                         "mode":  "real",
+                                                         "raw_output":  "F\n=================================== FAILURES ===================================\n_______________________________ test_file_output _______________________________\n\n    def test_file_output():\n    \n        with temp_file_tools.create_temp_folder(prefix=\u0027pysnooper\u0027) as folder:\n            path = folder / \u0027foo.log\u0027\n            @pysnooper.snoop(str(path))\n            def my_function(foo):\n                x = 7\n                y = 8\n                return y + x\n\u003e           result = my_function(\u0027baba\u0027)\n                     ^^^^^^^^^^^^^^^^^^^\n\ntests/test_pysnooper.py:183: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nenv/lib/python3.12/site-packages/decorator/__init__.py:247: in fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npysnooper/pysnooper.py:72: in decorate\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_pysnooper.py:178: in my_function\n    @pysnooper.snoop(str(path))\npysnooper/tracer.py:173: in trace\n    self.write(\u0027{indent}{newish_string}{name} = {value_repr}\u0027.format(\npysnooper/tracer.py:114: in write\n    self._write(s)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ns = \"Starting var:.. foo = \u0027baba\u0027\\n\"\n\n    def write(s):\n\u003e       with open(output_path, \u0027a\u0027) as output_file:\n                  ^^^^^^^^^^^\nE       NameError: name \u0027output_path\u0027 is not defined\n\npysnooper/pysnooper.py:26: NameError\n=========================== short test summary info ============================\nFAILED tests/test_pysnooper.py::test_file_output - NameError: name \u0027output_pa...\n1 failed in 0.13s\n\n",
+                                                         "errors":  0,
+                                                         "returncode":  1,
+                                                         "stdout":  "F\n=================================== FAILURES ===================================\n_______________________________ test_file_output _______________________________\n\n    def test_file_output():\n    \n        with temp_file_tools.create_temp_folder(prefix=\u0027pysnooper\u0027) as folder:\n            path = folder / \u0027foo.log\u0027\n            @pysnooper.snoop(str(path))\n            def my_function(foo):\n                x = 7\n                y = 8\n                return y + x\n\u003e           result = my_function(\u0027baba\u0027)\n                     ^^^^^^^^^^^^^^^^^^^\n\ntests/test_pysnooper.py:183: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nenv/lib/python3.12/site-packages/decorator/__init__.py:247: in fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npysnooper/pysnooper.py:72: in decorate\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_pysnooper.py:178: in my_function\n    @pysnooper.snoop(str(path))\npysnooper/tracer.py:173: in trace\n    self.write(\u0027{indent}{newish_string}{name} = {value_repr}\u0027.format(\npysnooper/tracer.py:114: in write\n    self._write(s)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ns = \"Starting var:.. foo = \u0027baba\u0027\\n\"\n\n    def write(s):\n\u003e       with open(output_path, \u0027a\u0027) as output_file:\n                  ^^^^^^^^^^^\nE       NameError: name \u0027output_path\u0027 is not defined\n\npysnooper/pysnooper.py:26: NameError\n=========================== short test summary info ============================\nFAILED tests/test_pysnooper.py::test_file_output - NameError: name \u0027output_pa...\n1 failed in 0.13s\n",
+                                                         "stderr":  "",
+                                                         "duration_seconds":  1.6879698949996964,
+                                                         "timed_out":  false,
+                                                         "execution_error":  null,
+                                                         "command":  [
+                                                                         "\"/tmp/apr-assignment05-real/PySnooper_3_llmfl_d84af90de5d1/PySnooper/env/bin/python\" -m pytest -q -s tests/test_pysnooper.py::test_file_output"
+                                                                     ],
+                                                         "success":  false,
+                                                         "valid":  true
+                                                     },
+                                   "actual_fault_rank":  1,
+                                   "localization_time_seconds":  48.758643,
+                                   "repair_time_seconds":  18.606682,
+                                   "assessment_time_seconds":  12.059089,
+                                   "pipeline_component_time_seconds":  79.424414
+                               }
+               }
+}

@@ -292,11 +292,11 @@ Its chat-completions gateway accepts the minimal non-streaming request but
 rejects `temperature`, `max_tokens`, and `max_completion_tokens`. Production
 therefore uses an explicit request policy: `chat_completions`, no provider-side
 token-limit field, and provider-default temperature. The framework still
-enforces query, candidate, iteration, timeout, prompt-context, and feedback
-budgets. Other compatible deployments can explicitly enable a token parameter
-or temperature through `GPT_RUB_TOKEN_PARAMETER` and
-`GPT_RUB_TEMPERATURE_SUPPORTED`; arbitrary HTTP 400 errors are never retried as
-compatibility guesses.
+enforces query, candidate, iteration, timeout, prompt-context, feedback, and
+retrieval budgets. Deployments that support the optional fields can select
+them through `GPT_RUB_TOKEN_PARAMETER` and
+`GPT_RUB_TEMPERATURE_SUPPORTED`; arbitrary HTTP 400 responses are never retried
+as compatibility guesses.
 
 ### Prompt and safe patch protocol
 
@@ -378,21 +378,128 @@ queries produced three syntactically valid candidates, two plausible patches,
 and one developer-diff-correct patch. Context-enriched PySnooper with automated
 FL produced the correct patch in 16.749463 seconds. Iterative thefuck with
 automated FL produced a plausible but developer-diff-incorrect patch in
-23.889983 seconds. Other cells honestly record malformed responses, one
-non-plausible candidate, or two-query exhaustion.
+23.889983 seconds. The remaining cells honestly record malformed responses,
+one non-plausible candidate, or two-query exhaustion.
 
-Context enrichment was the only variant to produce a correct patch (four
+Context enrichment was the only A4 variant to produce a correct patch (four
 queries, one plausible/correct); single-shot used four queries and produced no
 plausible patch. Iterative repair used seven queries and recovered one
-plausible but incorrect patch. Both plausible outcomes used automated FL;
+plausible but incorrect patch. Both plausible results came from automated FL;
 perfect-FL cells did not overcome response-format failures in this small run.
-Per-cell JSON, logs, diffs, safe conversation traces, context flags,
-localization provenance, and stop reasons are retained with the artifacts.
+The full per-cell timings, context flags, conversations, diffs, localization
+provenance, and stop reasons are retained with the artifacts.
 
 LLM output is nondeterministic and the two-bug sample is too small for general
 claims; query/context limits can also trade repair quality for cost. A
 plausible patch remains only test-adequate until developer-diff comparison
 establishes correctness.
+
+## Assignment 5: fully LLM-driven APR
+
+Assignment 5 makes all three core stages selectable LLM components while
+preserving the existing interfaces and genuine BugsInPy/test validation:
+
+```text
+LLM fault localization -> LLM repair + static retrieval -> LLM assessment
+```
+
+### LLM fault localization
+
+`--backend llm` is a real-only localization backend. It checks out and prepares
+the bug, requires a valid red baseline, and sends bounded real source regions,
+failing-test bodies, and actual error output to GPT@RUB. It accepts only strict
+JSON locations, validates every path and line against the checkout, removes
+test files and duplicates, and returns the same ranked `FaultLocation` format
+as Assignment 2. The developer patch is not available to the prompt or parser;
+the evaluation layer may compare the final ranking with ground truth only after
+localization finishes.
+
+```bash
+python -m apr_framework localize --backend llm \
+  --project PySnooper --bug 3 --model "$GPT_RUB_MODEL" \
+  --query-budget 1 --max-output-tokens 1000 \
+  --home workspace/BugsInPy --workdir /tmp/apr-a5-fl \
+  --output-dir results/a5-fl
+```
+
+The result metadata records the model, temperature, request duration, finish
+reason, token counts when supplied, evidence bounds, query count, workspace,
+and real execution provenance. Invalid, empty, unsafe, or out-of-range model
+rankings fail explicitly; catalog data is never substituted.
+
+### Semantic patch assessment
+
+`--assess` scores every plausible patch with its original source region, diff,
+and formerly failing tests. Responses must be strict JSON with a score in
+`[0,1]` and a short rationale. Plausible patches are stably re-ranked by score;
+the artifacts retain their before/after ranks and correct-patch rank. Invalid
+responses, API failures, and budget-exhausted patches receive score `0` and are
+marked non-favorable rather than silently promoted. Concise rationales are
+stored, but hidden chain-of-thought is neither requested nor recorded.
+
+### Safe context retrieval
+
+Before proposing a patch, the model may emit exactly one allow-listed command:
+
+```text
+RETRIEVE: get_function_definition("name")
+RETRIEVE: get_class_definition("name")
+RETRIEVE: find_usages("name")
+```
+
+The tools use Python AST/text inspection only and never import or execute the
+checked-out project. Identifiers, resolved paths, result counts, snippet sizes,
+syntax failures, duplicate definitions, and the total retrieval budget are all
+bounded. Unsupported tools and path/shell-like arguments are rejected. Each
+attempt persists `retrieval_trace.json` with tool, argument, status, files,
+lines, truncation, and elapsed time.
+
+### One-command full pipeline and evaluation
+
+```bash
+python -m apr_framework repair \
+  --project thefuck --bug 25 --fl-backend llm --technique llm \
+  --context failing-tests error-traceback --iterative \
+  --retrieval-budget 3 --assess --model "$GPT_RUB_MODEL" \
+  --home workspace/BugsInPy --workdir /tmp/apr-a5 \
+  --output-dir results/a5-single
+
+python -m apr_framework evaluate-full-llm \
+  --config config/assignment05_real_eval.json
+```
+
+The evaluator fixes the common experiment set to PySnooper#3 and thefuck#25.
+Each successful case writes the normal repair evidence plus
+`localization.json`, `retrieval_trace.json`, and `assessment.json`; the top-level
+result aggregates LLM-FL locations, retrieval steps, candidates, plausible and
+correct patches, and time. The credential-free component/pipeline verifier is:
+
+```bash
+python scripts/verify_full_llm_fake.py
+```
+
+The genuine full-pipeline evidence is in
+`results/assignment05-real/run_001/`. Both bugs completed real LLM-FL, repair,
+isolated validation, and semantic assessment (six model queries total).
+PySnooper's LLM-FL ranked the real fault first and its patch was plausible and
+developer-diff-correct; the assessor retained rank 1 with score 0.95. thefuck's
+LLM-FL did not rank changed line 13; its generated patch passed the suites but
+did not match the developer patch. The assessor nevertheless scored it 0.94,
+showing weak semantic discrimination and possible overfitting in this sample.
+Both repair responses directly emitted patches, so retrieval remained
+available but unused; the zero-step traces and
+`patch-produced-without-retrieval` stop reasons are recorded honestly.
+
+The measured repair-stage time was 43.928436 seconds across both A5 runs;
+localization, repair, and assessment components totaled 187.324113 seconds.
+`results/course-wide-comparison.md` compares genuine A3, all three A4 variants,
+and A5 outcomes and discusses FL quality, enrichment, iteration, assessment,
+retrieval, failures, and threats to validity.
+
+LLM judgments remain nondeterministic, score calibration is model-dependent,
+static retrieval cannot resolve dynamic dispatch, and test-passing patches can
+still be semantically wrong. Developer-diff correctness remains an evaluation
+oracle, never prompt input.
 
 ## Artifacts and execution modes
 
@@ -405,6 +512,9 @@ Real evaluation directories contain:
 - `localization.json`: live automated-FL result and provenance (Assignment 3).
 - `developer.patch`: the actual buggy-to-fixed Git diff.
 - `candidate_diffs/*.patch`: every generated unified diff.
+- `conversation_trace.json`: safe assistant/revision history for LLM repair.
+- `retrieval_trace.json`: validated A5 tool calls and bounded static results.
+- `assessment.json`: semantic scores, concise rationales, and reranking data.
 
 `workspace/` is ignored because checkouts and virtualenvs are reproducible and
 large. Run/result evidence is not ignored; `.gitignore` explicitly permits
@@ -430,7 +540,7 @@ for the real evaluations above.
   mutant strategy/plugin, normalization, and hybrid combination.
 - `repair/`: templates, ranking, developer-diff utilities, real pipeline,
   real-source generator, and isolated validator.
-- `evaluation/`: reusable run allocation/logging plus Assignment 1–3 runners.
+- `evaluation/`: reusable run allocation/logging plus Assignment 1–5 runners.
 - `tests/`: unit/failure tests and integration primitives for real files,
   diffs, isolation, provenance, timeout, and structured schemas.
 

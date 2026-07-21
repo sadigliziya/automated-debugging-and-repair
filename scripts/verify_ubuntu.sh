@@ -13,6 +13,7 @@ python -c "import apr_framework; print('import', apr_framework.__version__)"
 pytest -q
 python -m apr_framework --help >/tmp/apr-cli-help.txt
 python scripts/verify_llm_fake.py
+python scripts/verify_full_llm_fake.py
 
 python -m apr_framework bugsinpy \
   --home "$BUGSINPY_HOME" --timeout 300 \

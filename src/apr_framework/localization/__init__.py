@@ -21,6 +21,7 @@ from typing import Callable, Dict, List
 
 from .base import LocalizationBackend, LocalizationError
 from .fauxpy_adapter import FauxPyLocalizer
+from .llm_adapter import LLMFaultLocalizer
 from .models import (
     FaultLocalizationResult,
     LocalizationMode,
@@ -31,6 +32,7 @@ from .models import (
 #: Registry of backend name -> factory. Add future backends with one line.
 _BACKENDS: Dict[str, Callable[..., LocalizationBackend]] = {
     FauxPyLocalizer.name: FauxPyLocalizer,
+    LLMFaultLocalizer.name: LLMFaultLocalizer,
 }
 
 

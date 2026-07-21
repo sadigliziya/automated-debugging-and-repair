@@ -1,0 +1,35 @@
+{
+  "execution_mode": "real",
+  "method": "llm-semantic-quality",
+  "model": "its-sl-ai-gpt-5",
+  "temperature": 0.0,
+  "query_count": 1,
+  "plausible_patches": 1,
+  "records": [
+    {
+      "candidate_id": 1,
+      "status": "success",
+      "score": 0.94,
+      "rationale": "The patch correctly generalizes get_new_command to handle HDFS-style commands with -mkdir by inserting -p after -mkdir, while preserving the original behavior for plain mkdir. Match logic remains appropriate, and the changes avoid overfitting to just the test cases.",
+      "query_number": 1,
+      "request_duration_seconds": 20.579332296998473,
+      "finish_reason": null,
+      "request_options": {
+        "endpoint": "chat_completions",
+        "token_limit_parameter": "none",
+        "temperature_included": false,
+        "stream": false
+      },
+      "token_usage": {
+        "prompt": 820,
+        "completion": 1929,
+        "total": 2749
+      }
+    }
+  ],
+  "correct_patch_rank_before": null,
+  "correct_patch_rank_after": null,
+  "total_time_seconds": 20.608864,
+  "score_meaning": "0=unsupported/incorrect, 1=strong semantic fix",
+  "stores_chain_of_thought": false
+}

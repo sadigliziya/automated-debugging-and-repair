@@ -1,0 +1,35 @@
+{
+  "execution_mode": "real",
+  "method": "llm-semantic-quality",
+  "model": "its-sl-ai-gpt-5",
+  "temperature": 0.0,
+  "query_count": 1,
+  "plausible_patches": 1,
+  "records": [
+    {
+      "candidate_id": 1,
+      "status": "success",
+      "score": 0.95,
+      "rationale": "The bug stems from referencing an undefined variable (output_path) when writing to a file; replacing it with the correct variable (output) aligns with the decorator\u2019s logic (using a stream\u2019s write when given a writer, and opening a file when given a path). This fix generalizes beyond the specific test and properly handles file output without affecting the StringIO path.",
+      "query_number": 1,
+      "request_duration_seconds": 12.033997573002125,
+      "finish_reason": null,
+      "request_options": {
+        "endpoint": "chat_completions",
+        "token_limit_parameter": "none",
+        "temperature_included": false,
+        "stream": false
+      },
+      "token_usage": {
+        "prompt": 939,
+        "completion": 862,
+        "total": 1801
+      }
+    }
+  ],
+  "correct_patch_rank_before": 1,
+  "correct_patch_rank_after": 1,
+  "total_time_seconds": 12.059089,
+  "score_meaning": "0=unsupported/incorrect, 1=strong semantic fix",
+  "stores_chain_of_thought": false
+}

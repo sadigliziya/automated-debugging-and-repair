@@ -1,0 +1,11 @@
+2026-07-21T22:27:37.231009+00:00 | INFO    | Real aggregate reconstructed from preserved per-case execution logs after logger-name collision was detected.
+===== PySnooper#3  auto status=success queries=1 candidates=1 plausible=1 correct=1 stop=plausible-patch-found =====
+2026-07-21T22:27:37+0000 | INFO    | Real repair run run_001 for PySnooper#3
+2026-07-21T22:27:37+0000 | INFO    | FL mode=auto metric=ochiai technique=llm budget=3
+2026-07-21T22:28:58+0000 | INFO    | Repair result: 1 LLM queries, 1 candidates, 1 plausible, 1 correct; plausible-patch-found
+2026-07-21T22:28:58+0000 | INFO    | Artifacts: /app/results/assignment05-real/run_001/cases/PySnooper_3/run_001
+===== thefuck#25  auto status=success queries=1 candidates=1 plausible=1 correct=0 stop=plausible-patch-found =====
+2026-07-21T22:28:58+0000 | INFO    | Real repair run run_001 for thefuck#25
+2026-07-21T22:28:58+0000 | INFO    | FL mode=auto metric=ochiai technique=llm budget=3
+2026-07-21T22:30:48+0000 | INFO    | Repair result: 1 LLM queries, 1 candidates, 1 plausible, 0 correct; plausible-patch-found
+2026-07-21T22:30:48+0000 | INFO    | Artifacts: /app/results/assignment05-real/run_001/cases/thefuck_25/run_001

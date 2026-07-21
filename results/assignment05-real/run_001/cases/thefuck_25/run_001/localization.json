@@ -1,0 +1,89 @@
+{
+  "project": "thefuck",
+  "bug_id": 25,
+  "backend": "llm",
+  "mode": "llm",
+  "metric": "llm-ranked",
+  "execution_mode": "real",
+  "status": "success",
+  "execution_time_seconds": 61.969081,
+  "num_locations": 1,
+  "ranked_locations": [
+    {
+      "file": "thefuck/rules/mkdir_p.py",
+      "line": 10,
+      "score": 0.6,
+      "function": null,
+      "technique": "llm-fl",
+      "metadata": {
+        "rank": 2,
+        "reason": "string/regex replacement targets 'mkdir ' token specifically and fails to handle '-mkdir' used by hdfs, causing missing -p insertion"
+      }
+    }
+  ],
+  "mutation_stats": null,
+  "metadata": {
+    "workspace": "/tmp/apr-assignment05-real/thefuck_25_llmfl_f2468d5f1911",
+    "project_dir": "/tmp/apr-assignment05-real/thefuck_25_llmfl_f2468d5f1911/thefuck",
+    "provenance": {
+      "kind": "real-gpt-rub-fault-localization",
+      "used_developer_ground_truth": false,
+      "source_files": [
+        ".apr_compat/imp.py"
+      ],
+      "failing_tests": [
+        "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs",
+        "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs"
+      ]
+    },
+    "model": "gpt-5-2025-08-07",
+    "temperature": 0.0,
+    "query_count": 1,
+    "request_duration_seconds": 20.817821521999576,
+    "finish_reason": null,
+    "request_options": {
+      "endpoint": "chat_completions",
+      "token_limit_parameter": "none",
+      "temperature_included": false,
+      "stream": false
+    },
+    "token_usage": {
+      "prompt": 1358,
+      "completion": 1656,
+      "total": 3014
+    },
+    "prompt_configuration": {
+      "context_limit": 8000,
+      "max_output_tokens": 1200,
+      "source_files": 1,
+      "failing_test_source_included": true,
+      "error_output_included": true
+    },
+    "baseline_test": {
+      "project": "thefuck",
+      "bug_id": 25,
+      "total": 3,
+      "passed": 1,
+      "failed": 2,
+      "failing_tests": [
+        "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs",
+        "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs"
+      ],
+      "mode": "real",
+      "raw_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment05-real/thefuck_25_llmfl_f2468d5f1911/thefuck\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py .FF                                          [100%]\n\n=================================== FAILURES ===================================\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\nE       AssertionError: assert 'hdfs dfs -mkdir foo/bar/baz' == 'hdfs dfs -mk...p foo/bar/baz'\nE         \nE         - hdfs dfs -mkdir -p foo/bar/baz\nE         ?                ---\nE         + hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\nE       AssertionError: assert './bin/hdfs d...r foo/bar/baz' == './bin/hdfs d...p foo/bar/baz'\nE         \nE         - ./bin/hdfs dfs -mkdir -p foo/bar/baz\nE         ?                      ---\nE         + ./bin/hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n========================= 2 failed, 1 passed in 0.14s ==========================\n\n",
+      "errors": 0,
+      "returncode": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0\nbenchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /tmp/apr-assignment05-real/thefuck_25_llmfl_f2468d5f1911/thefuck\nplugins: docker-pexpect-0.9, mock-3.1.0, benchmark-3.2.3, anyio-4.14.2, fauxpy-0.7.0, timeout-2.1.0\ncollected 3 items\n\ntests/rules/test_mkdir_p.py .FF                                          [100%]\n\n=================================== FAILURES ===================================\n________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________\n\ncommand = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = 'hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\nE       AssertionError: assert 'hdfs dfs -mkdir foo/bar/baz' == 'hdfs dfs -mk...p foo/bar/baz'\nE         \nE         - hdfs dfs -mkdir -p foo/bar/baz\nE         ?                ---\nE         + hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______\n\ncommand = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')\nnew_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'\n\n    @pytest.mark.parametrize('command, new_command', [\n        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),\n        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),\n        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])\n    def test_get_new_command(command, new_command):\n>       assert get_new_command(command, None) == new_command\nE       AssertionError: assert './bin/hdfs d...r foo/bar/baz' == './bin/hdfs d...p foo/bar/baz'\nE         \nE         - ./bin/hdfs dfs -mkdir -p foo/bar/baz\nE         ?                      ---\nE         + ./bin/hdfs dfs -mkdir foo/bar/baz\n\ntests/rules/test_mkdir_p.py:30: AssertionError\n=========================== short test summary info ============================\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]\nFAILED tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]\n========================= 2 failed, 1 passed in 0.14s ==========================\n",
+      "stderr": "",
+      "duration_seconds": 1.7534900460013887,
+      "timed_out": false,
+      "execution_error": null,
+      "command": [
+        "\"/tmp/apr-assignment05-real/thefuck_25_llmfl_f2468d5f1911/thefuck/env/bin/python\" -m pytest tests/rules/test_mkdir_p.py::test_get_new_command"
+      ],
+      "success": false,
+      "valid": true
+    }
+  },
+  "message": ""
+}

@@ -1,0 +1,28 @@
+{
+  "bugs": [
+    {"project": "PySnooper", "bug_id": 3},
+    {"project": "thefuck", "bug_id": 25}
+  ],
+  "model": "",
+  "temperature": 0.0,
+  "context": ["failing-tests", "error-traceback"],
+  "iterative": true,
+  "retrieval_budget": 3,
+  "retrieval_max_results": 5,
+  "retrieval_result_limit": 6000,
+  "request_timeout_seconds": 90,
+  "retries": 1,
+  "query_budget": 6,
+  "candidate_budget": 3,
+  "max_iterations": 3,
+  "max_output_tokens": 1200,
+  "assessment_query_budget": 10,
+  "assessment_timeout_seconds": 60,
+  "assessment_max_output_tokens": 400,
+  "metric": "ochiai",
+  "seed": 42,
+  "output_dir": "results/assignment05-real",
+  "workdir": "/tmp/apr-assignment05-real",
+  "bugsinpy_home": "/tmp/BugsInPy",
+  "timeout_seconds": 600
+}
