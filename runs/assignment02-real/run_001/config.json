@@ -1,0 +1,91 @@
+{
+  "run_id": "run_001",
+  "framework_version": "0.1.0",
+  "created_at": "2026-07-21T16:45:03.690310+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "config": {
+    "backend": "fauxpy",
+    "simulated": false,
+    "seed": 42,
+    "budget": 3,
+    "alpha": 0.6,
+    "top_n": null,
+    "workdir": "/tmp/apr-assignment02-real",
+    "bugsinpy_home": "/app/workspace/BugsInPy",
+    "timeout_seconds": 600.0,
+    "output_dir": "runs/assignment02-real",
+    "bugs": [
+      {
+        "project": "cookiecutter",
+        "bug_id": 3
+      },
+      {
+        "project": "PySnooper",
+        "bug_id": 3
+      },
+      {
+        "project": "thefuck",
+        "bug_id": 25
+      }
+    ],
+    "techniques": [
+      {
+        "name": "SBFL Ochiai (FauxPy baseline)",
+        "mode": "sbfl",
+        "metric": "ochiai",
+        "mbfl_technique": "metallaxis",
+        "mutation_strategy": "random",
+        "budget": null,
+        "alpha": null
+      },
+      {
+        "name": "SBFL Kulczynski2 (extension)",
+        "mode": "sbfl",
+        "metric": "kulczynski2",
+        "mbfl_technique": "metallaxis",
+        "mutation_strategy": "random",
+        "budget": null,
+        "alpha": null
+      },
+      {
+        "name": "SBFL custom (extension)",
+        "mode": "sbfl",
+        "metric": "custom",
+        "mbfl_technique": "metallaxis",
+        "mutation_strategy": "random",
+        "budget": null,
+        "alpha": null
+      },
+      {
+        "name": "MBFL Metallaxis (baseline, all mutants)",
+        "mode": "mbfl",
+        "metric": "ochiai",
+        "mbfl_technique": "metallaxis",
+        "mutation_strategy": "all",
+        "budget": null,
+        "alpha": null
+      },
+      {
+        "name": "MBFL Metallaxis (random budget=3)",
+        "mode": "mbfl",
+        "metric": "ochiai",
+        "mbfl_technique": "metallaxis",
+        "mutation_strategy": "random",
+        "budget": 3,
+        "alpha": null
+      },
+      {
+        "name": "Hybrid Kulczynski2 + Metallaxis (alpha=0.6, budget=3)",
+        "mode": "hybrid",
+        "metric": "kulczynski2",
+        "mbfl_technique": "metallaxis",
+        "mutation_strategy": "random",
+        "budget": 3,
+        "alpha": 0.6
+      }
+    ]
+  }
+}

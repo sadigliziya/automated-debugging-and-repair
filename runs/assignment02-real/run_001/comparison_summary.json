@@ -1,0 +1,114 @@
+{
+  "backend": "fauxpy",
+  "execution_mode": "real",
+  "seed": 42,
+  "bugs": [
+    "cookiecutter#3",
+    "PySnooper#3",
+    "thefuck#25"
+  ],
+  "techniques": [
+    {
+      "name": "SBFL Ochiai (FauxPy baseline)",
+      "mode": "sbfl",
+      "ranks": [
+        13,
+        null,
+        1
+      ],
+      "mean_rank": 7.0,
+      "best_rank": 1,
+      "localized": 2,
+      "accuracy": {
+        "top_1": 0.333,
+        "top_5": 0.333,
+        "top_10": 0.333
+      }
+    },
+    {
+      "name": "SBFL Kulczynski2 (extension)",
+      "mode": "sbfl",
+      "ranks": [
+        13,
+        null,
+        1
+      ],
+      "mean_rank": 7.0,
+      "best_rank": 1,
+      "localized": 2,
+      "accuracy": {
+        "top_1": 0.333,
+        "top_5": 0.333,
+        "top_10": 0.333
+      }
+    },
+    {
+      "name": "SBFL custom (extension)",
+      "mode": "sbfl",
+      "ranks": [
+        13,
+        null,
+        1
+      ],
+      "mean_rank": 7.0,
+      "best_rank": 1,
+      "localized": 2,
+      "accuracy": {
+        "top_1": 0.333,
+        "top_5": 0.333,
+        "top_10": 0.333
+      }
+    },
+    {
+      "name": "MBFL Metallaxis (baseline, all mutants)",
+      "mode": "mbfl",
+      "ranks": [
+        null,
+        null,
+        null
+      ],
+      "mean_rank": null,
+      "best_rank": null,
+      "localized": 0,
+      "accuracy": {
+        "top_1": 0.0,
+        "top_5": 0.0,
+        "top_10": 0.0
+      }
+    },
+    {
+      "name": "MBFL Metallaxis (random budget=3)",
+      "mode": "mbfl",
+      "ranks": [
+        null,
+        null,
+        null
+      ],
+      "mean_rank": null,
+      "best_rank": null,
+      "localized": 0,
+      "accuracy": {
+        "top_1": 0.0,
+        "top_5": 0.0,
+        "top_10": 0.0
+      }
+    },
+    {
+      "name": "Hybrid Kulczynski2 + Metallaxis (alpha=0.6, budget=3)",
+      "mode": "hybrid",
+      "ranks": [
+        13,
+        null,
+        2
+      ],
+      "mean_rank": 7.5,
+      "best_rank": 2,
+      "localized": 2,
+      "accuracy": {
+        "top_1": 0.0,
+        "top_5": 0.333,
+        "top_10": 0.333
+      }
+    }
+  ]
+}

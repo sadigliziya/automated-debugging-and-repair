@@ -1,0 +1,59 @@
+{
+  "_comment": "Assignment 2 fault-localization comparison config. 'simulated' uses the deterministic offline spectrum so it runs without FauxPy/BugsInPy; set it to false (or pass --real) once both are installed. 'bugs' and 'techniques' are fully configurable.",
+  "backend": "fauxpy",
+  "simulated": true,
+  "seed": 42,
+  "budget": 100,
+  "alpha": 0.6,
+  "output_dir": "runs/assignment02",
+  "bugs": [
+    {
+      "project": "cookiecutter",
+      "bug_id": 3
+    },
+    {
+      "project": "PySnooper",
+      "bug_id": 3
+    },
+    {
+      "project": "thefuck",
+      "bug_id": 25
+    }
+  ],
+  "techniques": [
+    {
+      "name": "SBFL Ochiai (FauxPy baseline)",
+      "mode": "sbfl",
+      "metric": "ochiai"
+    },
+    {
+      "name": "SBFL Kulczynski2 (extension)",
+      "mode": "sbfl",
+      "metric": "kulczynski2"
+    },
+    {
+      "name": "SBFL custom (extension)",
+      "mode": "sbfl",
+      "metric": "custom"
+    },
+    {
+      "name": "MBFL Metallaxis (baseline, all mutants)",
+      "mode": "mbfl",
+      "mbfl_technique": "metallaxis",
+      "mutation_strategy": "all"
+    },
+    {
+      "name": "MBFL Metallaxis (random budget=100)",
+      "mode": "mbfl",
+      "mbfl_technique": "metallaxis",
+      "mutation_strategy": "random"
+    },
+    {
+      "name": "Hybrid Kulczynski2 + Metallaxis (alpha=0.6)",
+      "mode": "hybrid",
+      "metric": "kulczynski2",
+      "mbfl_technique": "metallaxis",
+      "mutation_strategy": "random"
+    }
+  ]
+}

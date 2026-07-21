@@ -17,6 +17,7 @@ from __future__ import annotations
 import os
 import re
 import shlex
+import site
 import shutil
 import subprocess
 import sys
@@ -335,6 +336,20 @@ class BugsInPyShell:
                 encoding="utf-8",
             )
 
+        project_site_dirs = sorted(
+            (virtualenv / "lib").glob("python*/site-packages")
+        )
+        if project_site_dirs:
+            # FauxPy executes mutants in child interpreters from the prepared
+            # project environment. Expose the framework runtime without
+            # shadowing Python 3.12 standard-library modules via PYTHONPATH.
+            runtime_paths = list(site.getsitepackages())
+            framework_source = Path(__file__).resolve().parents[3]
+            if (framework_source / "apr_framework").is_dir():
+                runtime_paths.insert(0, str(framework_source))
+            (project_site_dirs[0] / "apr_framework_runtime.pth").write_text(
+                "\n".join(runtime_paths) + "\n", encoding="utf-8"
+            )
         (project_dir / "bugsinpy_compile_flag").write_text("1\n", encoding="utf-8")
         return ShellOutcome(
             0, "\n".join(stdout), "\n".join(stderr), rendered, duration

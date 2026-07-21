@@ -15,6 +15,10 @@ Currently implemented:
   component used to exercise the evaluation pipeline end-to-end.
 * :class:`~apr_framework.evaluation.runner.DefaultEvaluationRunner` -- an
   evaluation runner that produces structured, reproducible run artifacts.
+* :mod:`apr_framework.localization` (Assignment 02) -- automated fault
+  localization wrapping FauxPy behind the framework's own backend interface,
+  with SBFL metric extensions, an MBFL mutant-selection strategy, and a hybrid
+  SBFL+MBFL technique.
 """
 
 from __future__ import annotations

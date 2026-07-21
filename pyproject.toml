@@ -22,8 +22,12 @@ classifiers = [
 # graders on a fresh machine. Optional extras below add developer tooling.
 dependencies = []
 
+# Optional extras. The core framework and its *simulated* fault-localization
+# mode remain dependency-free (so everything installs and runs on a clean
+# machine for the checkoff). Install the `fauxpy` extra to enable *real* mode.
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
+fauxpy = ["fauxpy>=0.1"]
 
 [project.urls]
 Homepage = "https://github.com/soarsmu/bugsinpy"

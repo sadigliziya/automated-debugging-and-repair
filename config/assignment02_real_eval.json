@@ -1,0 +1,56 @@
+{
+  "_comment": "Real Ubuntu 24.04 evaluation. Run from the documented /app container workdir with the official BugsInPy clone at /app/workspace/BugsInPy.",
+  "backend": "fauxpy",
+  "simulated": false,
+  "seed": 42,
+  "budget": 3,
+  "alpha": 0.6,
+  "workdir": "/tmp/apr-assignment02-real",
+  "bugsinpy_home": "/app/workspace/BugsInPy",
+  "timeout_seconds": 600,
+  "output_dir": "runs/assignment02-real",
+  "bugs": [
+    {"project": "cookiecutter", "bug_id": 3},
+    {"project": "PySnooper", "bug_id": 3},
+    {"project": "thefuck", "bug_id": 25}
+  ],
+  "techniques": [
+    {
+      "name": "SBFL Ochiai (FauxPy baseline)",
+      "mode": "sbfl",
+      "metric": "ochiai"
+    },
+    {
+      "name": "SBFL Kulczynski2 (extension)",
+      "mode": "sbfl",
+      "metric": "kulczynski2"
+    },
+    {
+      "name": "SBFL custom (extension)",
+      "mode": "sbfl",
+      "metric": "custom"
+    },
+    {
+      "name": "MBFL Metallaxis (baseline, all mutants)",
+      "mode": "mbfl",
+      "mbfl_technique": "metallaxis",
+      "mutation_strategy": "all"
+    },
+    {
+      "name": "MBFL Metallaxis (random budget=3)",
+      "mode": "mbfl",
+      "mbfl_technique": "metallaxis",
+      "mutation_strategy": "random",
+      "budget": 3
+    },
+    {
+      "name": "Hybrid Kulczynski2 + Metallaxis (alpha=0.6, budget=3)",
+      "mode": "hybrid",
+      "metric": "kulczynski2",
+      "mbfl_technique": "metallaxis",
+      "mutation_strategy": "random",
+      "budget": 3,
+      "alpha": 0.6
+    }
+  ]
+}

@@ -12,8 +12,19 @@ mirrors the assignment's examples::
     python -m apr_framework bugsinpy test pandas 12
     python -m apr_framework evaluate --config config/evaluation.json
 
-All BugsInPy access goes through :class:`BugsInPyBenchmark`, so no raw
-``bugsinpy-*`` commands are ever exposed to the user.
+Assignment 2 adds automated fault localization (FauxPy backend)::
+
+    python -m apr_framework localize --backend fauxpy --project pandas --bug 12
+    python -m apr_framework localize --project cookiecutter --bug 3 --metric kulczynski2
+    python -m apr_framework localize --project cookiecutter --bug 3 --mbfl \
+        --mbfl-technique metallaxis --mutation-strategy random --budget 100
+    python -m apr_framework localize --project cookiecutter --bug 3 --hybrid \
+        --metric kulczynski2 --alpha 0.6
+    python -m apr_framework evaluate-localization --config config/assignment02_eval.json
+
+All BugsInPy access goes through :class:`BugsInPyBenchmark`, and all FauxPy
+access through the localization adapter, so no raw ``bugsinpy-*`` or FauxPy
+commands are ever exposed to the user.
 """
 
 from __future__ import annotations
@@ -31,6 +42,7 @@ from .evaluation.runner import DefaultEvaluationRunner
 
 _DEFAULT_CONFIG = Path("config/evaluation.json")
 _DEFAULT_WORKDIR = Path("workspace")
+_DEFAULT_LOCALIZE_CONFIG = Path("config/assignment02_eval.json")
 
 
 # --------------------------------------------------------------------------
@@ -107,7 +119,77 @@ def build_parser() -> argparse.ArgumentParser:
         help="Override the runs directory from the config.",
     )
 
+    # `localize` command (Assignment 2) ---------------------------------------
+    _add_localize_parser(sub)
+
+    # `evaluate-localization` command (Assignment 2) --------------------------
+    p_evloc = sub.add_parser(
+        "evaluate-localization",
+        help="Compare FL techniques over several bugs and write Task 5 artifacts.",
+    )
+    p_evloc.add_argument(
+        "--config", type=Path, default=_DEFAULT_LOCALIZE_CONFIG,
+        help=f"FL evaluation config (default: {_DEFAULT_LOCALIZE_CONFIG}).",
+    )
+    p_evloc.add_argument(
+        "--output-dir", type=Path, default=None,
+        help="Override the output directory from the config.",
+    )
+    p_evloc.add_argument(
+        "--real", action="store_true",
+        help="Force real FauxPy mode (overrides 'simulated' in the config).",
+    )
+
     return parser
+
+
+def _add_localize_parser(sub) -> None:
+    """Register the `localize` subcommand and all its options."""
+    p = sub.add_parser(
+        "localize",
+        help="Run automated fault localization for a single bug (FauxPy).",
+    )
+    p.add_argument("--backend", default="fauxpy",
+                   help="Localization backend (default: fauxpy).")
+    p.add_argument("--project", required=True, help="BugsInPy project name.")
+    p.add_argument("--bug", type=int, required=True, help="Bug id.")
+    p.add_argument(
+        "--mode", choices=["sbfl", "mbfl", "ps", "st", "hybrid"], default="sbfl",
+        help="Technique family (default: sbfl). --mbfl/--hybrid are shortcuts.",
+    )
+    p.add_argument("--metric", default="ochiai",
+                   help="SBFL metric: tarantula|ochiai|dstar|jaccard|"
+                        "kulczynski2|custom (default: ochiai).")
+    p.add_argument("--mbfl", action="store_true",
+                   help="Shortcut for --mode mbfl.")
+    p.add_argument("--mbfl-technique", default="metallaxis",
+                   choices=["metallaxis", "muse"],
+                   help="MBFL technique (default: metallaxis).")
+    p.add_argument("--mutation-strategy", default="random",
+                   help="Mutant-selection strategy: random|all (default: random).")
+    p.add_argument("--budget", type=int, default=100,
+                   help="Max mutants to evaluate (default: 100).")
+    p.add_argument("--hybrid", action="store_true",
+                   help="Shortcut for --mode hybrid.")
+    p.add_argument("--alpha", type=float, default=0.6,
+                   help="Hybrid weight on SBFL (MBFL gets 1-alpha; default 0.6).")
+    p.add_argument("--seed", type=int, default=42,
+                   help="RNG seed for reproducible selection/simulation.")
+    p.add_argument("--top-n", type=int, default=None,
+                   help="Truncate the ranked output to N locations.")
+    p.add_argument("--simulated", action="store_true",
+                   help="Use the deterministic offline spectrum (no FauxPy).")
+    p.add_argument("--home", type=Path, default=None,
+                   help="Path to the BugsInPy framework checkout.")
+    p.add_argument("--workdir", type=Path, default=Path("workspace/localization"),
+                   help="Parent directory for unique real bug checkouts.")
+    p.add_argument("--timeout", type=float, default=600.0,
+                   help="Timeout in seconds for preparation and FauxPy.")
+    p.add_argument("--output-dir", type=Path, default=Path("runs/localization"),
+                   help="Where to write the run directory "
+                        "(default: runs/localization).")
+    p.add_argument("--show", type=int, default=10,
+                   help="How many top locations to print (default: 10).")
 
 
 # --------------------------------------------------------------------------
@@ -247,6 +329,106 @@ def _cmd_evaluate(config_path: Path, runs_dir: Optional[Path]) -> int:
 
 
 # --------------------------------------------------------------------------
+# Fault localization handlers (Assignment 2)
+# --------------------------------------------------------------------------
+
+def _cmd_localize(args: argparse.Namespace) -> int:
+    """Build a LocalizationRequest from CLI args and run it."""
+    from .localization.base import LocalizationError
+    from .localization.models import LocalizationMode, LocalizationRequest
+    from .evaluation.fault_localization_runner import LocalizationRunner
+
+    # --hybrid / --mbfl are convenience shortcuts over --mode.
+    mode = args.mode
+    if args.hybrid:
+        mode = "hybrid"
+    elif args.mbfl:
+        mode = "mbfl"
+
+    request = LocalizationRequest(
+        project=args.project, bug_id=args.bug, backend=args.backend,
+        mode=LocalizationMode(mode), metric=args.metric,
+        mbfl_technique=args.mbfl_technique,
+        mutation_strategy=args.mutation_strategy, budget=args.budget,
+        alpha=args.alpha, seed=args.seed, top_n=args.top_n,
+        simulated=args.simulated,
+        workdir=str(args.workdir.resolve()),
+        bugsinpy_home=str(args.home.resolve()) if args.home else None,
+        timeout_seconds=args.timeout,
+    )
+    try:
+        runner = LocalizationRunner(output_dir=args.output_dir)
+        result = runner.run(request)
+    except LocalizationError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    except KeyError as exc:  # unknown metric surfaced from the registry
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    _print_localization_result(result, args.show)
+    return 0 if result.status.value != "error" else 1
+
+
+def _print_localization_result(result, show: int) -> None:
+    """Pretty-print a localization result to the console."""
+    print(f"Project:   {result.project}")
+    print(f"Bug ID:    {result.bug_id}")
+    print(f"Backend:   {result.backend}")
+    print(f"Mode:      {result.mode.value}"
+          + (f" (metric={result.metric})" if result.metric else ""))
+    print(f"Execution: {result.execution_mode.value}")
+    print(f"Status:    {result.status.value}")
+    print(f"Time:      {result.execution_time_seconds:.4f}s")
+    rank = result.metadata.get("faulty_line_rank")
+    if "faulty_line_rank" in result.metadata:
+        print(f"Faulty-line rank: {rank if rank is not None else 'not localized'}")
+    if result.mutation_stats:
+        ms = result.mutation_stats
+        print(f"Mutants:   generated={ms.generated_mutants} "
+              f"selected={ms.selected_mutants} evaluated={ms.evaluated_mutants} "
+              f"(strategy={ms.strategy}, budget={ms.budget})")
+        print(f"Mutant time: generation={ms.generation_time_seconds:.4f}s "
+              f"validation={ms.validation_time_seconds:.4f}s")
+    print(f"Top {min(show, len(result.ranked_locations))} suspicious locations:")
+    for i, loc in enumerate(result.ranked_locations[:show], start=1):
+        fn = f" ({loc.function})" if loc.function else ""
+        print(f"  {i:2}. {loc.score:.4f}  {loc.file}:{loc.line}{fn}")
+
+
+def _cmd_evaluate_localization(
+    config_path: Path, output_dir: Optional[Path], real: bool
+) -> int:
+    """Run the bugs x techniques comparison and print a short summary."""
+    from .evaluation.fault_localization_runner import (
+        LocalizationEvalConfig,
+        LocalizationEvaluationRunner,
+    )
+
+    try:
+        config = LocalizationEvalConfig.load(config_path)
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if output_dir is not None:
+        config.output_dir = output_dir
+    if real:
+        config.simulated = False
+
+    summary = LocalizationEvaluationRunner().run(config)
+    print()
+    print(f"FL evaluation complete ({summary['execution_mode']} mode)")
+    print(f"Bugs:       {', '.join(summary['bugs'])}")
+    print(f"Artifacts:  {summary['run_dir']}")
+    print("Top-1 accuracy by technique:")
+    for tech in summary["techniques"]:
+        print(f"  - {tech['name']:40} "
+              f"top1={tech['accuracy']['top_1']} "
+              f"best_rank={tech['best_rank']}")
+    return 0
+
+
+# --------------------------------------------------------------------------
 # Dispatch
 # --------------------------------------------------------------------------
 
@@ -281,6 +463,14 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.command == "evaluate":
         return _cmd_evaluate(args.config, args.runs_dir)
+
+    if args.command == "localize":
+        return _cmd_localize(args)
+
+    if args.command == "evaluate-localization":
+        return _cmd_evaluate_localization(
+            args.config, args.output_dir, args.real
+        )
 
     # No command given: show help.
     parser.print_help()

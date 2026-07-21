@@ -70,6 +70,8 @@
           "line": 91
         }
       ],
+      "fl_failing_tests": 6,
+      "fl_passing_tests": 22,
       "description": "read_user_choice renders the full choice list twice because click.prompt is called without show_choices=False.",
       "correct_patch": "diff --git a/cookiecutter/prompt.py b/cookiecutter/prompt.py\nindex 45a065b..da4ada2 100644\n--- a/cookiecutter/prompt.py\n+++ b/cookiecutter/prompt.py\n@@ -88,7 +88,7 @@ def read_user_choice(var_name, options):\n     ))\n \n     user_choice = click.prompt(\n-        prompt, type=click.Choice(choices), default=default\n+        prompt, type=click.Choice(choices), default=default, show_choices=False\n     )\n     return choice_map[user_choice]\n \n"
     },
@@ -89,6 +91,8 @@
           "line": 26
         }
       ],
+      "fl_failing_tests": 4,
+      "fl_passing_tests": 18,
       "description": "get_write_function references an undefined name output_path instead of the output parameter, raising NameError when writing to a file path.",
       "correct_patch": "diff --git a/pysnooper/pysnooper.py b/pysnooper/pysnooper.py\nindex 8d0c6a7..19139d3 100644\n--- a/pysnooper/pysnooper.py\n+++ b/pysnooper/pysnooper.py\n@@ -23,7 +23,7 @@ def get_write_function(output):\n             stderr.write(s)\n     elif isinstance(output, (pycompat.PathLike, str)):\n         def write(s):\n-            with open(output_path, 'a') as output_file:\n+            with open(output, 'a') as output_file:\n                 output_file.write(s)\n     else:\n         assert isinstance(output, utils.WritableStream)\n"
     },
@@ -108,6 +112,8 @@
           "line": 13
         }
       ],
+      "fl_failing_tests": 3,
+      "fl_passing_tests": 12,
       "description": "The mkdir_p rule anchors its regex with ^, so it fails to rewrite the command when mkdir is prefixed (e.g. by sudo).",
       "correct_patch": "diff --git a/thefuck/rules/mkdir_p.py b/thefuck/rules/mkdir_p.py\nindex 03b40ce..a62b447 100644\n--- a/thefuck/rules/mkdir_p.py\n+++ b/thefuck/rules/mkdir_p.py\n@@ -10,4 +10,4 @@ def match(command, settings):\n \n @sudo_support\n def get_new_command(command, settings):\n-    return re.sub('^mkdir (.*)', 'mkdir -p \\\\1', command.script)\n+    return re.sub('\\\\bmkdir (.*)', 'mkdir -p \\\\1', command.script)\n"
     }

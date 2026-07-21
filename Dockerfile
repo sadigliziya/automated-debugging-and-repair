@@ -34,9 +34,9 @@ COPY . /app
 RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
-# Editable install with the Assignment 1 test dependencies.
+# Editable install with FauxPy and the test dependencies.
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -e ".[dev]"
+    pip install --no-cache-dir -e ".[dev,fauxpy]"
 
 # Real project suites include permission-sensitive tests.  Running as an
 # ordinary user matches a normal developer/grader environment and prevents a
