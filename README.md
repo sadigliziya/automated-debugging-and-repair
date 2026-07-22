@@ -563,3 +563,20 @@ individual boundaries without replacing the real pipeline.
 
 The committed evidence records both the exact configuration and execution mode;
 simulated demonstrations are never presented as real benchmark results.
+
+## Acknowledgements
+
+### AI-assisted development
+
+OpenAI Codex 5.6 Sol and Claude Code Opus 4.8 was used selectively as an AI coding assistant across Assignments
+1–5 for implementation support, code review, test generation, debugging,
+documentation and verification.
+
+### Third-party software
+
+This project uses the following external tools and libraries:
+
+- [BugsInPy](https://github.com/soarsmu/bugsinpy) for benchmark projects and
+  developer patches.
+- [FauxPy](https://github.com/atom-sw/fauxpy) as the fault-localization backend.
+- OpenAI-compatible GPT@RUB API (Access via RUB VPN).
