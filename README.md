@@ -1,6 +1,6 @@
-# Patchsmith
+# Automated Debugging and Repair Tool
 
-**A framework that finds and fixes bugs in real Python projects automatically.** It locates the faulty
+**A tool that finds and fixes bugs in real Python projects automatically.** It locates the faulty
 code, generates a patch, and checks the patch against the project's own tests.
 
 `Python` · `LLM (GPT-5)` · `Fault localization` · `AST analysis` · `pytest` · `Docker`
