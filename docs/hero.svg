@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-label="A real repair: a failing PySnooper test is traced to line 26, one variable name is corrected, and the fix is verified">
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;fill:#e6e6e3}.u{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.k{font-size:13px;font-weight:600;fill:#9ec5f4;letter-spacing:.6px}.d{fill:#a8a79f}.r{fill:#ff9c97}.g{fill:#7bd88f}</style>
+<rect width="880" height="380" rx="14" fill="#14161a"/>
+<circle cx="28" cy="26" r="6" fill="#ff5f57"/><circle cx="48" cy="26" r="6" fill="#febc2e"/><circle cx="68" cy="26" r="6" fill="#28c840"/>
+<text class="u d" x="440" y="31" text-anchor="middle" font-size="13">PySnooper, bug 3: a real repair from this project</text>
+<line x1="0" x2="880" y1="50" y2="50" stroke="#2b2e35"/>
+<line x1="56" x2="56" y1="88" y2="322" stroke="#3a3e47" stroke-width="2"/>
+<circle cx="56" cy="88" r="7" fill="#e66767"/><circle cx="56" cy="152" r="7" fill="#3987e5"/><circle cx="56" cy="216" r="7" fill="#3987e5"/><circle cx="56" cy="322" r="7" fill="#28c840"/>
+<text class="u k" x="84" y="93">BUG</text><text class="m r" x="190" y="93">FAILED tests/test_pysnooper.py::test_file_output</text>
+<text class="u k" x="84" y="157">LOCATE</text><text class="m" x="190" y="157">pysnooper/pysnooper.py, line 26 <tspan class="d">(ranked #1)</tspan></text>
+<text class="u k" x="84" y="221">REPAIR</text>
+<rect x="180" y="200" width="664" height="34" rx="5" fill="#4a1f22"/><rect x="180" y="238" width="664" height="34" rx="5" fill="#173a24"/>
+<text class="m r" x="194" y="222">- with open(output_path, 'a') as output_file:</text>
+<text class="m g" x="194" y="260">+ with open(output, 'a') as output_file:</text>
+<text class="u k" x="84" y="327">VERIFY</text><text class="m g" x="190" y="327">All tests pass. Matches the developer's fix.</text>
+</svg>
